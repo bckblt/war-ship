@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="SailConfigSet" format=3]
+
+[ext_resource type="Script" path="res://ship/sailing/sail_config.gd" id="1_4i7p3"]
+[ext_resource type="Script" path="res://ship/sailing/sail_config_set.gd" id="2_hw8d5"]
+
+[sub_resource type="Resource" id="Resource_6ype4"]
+script = ExtResource("1_4i7p3")
+key = 1
+label = "Running"
+ideal_bearing_deg = 180.0
+peak_thrust = 1.0
+sail_ids = PackedStringArray("spritsail", "fore_course", "fore_topsail", "fore_topgallant", "main_course", "main_topsail", "main_topgallant", "mizzen_course", "mizzen_topsail", "mizzen_topgallant")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_qjcbl"]
+script = ExtResource("1_4i7p3")
+key = 2
+label = "Close reach starboard"
+ideal_bearing_deg = 45.0
+peak_thrust = 0.65
+sail_ids = PackedStringArray("spritsail", "fore_course", "fore_topsail", "fore_topgallant", "main_course", "main_topsail", "main_topgallant", "mizzen_course", "mizzen_topsail", "mizzen_topgallant")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(60, 60, 60, 60, 60, 60, 60, 60, 60, 60)
+
+[sub_resource type="Resource" id="Resource_lglqv"]
+script = ExtResource("1_4i7p3")
+key = 3
+label = "Close reach port"
+ideal_bearing_deg = -45.0
+peak_thrust = 0.65
+sail_ids = PackedStringArray("spritsail", "fore_course", "fore_topsail", "fore_topgallant", "main_course", "main_topsail", "main_topgallant", "mizzen_course", "mizzen_topsail", "mizzen_topgallant")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(-60, -60, -60, -60, -60, -60, -60, -60, -60, -60)
+
+[sub_resource type="Resource" id="Resource_0411s"]
+script = ExtResource("1_4i7p3")
+label = "Closed"
+sail_ids = PackedStringArray("spritsail", "fore_course", "fore_topsail", "fore_topgallant", "main_course", "main_topsail", "main_topgallant", "mizzen_course", "mizzen_topsail", "mizzen_topgallant")
+deployed = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+angles_deg = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_cxsli"]
+script = ExtResource("1_4i7p3")
+key = 5
+label = "Broad reach starboard"
+ideal_bearing_deg = 135.0
+peak_thrust = 1.0
+sail_ids = PackedStringArray("spritsail", "fore_course", "fore_topsail", "fore_topgallant", "main_course", "main_topsail", "main_topgallant", "mizzen_course", "mizzen_topsail", "mizzen_topgallant")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(35, 35, 35, 35, 35, 35, 35, 35, 35, 35)
+
+[sub_resource type="Resource" id="Resource_c15cl"]
+script = ExtResource("1_4i7p3")
+key = 6
+label = "Broad reach port"
+ideal_bearing_deg = -135.0
+peak_thrust = 1.0
+sail_ids = PackedStringArray("spritsail", "fore_course", "fore_topsail", "fore_topgallant", "main_course", "main_topsail", "main_topgallant", "mizzen_course", "mizzen_topsail", "mizzen_topgallant")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(-35, -35, -35, -35, -35, -35, -35, -35, -35, -35)
+
+[resource]
+script = ExtResource("2_hw8d5")
+configs = Array[ExtResource("1_4i7p3")]([SubResource("Resource_6ype4"), SubResource("Resource_qjcbl"), SubResource("Resource_lglqv"), SubResource("Resource_0411s"), SubResource("Resource_cxsli"), SubResource("Resource_c15cl")])

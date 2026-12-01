@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ship/base_ship.gd" id="1_base"]
+[ext_resource type="Script" path="res://ship/chase_camera.gd" id="2_cam"]
+[ext_resource type="Script" path="res://ship/sailing/sail_pivots.gd" id="3_piv"]
+
+[node name="ShipBody" type="RigidBody3D"]
+center_of_mass_mode = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+angular_damp = 0.5
+script = ExtResource("1_base")
+
+[node name="HullCollision" type="CollisionShape3D" parent="."]
+
+[node name="SailPivots" type="Node3D" parent="."]
+script = ExtResource("3_piv")
+
+[node name="ChaseCamera" type="Camera3D" parent="."]
+transform = Transform3D(0.8944275, -0.34517965, 0.2843418, 0, 0.63580877, 0.77184653, -0.44721273, -0.69036084, 0.5686849, 31.818182, 86.36364, 63.636364)
+projection = 1
+current = true
+size = 70.454544
+script = ExtResource("2_cam")
+camera_offset = Vector3(31.818182, 86.36364, 63.636364)
+default_zoom_size = 70.454545
+min_zoom_size = 42.272727
+max_zoom_size = 140.909091

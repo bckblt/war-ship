@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://water_ext/scripts/hull_water_mask.gd" id="1"]
+[ext_resource type="Image" path="res://assets/pirate_ship/water_mask_sections.res" id="2"]
+
+[node name="HullWaterMask" type="Node3D"]
+transform = Transform3D(9.0658164, 0, 0, 0, 10.33728528, 0, 0, 0, 33.18369102, -4.52011347, -2.19932485, -18.67284203)
+script = ExtResource("1")
+sections = ExtResource("2")

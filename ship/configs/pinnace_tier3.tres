@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ShipPhysicsConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ship/ship_physics_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+tier = 3
+level = 11
+display_name = "Pinnace"
+thrust_coefficient = 3.5
+longitudinal_drag = 0.08
+longitudinal_quadratic = 4.0
+yaw_linear = 200000.0
+rudder_area = 14.0
+rudder_normal_coefficient = 40.0
+lateral_drag = 2.4
+lateral_quadratic = 10.0
+rudder_drag = 0.12
+yaw_quadratic = 200000.0
+yaw_damp = 0.06
+roll_pitch_damp = 0.5
+anchor_hawse_offset = Vector3(0, 2, 10)

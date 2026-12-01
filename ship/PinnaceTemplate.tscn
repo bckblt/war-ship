@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ship/BaseShip.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://bt4wpm3rp0e3o" path="res://assets/pirate_ship/model/ship_pinnace_1k.fbx" id="2_fbx"]
+[ext_resource type="Shape3D" path="res://assets/pirate_ship/hull_collision.tres" id="3_col"]
+[ext_resource type="Script" uid="uid://c2jar3gmr5k7a" path="res://ship/buoyancy_sample.gd" id="4_buoy"]
+[ext_resource type="PackedScene" path="res://assets/pirate_ship/water_mask.tscn" id="5_mask"]
+[ext_resource type="Resource" path="res://assets/pirate_ship/sailing/pinnace_sail_rig.tres" id="6_rig"]
+[ext_resource type="Resource" path="res://ship/configs/pinnace_tier3.tres" id="7_cfg"]
+[ext_resource type="Resource" path="res://assets/pirate_ship/sailing/pinnace_sail_configs.tres" id="8_scfg"]
+[ext_resource type="Resource" path="res://assets/pirate_ship/sailing/pinnace_rudder_rig.tres" id="9_rud"]
+
+[node name="ShipBody" instance=ExtResource("1_base")]
+mass = 389330.0
+center_of_mass = Vector3(0.013, 1.61368, -1.936)
+reference_buoyancy_height = -0.108
+physics_config = ExtResource("7_cfg")
+sail_rig = ExtResource("6_rig")
+sail_configs = ExtResource("8_scfg")
+rudder_rig = ExtResource("9_rud")
+
+[node name="HullCollision" parent="." index="0"]
+shape = ExtResource("3_col")
+
+[node name="BuoyPoint01" type="Marker3D" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2988477, 1.6352792, -15.354473)
+script = ExtResource("4_buoy")
+reference_volume = 10.911436269182742
+waterplane_area = 7.7537490507414
+waterplane_offset = Vector3(1.1880298, -0.6352792, 0.5911713)
+
+[node name="BuoyPoint02" type="Marker3D" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3244185, 1.6352785, -15.354473)
+script = ExtResource("4_buoy")
+reference_volume = 10.912379673062162
+waterplane_area = 7.7537490507414
+waterplane_offset = Vector3(-1.1880298, -0.6352785, 0.5911713)
+
+[node name="BuoyPoint03" type="Marker3D" parent="." index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8477726, 0.02481182, -10.045082)
+script = ExtResource("4_buoy")
+reference_volume = 33.4319967530363
+waterplane_area = 18.619199069594035
+waterplane_offset = Vector3(0.8044559, 0.9751882, -0.023099024)
+
+[node name="BuoyPoint04" type="Marker3D" parent="." index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8733494, 0.024809405, -10.045082)
+script = ExtResource("4_buoy")
+reference_volume = 33.43728781525129
+waterplane_area = 18.619199069594035
+waterplane_offset = Vector3(-0.8044559, 0.9751906, -0.023099024)
+
+[node name="BuoyPoint05" type="Marker3D" parent="." index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2714982, -0.71019155, -4.735692)
+script = ExtResource("4_buoy")
+reference_volume = 47.09492724681016
+waterplane_area = 22.592121166966223
+waterplane_offset = Vector3(0.8189045, 1.7101916, -0.014145885)
+
+[node name="BuoyPoint06" type="Marker3D" parent="." index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2970834, -0.7101911, -4.735692)
+script = ExtResource("4_buoy")
+reference_volume = 47.1038671665534
+waterplane_area = 22.592121166966223
+waterplane_offset = Vector3(-0.81890523, 1.7101911, -0.014145885)
+
+[node name="BuoyPoint07" type="Marker3D" parent="." index="9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3857098, -0.80999607, 0.57369876)
+script = ExtResource("4_buoy")
+reference_volume = 49.74171480137856
+waterplane_area = 23.762524363128097
+waterplane_offset = Vector3(0.8077203, 1.8099961, 0.052575946)
+
+[node name="BuoyPoint08" type="Marker3D" parent="." index="10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4113011, -0.8099961, 0.57369876)
+script = ExtResource("4_buoy")
+reference_volume = 49.751640540669605
+waterplane_area = 23.762524363128097
+waterplane_offset = Vector3(-0.8077196, 1.8099961, 0.052575946)
+
+[node name="BuoyPoint09" type="Marker3D" parent="." index="11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1411057, -0.37419382, 5.8830895)
+script = ExtResource("4_buoy")
+reference_volume = 40.52478868720391
+waterplane_area = 21.387877802707077
+waterplane_offset = Vector3(0.8040941, 1.3741938, 0.0695395)
+
+[node name="BuoyPoint10" type="Marker3D" parent="." index="12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.166703, -0.37419343, 5.8830895)
+script = ExtResource("4_buoy")
+reference_volume = 40.532125256180905
+waterplane_area = 21.387877802707077
+waterplane_offset = Vector3(-0.80409354, 1.3741934, 0.0695395)
+
+[node name="BuoyPoint11" type="Marker3D" parent="." index="13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7609656, 2.6555393, 11.19248)
+script = ExtResource("4_buoy")
+reference_volume = 8.195533082208806
+waterplane_area = 6.35952854686318
+waterplane_offset = Vector3(0.323394, -1.6555393, -1.2667843)
+
+[node name="BuoyPoint12" type="Marker3D" parent="." index="14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.786566, 2.6555374, 11.19248)
+script = ExtResource("4_buoy")
+reference_volume = 8.196449049925516
+waterplane_area = 6.35952854686318
+waterplane_offset = Vector3(-0.32339272, -1.6555374, -1.2667843)
+
+[node name="PirateShip" parent="." index="15" instance=ExtResource("2_fbx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -2)
+
+[node name="HullWaterMask" parent="." index="16" instance=ExtResource("5_mask")]

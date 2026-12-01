@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RudderRig" format=3]
+
+[ext_resource type="Script" path="res://ship/rudder_rig.gd" id="1_rr"]
+
+[resource]
+script = ExtResource("1_rr")
+skeleton_path = NodePath("PirateShip/rig_ship_pinnace/Skeleton3D")
+rudder_bone = "def_rudder"
+hinge_axis = Vector3(0, 1, 0)
+angle_sign = 1.0
+blade_top_y = 2.0
+blade_bottom_y = -1.0
