@@ -7,6 +7,8 @@ extends "res://ship/ship_buoyancy.gd"
 @export var sail_rig: SailRig
 @export var sail_configs: SailConfigSet
 @export var rudder_rig: RudderRig
+## Set before spawning to enable sail, rudder and anchor controllers and passive wind alignment.
+@export var sailing_controls_enabled := true
 const ShipModifiers = preload("res://ship/ship_modifiers.gd")
 var modifiers: ShipModifiers
 var rudder_controller: RudderController
@@ -22,6 +24,8 @@ func _ready() -> void:
 	super._ready()
 	if physics_config != null:
 		angular_damp = 0.0 # replaced by explicit yaw / roll-pitch damping in _apply_yaw_drag
+	if not sailing_controls_enabled:
+		return
 	rudder_controller = RudderController.new()
 	rudder_controller.name = "RudderController"
 	add_child(rudder_controller)
@@ -85,8 +89,9 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	super._integrate_forces(state)
 	if physics_config != null:
 		_apply_yaw_drag(state)
-		_apply_rudder_forces(state)
-		_apply_wind_alignment(state)
+		if sailing_controls_enabled:
+			_apply_rudder_forces(state)
+			_apply_wind_alignment(state)
 		_apply_capsize(state)
 		if anchor_controller != null:
 			anchor_controller.apply(state)
@@ -181,7 +186,7 @@ func _apply_rudder_forces(state: PhysicsDirectBodyState3D) -> void:
 	var basis := state.transform.basis
 	var world_point := state.transform * rc.pivot
 	var time := ocean.physics_time(state.step)
-	var water_y := ocean.global_position.y + WaterHeight.get_height(Vector2(world_point.x, world_point.z), time)
+	var water_y := _surface_height_at(world_point, time)
 	var bottom := (state.transform * Vector3(rc.pivot.x, rc.blade_bottom_y, rc.pivot.z)).y
 	var top := (state.transform * Vector3(rc.pivot.x, rc.blade_top_y, rc.pivot.z)).y
 	var frac := clampf((water_y - bottom) / maxf(top - bottom, 0.001), 0.0, 1.0)
@@ -191,7 +196,7 @@ func _apply_rudder_forces(state: PhysicsDirectBodyState3D) -> void:
 	var depth_mid := (minf(water_y, top) + bottom) * 0.5
 	var point := Vector3(world_point.x, depth_mid, world_point.z)
 	var offset := point - state.transform.origin
-	var flow := _current_at(point) - state.get_velocity_at_local_position(offset)
+	var flow := _current_at(point, time) - state.get_velocity_at_local_position(offset)
 	flow.y = 0.0
 	var fwd := _flat(basis * ShipAxes.FORWARD)
 	var stbd := _flat(basis * ShipAxes.STARBOARD)

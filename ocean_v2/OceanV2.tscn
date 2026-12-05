@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ocean_v2/core/ocean_clock.gd" id="1_clock"]
+[ext_resource type="Script" path="res://ocean_v2/render/ocean_clipmap.gd" id="2_clipmap"]
+[ext_resource type="Script" path="res://ocean_v2/core/weather_controller.gd" id="3_weather"]
+[ext_resource type="Shader" path="res://ocean_v2/render/water.gdshader" id="4_water"]
+
+[sub_resource type="ShaderMaterial" id="WaterMaterial"]
+shader = ExtResource("4_water")
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
+sky_top_color = Color(0.30, 0.55, 0.79, 1)
+sky_horizon_color = Color(0.79, 0.85, 0.88, 1)
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.82, 0.92, 1)
+ambient_light_energy = 0.20
+reflected_light_source = 2
+
+[node name="OceanV2" type="Node3D"]
+
+[node name="Clock" type="Node" parent="."]
+script = ExtResource("1_clock")
+
+[node name="WeatherController" type="Node" parent="." node_paths=PackedStringArray("clock")]
+script = ExtResource("3_weather")
+clock = NodePath("../Clock")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.18, -0.2, 0)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 2.8
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(10, 12, 19)
+rotation = Vector3(-0.23, 2.58, 0)
+current = true
+fov = 60.0
+far = 8192.0
+
+[node name="Clipmap" type="Node3D" parent="." node_paths=PackedStringArray("weather_controller", "follow_target")]
+script = ExtResource("2_clipmap")
+weather_controller = NodePath("../WeatherController")
+follow_target = NodePath("../Camera3D")
+water_material = SubResource("WaterMaterial")

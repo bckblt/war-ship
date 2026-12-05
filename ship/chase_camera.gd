@@ -357,6 +357,13 @@ func _place_camera(target_pose: Transform3D) -> void:
 
 
 func _water_surface_bound() -> float:
+	var provider := ship.get("ocean_provider") as WeatherController
+	if provider != null:
+		if not is_instance_valid(provider.clock):
+			_water_warning("The ocean provider has no clock for water clearance.")
+			return NAN
+		var snapshot := provider.spectrum.get_snapshot(provider.clock.simulation_time_s)
+		return SeaState.SEA_LEVEL_Y_M + snapshot.displacement_bound_m()
 	var path: Variant = ship.get("ocean_path")
 	var ocean: OceanWater
 	if path is NodePath and not path.is_empty():

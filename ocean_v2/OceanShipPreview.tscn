@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ocean_v2/OceanV2.tscn" id="1_ocean"]
+[ext_resource type="PackedScene" path="res://ship/PinnaceTemplate.tscn" id="2_ship"]
+
+[node name="OceanShipPreview" instance=ExtResource("1_ocean")]
+
+[node name="Camera3D" parent="." index="4"]
+current = false
+
+[node name="Clipmap" parent="." index="5" node_paths=PackedStringArray("follow_target")]
+follow_target = NodePath("../ShipBody")
+
+[node name="ShipBody" parent="." node_paths=PackedStringArray("ocean_provider") instance=ExtResource("2_ship")]
+position = Vector3(0, -1, 0)
+ocean_provider = NodePath("../WeatherController")
+sailing_controls_enabled = false
+wake_enabled = false
