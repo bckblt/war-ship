@@ -1,17 +1,11 @@
 shader_type spatial;
-render_mode world_vertex_coords, depth_draw_always, diffuse_lambert, specular_schlick_ggx;
+render_mode world_vertex_coords, depth_draw_opaque, diffuse_lambert, specular_schlick_ggx;
 
 group_uniforms Interface;
-uniform float water_ior : hint_range(1.0, 2.0, 0.001) = 1.333;
 uniform float fresnel_f0 : hint_range(0.0, 0.16, 0.0001) = 0.0204;
 uniform float base_roughness : hint_range(0.01, 1.0) = 0.06;
 uniform float metallic : hint_range(0.0, 1.0) = 0.0;
-
-group_uniforms WaterColumn;
-// RGB absorption coefficients in inverse meters, in linear color space.
-uniform vec3 absorption_per_m = vec3(0.38, 0.105, 0.048);
 uniform vec3 deep_water_color : source_color = vec3(0.025, 0.19, 0.29);
-uniform float refraction_distance_m : hint_range(1.0, 200.0) = 96.0;
 
 group_uniforms MicroNormals;
 uniform float layer_1_wavelength_m : hint_range(0.25, 2.0, 0.01) = 1.28;
@@ -32,19 +26,43 @@ uniform float foam_patch_size_m : hint_range(0.1, 10.0, 0.1) = 1.8;
 uniform vec2 foam_drift_m_s = vec2(0.06, 0.24);
 uniform float foam_detail_fade_m : hint_range(5.0, 300.0) = 65.0;
 
+const int SPECTRUM_BINS = 32;
 group_uniforms Simulation;
-uniform int wave_count;
-uniform vec4 wave_coefficients[32]; // k.x, k.z, angular frequency, amplitude
-uniform float phase_offsets_rad[32]; // Clock snapshot: wrapped initial phase minus omega*t
-uniform float fade_starts_m[32];
+uniform int lod_bins[7];
+uniform int overlap_count;
+uniform vec4 wave_coefficients[SPECTRUM_BINS]; // k.x, k.z, angular frequency, amplitude
+uniform float phase_offsets_rad[SPECTRUM_BINS]; // Clock snapshot: wrapped initial phase minus omega*t
+uniform float fade_starts_m[SPECTRUM_BINS];
+uniform sampler2D overlapping_waves : filter_nearest, repeat_disable;
 uniform vec2 center_xz;
 uniform float simulation_time_s;
 instance uniform vec2 inner_shift_m = vec2(0.0);
+instance uniform int lod_level = 0;
+group_uniforms HullMasks;
+uniform int hull_count = 0;
+uniform vec4 hull_rows[24]; // Three world-to-mask rows per ship.
+uniform sampler2DArray hull_sections : filter_nearest, repeat_disable;
 group_uniforms;
-uniform sampler2D opaque_color : hint_screen_texture, repeat_disable, filter_nearest;
-uniform sampler2D opaque_depth : hint_depth_texture, repeat_disable, filter_nearest;
-varying vec2 surface_xz;
+varying vec3 surface_world;
 varying float crest_indicator;
+
+void add_wave(vec4 wave, float phase_offset, float fade_start, vec2 world_xz,
+		float radius, vec2 radius_gradient, inout float height, inout vec2 gradient, inout float crest) {
+	float weight = 1.0;
+	float dw_dr = 0.0;
+	if (radius > fade_start) {
+		float u = (radius - fade_start) / fade_start;
+		weight = 1.0 - u * u * (3.0 - 2.0 * u);
+		dw_dr = -6.0 * u * (1.0 - u) / fade_start;
+	}
+	float phase = dot(wave.xy, world_xz) + phase_offset;
+	float elevation = wave.w * cos(phase);
+	height += weight * elevation;
+	// Crest steepness uses |k| * H * cos(phase), with wave height H = 2A.
+	crest += 2.0 * length(wave.xy) * weight * elevation;
+	gradient -= weight * wave.w * sin(phase) * wave.xy;
+	gradient += elevation * dw_dr * radius_gradient;
+}
 
 void vertex() {
 	// Move the hole to the finer grid's snapped origin. The first four rows
@@ -59,32 +77,33 @@ void vertex() {
 	vec2 radius_gradient = abs(offset.x) > abs(offset.y)
 			? vec2(sign(offset.x), 0.0) : vec2(0.0, sign(offset.y));
 	float height = 0.0;
-	crest_indicator = 0.0;
+	float crest = 0.0;
 	vec2 gradient = vec2(0.0);
-	for (int i = 0; i < wave_count; i++) {
-		float weight = 1.0;
-		float dw_dr = 0.0;
-		float fade_start = fade_starts_m[i];
-		if (radius > fade_start) {
-			if (radius >= 2.0 * fade_start) {
-				continue;
-			}
-			float u = (radius - fade_start) / fade_start;
-			weight = 1.0 - u * u * (3.0 - 2.0 * u);
-			dw_dr = -6.0 * u * (1.0 - u) / fade_start;
+	// Within each spectrum, wavelengths decrease in bin order.
+	for (int bin = 0; bin < lod_bins[lod_level]; bin++) {
+		float fade_start = fade_starts_m[bin];
+		if (radius >= 2.0 * fade_start) {
+			break;
 		}
-		vec4 wave = wave_coefficients[i];
-		float phase = dot(wave.xy, world_xz) + phase_offsets_rad[i];
-		float elevation = wave.w * cos(phase);
-		height += weight * elevation;
-		// Crest steepness uses |k| * H * cos(phase), with wave height H = 2A.
-		crest_indicator += 2.0 * length(wave.xy) * weight * elevation;
-		gradient -= weight * wave.w * sin(phase) * wave.xy;
-		gradient += elevation * dw_dr * radius_gradient;
+		add_wave(wave_coefficients[bin], phase_offsets_rad[bin], fade_start, world_xz,
+				radius, radius_gradient, height, gradient, crest);
+	}
+	for (int row = 0; row < overlap_count; row++) {
+		int count = int(texelFetch(overlapping_waves, ivec2(2 * SPECTRUM_BINS + lod_level, row), 0).r);
+		for (int bin = 0; bin < count; bin++) {
+			ivec2 cell = ivec2(2 * bin, row);
+			vec2 phase_fade = texelFetch(overlapping_waves, cell + ivec2(1, 0), 0).xy;
+			if (radius >= 2.0 * phase_fade.y) {
+				break;
+			}
+			add_wave(texelFetch(overlapping_waves, cell, 0), phase_fade.x, phase_fade.y, world_xz,
+					radius, radius_gradient, height, gradient, crest);
+		}
 	}
 	VERTEX.y += height;
+	crest_indicator = crest;
 	NORMAL = normalize(vec3(-gradient.x, 1.0, -gradient.y));
-	surface_xz = world_xz;
+	surface_world = VERTEX;
 }
 
 // Optical slopes only. Each layer contains two nearby wavelengths and headings.
@@ -144,80 +163,21 @@ float crest_foam(vec2 xz, float crest, float distance_m) {
 	return foam_max_opacity * coverage * breakup;
 }
 
-// Reconstruct opaque geometry in view space. A cleared reverse-Z texel represents sky.
-bool opaque_point(vec2 uv, mat4 inv_proj, out vec3 position) {
-	float depth = textureLod(opaque_depth, uv, 0.0).r;
-	if (depth <= 0.0) {
-		return false;
-	}
-	vec4 view = inv_proj * vec4(uv * 2.0 - 1.0, mix(CLIP_SPACE_FAR, 1.0, depth), 1.0);
-	position = view.xyz / view.w;
-	return true;
-}
-
-bool project_uv(vec3 position, mat4 proj, out vec2 uv) {
-	vec4 clip = proj * vec4(position, 1.0);
-	if (clip.w <= 0.0) {
-		return false;
-	}
-	uv = clip.xy / clip.w * 0.5 + 0.5;
-	return all(greaterThanEqual(uv, vec2(0.0))) && all(lessThan(uv, vec2(1.0)));
-}
-
-bool submerged(vec3 hit, vec3 surface, vec3 normal) {
-	return hit.z < surface.z && dot(hit - surface, normal) < 0.0;
-}
-
-float refracted_path(vec3 surface, vec3 ray, vec3 normal, vec2 screen_uv,
-		mat4 proj, mat4 inv_proj, out vec2 hit_uv) {
-	float near_t = 0.0;
-	for (int i = 1; i <= 10; i++) {
-		float step_ratio = float(i) / 10.0;
-		float far_t = refraction_distance_m * step_ratio * step_ratio;
-		vec3 probe = surface + ray * far_t;
-		vec2 uv;
-		vec3 hit;
-		if (!project_uv(probe, proj, uv)) {
-			break;
-		}
-		if (opaque_point(uv, inv_proj, hit) && probe.z <= hit.z) {
-			// Refine the first depth crossing. At a silhouette the ray can pass
-			// behind a foreground object without intersecting its visible surface.
-			for (int j = 0; j < 5; j++) {
-				float mid = 0.5 * (near_t + far_t);
-				probe = surface + ray * mid;
-				vec2 mid_uv;
-				vec3 mid_hit;
-				if (project_uv(probe, proj, mid_uv) && opaque_point(mid_uv, inv_proj, mid_hit)
-						&& probe.z <= mid_hit.z) {
-					far_t = mid;
-					hit = mid_hit;
-					uv = mid_uv;
-				} else {
-					near_t = mid;
-				}
-			}
-			if (submerged(hit, surface, normal) &&
-					distance(hit, surface + ray * far_t) <= max(0.08, 0.015 * far_t)) {
-				hit_uv = uv;
-				return distance(hit, surface);
-			}
-			break;
-		}
-		near_t = far_t;
-	}
-	// At screen edges or disocclusions, use only a validated undistorted hit.
-	vec3 fallback;
-	hit_uv = screen_uv;
-	if (opaque_point(screen_uv, inv_proj, fallback) && submerged(fallback, surface, normal)) {
-		return distance(fallback, surface);
-	}
-	return -1.0;
-}
-
 void fragment() {
-	vec3 macro_normal = normalize(NORMAL);
-	vec3 world_normal = mat3(INV_VIEW_MATRIX) * macro_normal;
+	vec4 world_pos = vec4(surface_world, 1.0);
+	for (int i = 0; i < hull_count; i++) {
+		int r = 3 * i;
+		vec3 p = vec3(dot(hull_rows[r], world_pos), dot(hull_rows[r + 1], world_pos),
+				dot(hull_rows[r + 2], world_pos));
+		if (all(greaterThan(p, vec3(0.0))) && all(lessThan(p, vec3(1.0)))) {
+			vec2 sides = textureLod(hull_sections, vec3(p.zy, float(i)), 0.0).rg;
+			if (p.x > sides.x && p.x < sides.y) {
+				discard;
+			}
+		}
+	}
+	vec2 surface_xz = surface_world.xz;
+	vec3 world_normal = mat3(INV_VIEW_MATRIX) * normalize(NORMAL);
 	float distance_m = length(VERTEX);
 	float foam = crest_foam(surface_xz, crest_indicator, distance_m);
 	vec2 slope = ripple_layer(surface_xz, layer_1_wavelength_m, layer_1_heading_deg,
@@ -229,23 +189,8 @@ void fragment() {
 
 	float nv = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 	float fresnel = fresnel_f0 + (1.0 - fresnel_f0) * pow(1.0 - nv, 5.0);
-	vec3 ray = refract(-VIEW, NORMAL, 1.0 / water_ior);
-	vec2 hit_uv;
-	float path_m = refracted_path(VERTEX, ray, macro_normal, SCREEN_UV,
-			PROJECTION_MATRIX, INV_PROJECTION_MATRIX, hit_uv);
-	vec3 transmission = vec3(0.0);
-	vec3 incoming = vec3(0.0);
-	if (path_m >= 0.0) {
-		transmission = exp(-max(absorption_per_m, vec3(0.0)) * path_m);
-		incoming = textureLod(opaque_color, hit_uv, 0.0).rgb;
-	}
-
-	float through_interface = (1.0 - fresnel) * (1.0 - metallic);
-	vec3 water_albedo = deep_water_color * (1.0 - transmission) * through_interface;
+	vec3 water_albedo = deep_water_color * (1.0 - fresnel) * (1.0 - metallic);
 	ALBEDO = mix(water_albedo, foam_color, foam);
-	// The screen already contains lit radiance. Composite only the light reaching
-	// us from the submerged hit through Godot's unlit additive channel.
-	EMISSION = incoming * transmission * through_interface * (1.0 - foam);
 	METALLIC = metallic * (1.0 - foam);
 	ROUGHNESS = mix(base_roughness, foam_roughness, foam);
 	// Godot's dielectric GGX uses F0 = 0.16 * SPECULAR² for sky and direct lights.

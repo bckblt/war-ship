@@ -1,92 +1,130 @@
 class_name WeatherSpectrum
 extends WaveSpectrum
-## A single seeded JONSWAP realization whose height, frequency and heading evolve.
+## A weather history of fixed, seeded JONSWAP spectra sampled on the ocean clock.
 
 const TRANSITION_S := 120.0
 const TURN_RATE_RAD_S := 0.5 * PI / 180.0
-const REFERENCE_PERIOD_S := 7.0
-const REFERENCE_HEIGHT_M := 1.5
 
 class Conditions:
-	# Wind speed (m/s), significant wave height (m), peak period (s).
+	# Wind speed (m/s), significant wave height (m), nominal peak period (s).
 	var sea: Vector3
 	var heading_rad: float
-	var frequency_scale: float
-	var reference_time_s: float
 
-class Transition:
+class WindTransition:
 	var start_s: float
 	var initial: Conditions
-	var target: Vector3
+	var target_speed: float
 	var turn_rad: float
-	var turn_duration_s: float
+	var turn_duration_s := TRANSITION_S
 
-	func at(time_s: float) -> Conditions:
-		var elapsed := time_s - start_s
-		var u := clampf(elapsed / TRANSITION_S, 0.0, 1.0)
-		var blend := smoothstep(0.0, 1.0, u)
-		var result := Conditions.new()
-		result.sea = target if u == 1.0 else initial.sea.lerp(target, blend)
-		var target_rate := REFERENCE_PERIOD_S / target.z
-		result.frequency_scale = lerpf(initial.frequency_scale, target_rate, blend)
-		result.sea.z = REFERENCE_PERIOD_S / result.frequency_scale
-		result.heading_rad = initial.heading_rad + turn_rad * smoothstep(0.0, turn_duration_s, elapsed)
-		# Integral of 3u² - 2u³. Phase advances with the changing frequency,
-		# independently of tick size and of how long the clock has been running.
-		var integral := u * u * u * (1.0 - 0.5 * u)
-		result.reference_time_s = initial.reference_time_s + initial.frequency_scale * minf(elapsed, TRANSITION_S)
-		result.reference_time_s += (target_rate - initial.frequency_scale) * TRANSITION_S * integral
-		result.reference_time_s += target_rate * maxf(elapsed - TRANSITION_S, 0.0)
-		return result
+class Swell:
+	var start_s: float
+	var waves: WaveSpectrum
+	var heading_rad: float
+	var weather_seed: int
 
-var _reference := WaveSpectrum.new(SeaState.new())
-var _transitions: Array[Transition] = []
-var _weather_snapshot: Snapshot
-var _scaled_coefficients := PackedVector4Array()
-var _coefficient_conditions: Conditions
+var _wind: Array[WindTransition] = []
+var _swells: Array[Swell] = []
 var _published_time_s := 0.0
+var _weather_seed: int
 
 
 func _init(state: SeaState) -> void:
 	super(state)
-	_reference.sea_state.significant_wave_height_m = REFERENCE_HEIGHT_M
-	_reference.sea_state.peak_period_s = REFERENCE_PERIOD_S
-	_reference.sea_state.wind_direction = Vector3.BACK
-	_reference.sea_state.seed = state.seed
+	_weather_seed = state.seed
 	var initial := Conditions.new()
 	initial.sea = Vector3(state.wind_speed_m_s, state.significant_wave_height_m, state.peak_period_s)
 	initial.heading_rad = atan2(state.wind_direction.x, state.wind_direction.z)
-	initial.frequency_scale = REFERENCE_PERIOD_S / state.peak_period_s
-	var steady := Transition.new()
+	var steady := WindTransition.new()
 	steady.initial = initial
-	steady.target = initial.sea
-	steady.turn_duration_s = TRANSITION_S
-	_transitions.append(steady)
+	steady.target_speed = initial.sea.x
+	_wind.append(steady)
+	_set_swell(0.0, initial.sea, initial.heading_rad)
+
+
+func _set_swell(time_s: float, target: Vector3, heading_rad: float) -> void:
+	while _swells.size() > 1 and _swells.back().start_s >= time_s:
+		_swells.pop_back()
+	if not _swells.is_empty():
+		var last: Swell = _swells.back()
+		var sea := last.waves.sea_state
+		if (last.weather_seed == _weather_seed and sea.significant_wave_height_m == target.y
+				and sea.peak_period_s == target.z and is_zero_approx(angle_difference(last.heading_rad, heading_rad))):
+			return
+	var state := SeaState.new()
+	# Distinct, repeatable realizations avoid coherent doubling when revisiting a preset.
+	state.seed = _weather_seed if _swells.is_empty() else hash([_weather_seed, _swells.size()])
+	state.significant_wave_height_m = target.y
+	state.peak_period_s = target.z
+	state.wind_speed_m_s = target.x
+	state.wind_direction = Vector3(sin(heading_rad), 0.0, cos(heading_rad))
+	var swell := Swell.new()
+	swell.start_s = time_s
+	swell.waves = WaveSpectrum.new(state)
+	swell.heading_rad = heading_rad
+	swell.weather_seed = _weather_seed
+	_swells.append(swell)
+
+
+func _weights_at(time_s: float) -> Dictionary[WaveSpectrum, float]:
+	var weights: Dictionary[WaveSpectrum, float] = {}
+	var outgoing := 1.0
+	# Each command fades the entire still-evolving outgoing field. Its older
+	# envelopes and phase velocities therefore survive an interruption.
+	for i in range(_swells.size() - 1, -1, -1):
+		var swell := _swells[i]
+		var elapsed := time_s - swell.start_s
+		if i == 0 or elapsed >= TRANSITION_S:
+			weights[swell.waves] = outgoing
+			break
+		if elapsed > 0.0:
+			var angle := 0.5 * PI * smoothstep(0.0, TRANSITION_S, elapsed)
+			weights[swell.waves] = outgoing * sin(angle)
+			outgoing *= cos(angle)
+	return weights
 
 
 func conditions_at(time_s: float) -> Conditions:
-	# Usually the newest command applies. Keep earlier commands for explicit-time samples.
-	var i := _transitions.size() - 1
-	while i > 0 and _transitions[i].start_s > time_s:
+	var i := _wind.size() - 1
+	while i > 0 and _wind[i].start_s > time_s:
 		i -= 1
-	return _transitions[i].at(time_s)
+	var wind := _wind[i]
+	var elapsed := time_s - wind.start_s
+	var result := Conditions.new()
+	result.heading_rad = wind.initial.heading_rad + wind.turn_rad * smoothstep(0.0, wind.turn_duration_s, elapsed)
+	var speed := lerpf(wind.initial.sea.x, wind.target_speed, smoothstep(0.0, TRANSITION_S, elapsed))
+	var height_squared := 0.0
+	var peak_frequency := 0.0
+	var weights := _weights_at(time_s)
+	for waves in weights:
+		var state := waves.sea_state
+		var power := weights[waves] * weights[waves]
+		height_squared += power * state.significant_wave_height_m * state.significant_wave_height_m
+		peak_frequency += power / state.peak_period_s
+	result.sea = Vector3(speed, sqrt(height_squared), 1.0 / peak_frequency)
+	return result
 
 
 func transition_to(time_s: float, target: Vector3, heading_rad: float) -> void:
-	var transition := Transition.new()
-	transition.start_s = time_s
-	transition.initial = conditions_at(time_s)
-	transition.target = target
-	transition.turn_rad = angle_difference(transition.initial.heading_rad, heading_rad)
+	var initial := conditions_at(time_s)
+	while _wind.size() > 1 and _wind.back().start_s >= time_s:
+		_wind.pop_back()
+	var turn := WindTransition.new()
+	turn.start_s = time_s
+	turn.initial = initial
+	turn.target_speed = target.x
+	turn.turn_rad = angle_difference(initial.heading_rad, heading_rad)
 	# Smoothstep's peak derivative is 1.5. Large turns continue after the sea blend.
-	transition.turn_duration_s = maxf(TRANSITION_S, 1.5 * absf(transition.turn_rad) / TURN_RATE_RAD_S)
-	while _transitions.size() > 1 and _transitions.back().start_s >= time_s:
-		_transitions.pop_back()
-	_transitions.append(transition)
-	_weather_snapshot = null
+	turn.turn_duration_s = maxf(TRANSITION_S, 1.5 * absf(turn.turn_rad) / TURN_RATE_RAD_S)
+	_wind.append(turn)
+
+	_set_swell(time_s, target, heading_rad)
+	_invalidate()
 
 
 func publish(time_s: float) -> void:
+	if _published_time_s != time_s:
+		_dirty = true
 	_published_time_s = time_s
 	var conditions := conditions_at(time_s)
 	var direction := Vector3(sin(conditions.heading_rad), 0.0, cos(conditions.heading_rad))
@@ -105,9 +143,20 @@ func publish(time_s: float) -> void:
 	sea_state.emit_changed()
 
 
+func _invalidate() -> void:
+	if sea_state != null and not _swells.is_empty() and sea_state.seed != _weather_seed:
+		_weather_seed = sea_state.seed
+		while _swells.size() > 1 and _swells.back().start_s > _published_time_s:
+			_swells.pop_back()
+		var last: Swell = _swells.back()
+		var state := last.waves.sea_state
+		var target := Vector3(state.wind_speed_m_s, state.significant_wave_height_m, state.peak_period_s)
+		_set_swell(_published_time_s, target, last.heading_rad)
+	super()
+
+
 func _rebuild() -> void:
-	# Keep the component API equivalent to the snapshot at the published tick,
-	# including the time-zero phase intercept for its instantaneous frequency.
+	# Preserve the public component API at the most recently published tick.
 	var frame := get_snapshot(_published_time_s)
 	_components = []
 	for i in range(frame.coefficients.size()):
@@ -121,29 +170,23 @@ func _rebuild() -> void:
 
 
 func get_snapshot(simulation_time: float) -> Snapshot:
-	if _reference.sea_state.seed != sea_state.seed:
-		_reference.sea_state.seed = sea_state.seed
-		_coefficient_conditions = null
-		_weather_snapshot = null
-	if _weather_snapshot != null and _weather_snapshot.simulation_time_s == simulation_time:
-		return _weather_snapshot
-	var conditions := conditions_at(simulation_time)
-	var reference_frame := _reference.get_snapshot(conditions.reference_time_s)
-	if (_coefficient_conditions == null or conditions.sea.y != _coefficient_conditions.sea.y
-			or conditions.frequency_scale != _coefficient_conditions.frequency_scale
-			or conditions.heading_rad != _coefficient_conditions.heading_rad):
-		# Fixed relative frequency bins keep their JONSWAP weights and random
-		# identities. Deep-water k scales with omega², amplitude scales with Hs.
-		_scaled_coefficients = PackedVector4Array()
-		var amplitude_scale := conditions.sea.y / REFERENCE_HEIGHT_M
-		var wave_number_scale := conditions.frequency_scale * conditions.frequency_scale
-		for wave in reference_frame.coefficients:
-			var k := Vector2(wave.x, wave.y).rotated(-conditions.heading_rad) * wave_number_scale
-			_scaled_coefficients.append(Vector4(k.x, k.y, wave.z * conditions.frequency_scale,
-					wave.w * amplitude_scale))
-		_coefficient_conditions = conditions
-	_weather_snapshot = Snapshot.new()
-	_weather_snapshot.simulation_time_s = simulation_time
-	_weather_snapshot.coefficients = _scaled_coefficients
-	_weather_snapshot.phase_offsets_rad = reference_frame.phase_offsets_rad
-	return _weather_snapshot
+	if _snapshot != null and _snapshot.simulation_time_s == simulation_time:
+		return _snapshot
+	var weights := _weights_at(simulation_time)
+	var spectra := weights.keys()
+	if spectra.size() == 1:
+		_snapshot = spectra[0].get_snapshot(simulation_time)
+		return _snapshot
+	# Keep outgoing components in their original order as new ones fade in.
+	spectra.reverse()
+	var blended := Snapshot.new()
+	blended.simulation_time_s = simulation_time
+	for waves: WaveSpectrum in spectra:
+		var frame := waves.get_snapshot(simulation_time)
+		var gain := weights[waves]
+		for wave in frame.coefficients:
+			wave.w *= gain
+			blended.coefficients.append(wave)
+		blended.phase_offsets_rad.append_array(frame.phase_offsets_rad)
+	_snapshot = blended
+	return blended

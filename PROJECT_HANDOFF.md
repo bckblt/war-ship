@@ -10,10 +10,14 @@ Open [OceanShipPreview.tscn](ocean_v2/OceanShipPreview.tscn) for the floating pi
 | O2 | JONSWAP spectrum with 32 logarithmic bins spanning 0.5–3 times peak frequency. γ = 3.3, σ = 0.07 below peak and 0.09 above. Seed 42 sets phases and directions within ±35° of downwind. | [WaveSpectrum](ocean_v2/core/wave_spectrum.gd), [WaveSampler](ocean_v2/core/wave_sampler.gd) |
 | O3 | A 128 × 128 m center at 0.5 m spacing and six stitched rings snap to the follow target. Ring half-extents double from 128 to 4096 m and spacing from 1 to 32 m. | [Mesh](ocean_v2/render/clipmap_mesh.gd), [clipmap](ocean_v2/render/ocean_clipmap.gd) |
 | O4 | CPU and GPU share world XZ, packed coefficients and clock-derived phase offsets. All 32 waves contribute in the center. Distant rendering attenuates undersampled waves. | [Sampler](ocean_v2/core/wave_sampler.gd), [shader](ocean_v2/render/water.gdshader) |
-| O5 | Dielectric water uses IOR 1.333, metallic 0, roughness 0.06, Schlick F₀ = 0.0204, sky reflections and sun highlights. Depth-validated refraction uses RGB transmission `exp(−absorption × path_m)`. Two optical normal layers span 0.25–2 m. | [Water material](ocean_v2/render/water.gdshader) |
+| O5 | Opaque deep-blue water uses Schlick F₀ = 0.0204, metallic 0 and base roughness 0.06. Two micro-normal layers span 0.25–2 m and shape sky reflections and sun highlights. | [Water material](ocean_v2/render/water.gdshader) |
 | O6 | Visual crest foam uses signed steepness `Σ 2·k·A·cos(θ)`, thresholds 0.10–0.25 and distance-filtered world-space noise. Warm white, roughness 0.65, maximum opacity 0.85. | [CrestFoam inspector group](ocean_v2/render/water.gdshader) |
-| O7 | Manual 120 s weather transitions retain seeded wave identities and integrate changing frequency. Wind turns at ≤0.5°/s. Zero wind is supported. | [Controller](ocean_v2/core/weather_controller.gd), [weather spectrum](ocean_v2/core/weather_spectrum.gd) |
+| O7 | Manual weather presets support zero wind. True wind turns at ≤0.5°/s, including during a change of target. | [Controller](ocean_v2/core/weather_controller.gd), [weather spectrum](ocean_v2/core/weather_spectrum.gd) |
 | O8 | The preview instances the original pinnace. Its optional ocean provider supplies buoyancy height, orbital velocity for drag and the chase camera’s conservative wave bound. | [Template](ship/PinnaceTemplate.tscn), [buoyancy](ship/ship_buoyancy.gd), [camera](ship/chase_camera.gd), [controls](ship/base_ship.gd) |
+| O8.1 | Each clipmap tracks up to eight hull masks in its 3D world. The shader uses inverse hull-mask transforms and baked cross-sections to discard water fragments inside moving hulls. | [Pinnace mask](assets/pirate_ship/water_mask.tscn), [clipmap](ocean_v2/render/ocean_clipmap.gd), [shader](ocean_v2/render/water.gdshader) |
+| O8.2 | Weather crossfades fixed 32-wave spectra over 120 s. Old and target amplitudes use cos(α) and sin(α), with α = (π/2)·smoothstep(0, 120, elapsed). On interruption, the outgoing blend keeps evolving. CPU and GPU sample every active component at the same clock time. | [Weather spectrum](ocean_v2/core/weather_spectrum.gd), [clipmap](ocean_v2/render/ocean_clipmap.gd), [shader](ocean_v2/render/water.gdshader) |
+| O8.3 | Opaque deep-ocean shading uses surface lighting, crest foam and hull cutouts. The shader no longer samples screen color or depth. | [Water material](ocean_v2/render/water.gdshader) |
+| O8.4 | Each LOD ring skips waves that have faded across the entire ring. The 128 m center retains every active bin, including during weather fades. Cached uniforms, grid transforms and culling bounds serve the same stitched 8192 × 8192 m clipmap. | [Clipmap](ocean_v2/render/ocean_clipmap.gd), [shader](ocean_v2/render/water.gdshader) |
 
 ## Sampling and wind APIs
 
@@ -25,7 +29,7 @@ Open [OceanShipPreview.tscn](ocean_v2/OceanShipPreview.tscn) for the floating pi
 
 `ShipBody` spawns at (0, −1, 0), placing its local +1 m design waterline at sea level. It retains the 389330 kg mass, local center of mass (0.013, 1.61368, −1.936), collision hull and 12 buoyancy samples. The clipmap follows `ShipBody`. The preview disables sailing, rudder, anchor and legacy wake, and omits the legacy weather HUD.
 
-The ship preview ran headless and in Vulkan. Numeric CPU/GPU agreement, long-run flotation across presets and moving LOD seams remain unverified by automated tests. An isolated fixed-frame launch of legacy `main.tscn` aborted with heap corruption using both original and updated ship scripts. Both scenes exited successfully with normal timing and the original project settings.
+The ship preview ran headless and in Vulkan before O8.2. Interrupted spectrum fades still need visual verification. Numeric CPU/GPU agreement, long-run flotation across presets and moving LOD seams remain unverified by automated tests. An isolated fixed-frame launch of legacy `main.tscn` aborted with heap corruption using both original and updated ship scripts. Both scenes exited successfully with normal timing and the original project settings.
 
 ## Next steps
 
