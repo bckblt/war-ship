@@ -3,6 +3,8 @@ extends Node
 ## Per-sail apparent air velocity on the current physics tick.
 
 class Sample:
+	## Yard angle at sampling time, before automatic trim advances.
+	var trim_angle_rad := 0.0
 	## World-space offset from the body origin, as required by RigidBody3D.apply_force.
 	var centre_offset_world_m := Vector3.ZERO
 	var world_m_s := Vector3.ZERO
@@ -33,11 +35,12 @@ func _physics_process(_delta: float) -> void:
 	var animator := _ship.sail_animator
 	for i in controller.rig.sails.size():
 		var sail := controller.rig.sails[i]
+		var sample := samples[sail.id]
+		sample.trim_angle_rad = controller.angles[i]
 		var deployment := controller.deployment[i]
-		var pose := sail.pose_transform(controller.angles[i], animator.furl_scale(deployment))
+		var pose := sail.pose_transform(sample.trim_angle_rad, animator.furl_scale(deployment))
 		# The gathered mesh represents the sail at the furl point once the sheet is hidden.
 		var rest_point := sail.furl_point if deployment <= animator.furled_threshold else sail.centre_of_effort
-		var sample := samples[sail.id]
 		sample.centre_offset_world_m = basis * (pose * rest_point)
 		var point_velocity := linear + angular.cross(sample.centre_offset_world_m - com_offset_world)
 		sample.world_m_s = true_wind - point_velocity

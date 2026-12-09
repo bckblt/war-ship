@@ -1,6 +1,7 @@
 extends RefCounted
 
 const SHADER := preload("res://ship/sailing/sail_deform.gdshader")
+const REFERENCE_SPEED_M_S := 10.0
 var _sheets: Dictionary[int, MeshInstance3D] = {}
 var _materials: Dictionary[Material, ShaderMaterial] = {}
 
@@ -49,5 +50,23 @@ func update(ship: BaseShip, controller: SailController) -> void:
 		var deployment := controller.deployment[i]
 		var efficiency := clampf(result.efficiency[i] / maxf(deployment, 0.001), 0.0, 1.0)
 		var flutter := pressure / (1.0 + pressure) * (1.0 - efficiency)
-		mesh.set_instance_shader_parameter("sheet_normal", (ship.global_basis * normal).normalized())
-		mesh.set_instance_shader_parameter("cloth_load", Vector2(fill * rig.billow_fraction, flutter * rig.flutter_fraction) * sail.height * deployment)
+		_set_load(mesh, ship.global_basis * normal, fill, flutter, rig, sail.height * deployment)
+
+func update_from_airflow(i: int, ship: BaseShip, controller: SailController, wind_local_m_s: Vector3, trim_rad: float) -> void:
+	var mesh: MeshInstance3D = _sheets.get(i)
+	if mesh == null or not mesh.visible:
+		return
+	var rig := controller.rig
+	var sail := rig.sails[i]
+	var normal := (sail.trim_transform(trim_rad).basis * sail.rest_normal).normalized()
+	var flow := wind_local_m_s / REFERENCE_SPEED_M_S
+	var across := flow.dot(normal)
+	var normal_pressure := across * absf(across)
+	var fill := normal_pressure / (1.0 + absf(normal_pressure))
+	# Flow along the sheet drives flutter, strongest when the sail is edge-on.
+	var flutter := flow.slide(normal).length_squared() / (1.0 + flow.length_squared())
+	_set_load(mesh, ship.global_basis * normal, fill, flutter, rig, sail.height * controller.deployment[i])
+
+func _set_load(mesh: MeshInstance3D, world_normal: Vector3, fill: float, flutter: float, rig: SailRig, visible_height: float) -> void:
+	mesh.set_instance_shader_parameter("sheet_normal", world_normal.normalized())
+	mesh.set_instance_shader_parameter("cloth_load", Vector2(fill * rig.billow_fraction, flutter * rig.flutter_fraction) * visible_height)

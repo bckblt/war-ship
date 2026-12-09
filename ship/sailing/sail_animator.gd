@@ -127,5 +127,9 @@ func _apply_sail(i: int, angle: float, deployment: float) -> void:
 
 func _process(_delta: float) -> void:
 	apply()
+	_update_cloth()
+
+
+func _update_cloth() -> void:
 	if _ship != null:
 		_cloth.update(_ship, controller)
