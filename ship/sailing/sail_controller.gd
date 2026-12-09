@@ -25,20 +25,25 @@ var _active_duration := 0.0 ## Snapshot at the start of each transition.
 var _elapsed := 0.0
 
 
+## An unconfigured rig starts fully furled at neutral trim.
 func setup(p_rig: SailRig, p_set: SailConfigSet, p_duration: float) -> void:
 	rig = p_rig
 	config_set = p_set
 	duration = p_duration
-	target_key = config_set.default_key
+	target_key = config_set.default_key if config_set != null else 0
 	current_key = target_key
-	var c := config_set.get_config(target_key)
 	angles.resize(rig.sails.size())
 	deployment.resize(rig.sails.size())
+	transitioning = false
+	progress = 1.0
+	if config_set == null:
+		angles.fill(0.0)
+		deployment.fill(0.0)
+		return
+	var c := config_set.get_config(target_key)
 	for i in rig.sails.size():
 		angles[i] = c.angle_rad(rig.sails[i].id)
 		deployment[i] = 1.0 if c.is_deployed(rig.sails[i].id) else 0.0
-	transitioning = false
-	progress = 1.0
 
 
 func is_locked() -> bool:

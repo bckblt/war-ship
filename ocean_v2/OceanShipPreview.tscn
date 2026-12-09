@@ -2,6 +2,11 @@
 
 [ext_resource type="PackedScene" path="res://ocean_v2/OceanV2.tscn" id="1_ocean"]
 [ext_resource type="PackedScene" path="res://ship/PinnaceTemplate.tscn" id="2_ship"]
+[ext_resource type="Script" path="res://ocean_v2/sailing/staged_sail_controller.gd" id="3_stages"]
+[ext_resource type="Script" path="res://ship/sailing/sail_animator.gd" id="4_animator"]
+[ext_resource type="Script" path="res://ocean_v2/sailing/sail_apparent_wind.gd" id="5_apparent_wind"]
+[ext_resource type="Script" path="res://ocean_v2/sailing/automatic_sail_trim.gd" id="6_trim"]
+[ext_resource type="Script" path="res://ocean_v2/sailing/sail_aerodynamics.gd" id="7_aero"]
 
 [node name="OceanShipPreview" instance=ExtResource("1_ocean")]
 
@@ -16,3 +21,25 @@ position = Vector3(0, -1, 0)
 ocean_provider = NodePath("../WeatherController")
 sailing_controls_enabled = false
 wake_enabled = false
+
+[node name="SailController" type="Node" parent="ShipBody"]
+script = ExtResource("3_stages")
+stages = Array[PackedStringArray]([PackedStringArray("fore_topsail", "main_topsail", "mizzen_topsail"), PackedStringArray("fore_course", "main_course", "mizzen_course"), PackedStringArray("spritsail"), PackedStringArray("fore_topgallant", "main_topgallant", "mizzen_topgallant")])
+
+[node name="SailAnimator" type="Node" parent="ShipBody/SailController"]
+script = ExtResource("4_animator")
+
+[node name="ApparentWind" type="Node" parent="ShipBody"]
+process_physics_priority = 1
+script = ExtResource("5_apparent_wind")
+
+[node name="SailAerodynamics" type="Node" parent="ShipBody" node_paths=PackedStringArray("apparent_wind")]
+process_physics_priority = 2
+script = ExtResource("7_aero")
+apparent_wind = NodePath("../ApparentWind")
+
+[node name="AutomaticTrim" type="Node" parent="ShipBody" node_paths=PackedStringArray("sails", "apparent_wind")]
+process_physics_priority = 3
+script = ExtResource("6_trim")
+sails = NodePath("../SailController")
+apparent_wind = NodePath("../ApparentWind")
