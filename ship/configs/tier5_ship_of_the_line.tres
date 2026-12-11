@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ShipPhysicsConfig" format=3]
+
+[ext_resource type="Script" path="res://ship/ship_physics_config.gd" id="1_asj7f"]
+
+[resource]
+script = ExtResource("1_asj7f")
+tier = 5
+level = 25
+display_name = "Ship of the Line (Hat Gemisi)"
+sail_area = 3473.8434116393328
+thrust_coefficient = 1.8
+key_thrust_scale = PackedFloat32Array(1, 0.65, 0.65, 0, 1, 1)
+key_ideal_bearing_deg = PackedFloat32Array(180, 45, -45, nan, 135, -135)
+longitudinal_drag = 0.085
+lateral_drag = 3.4
+longitudinal_quadratic = 5.6
+lateral_quadratic = 15.0
+yaw_damp = 0.05
+roll_pitch_damp = 0.55
+yaw_linear = 1500000.0
+yaw_quadratic = 1500000.0
+rudder_area = 36.0
+rudder_drag = 0.14
+rudder_normal_coefficient = 75.0
+capsize_policy = 1
+stability_loss_stiffness = 80137672.41157886
+righting_stiffness = 400688362.05789435
+righting_damping = 200344181.02894717
+anchor_hawse_offset = Vector3(0, 5.76, 22.8)
+anchor_holding_stiffness = 1335627.8735263145
+anchor_holding_damping = 2003441.8102894716
+anchor_max_tension = 20034418.102894716

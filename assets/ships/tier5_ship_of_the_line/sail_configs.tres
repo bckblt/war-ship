@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="SailConfigSet" format=3]
+
+[ext_resource type="Script" path="res://ship/sailing/sail_config.gd" id="1_l2udb"]
+[ext_resource type="Script" path="res://ship/sailing/sail_config_set.gd" id="2_5m10y"]
+
+[sub_resource type="Resource" id="Resource_patsa"]
+script = ExtResource("1_l2udb")
+key = 1
+label = "Running"
+ideal_bearing_deg = 180.0
+peak_thrust = 1.0
+sail_ids = PackedStringArray("sail_jib_1", "sail_jib_2", "sail_jib_3", "sail_jib_4", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_fore_4", "sail_main_1", "sail_main_2", "sail_main_3", "sail_main_4", "sail_mizzen_spanker", "sail_mizzen_1", "sail_mizzen_2", "sail_mizzen_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_ps8yy"]
+script = ExtResource("1_l2udb")
+key = 2
+label = "Close reach starboard"
+ideal_bearing_deg = 45.0
+peak_thrust = 0.65
+sail_ids = PackedStringArray("sail_jib_1", "sail_jib_2", "sail_jib_3", "sail_jib_4", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_fore_4", "sail_main_1", "sail_main_2", "sail_main_3", "sail_main_4", "sail_mizzen_spanker", "sail_mizzen_1", "sail_mizzen_2", "sail_mizzen_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55)
+
+[sub_resource type="Resource" id="Resource_1aicb"]
+script = ExtResource("1_l2udb")
+key = 3
+label = "Close reach port"
+ideal_bearing_deg = -45.0
+peak_thrust = 0.65
+sail_ids = PackedStringArray("sail_jib_1", "sail_jib_2", "sail_jib_3", "sail_jib_4", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_fore_4", "sail_main_1", "sail_main_2", "sail_main_3", "sail_main_4", "sail_mizzen_spanker", "sail_mizzen_1", "sail_mizzen_2", "sail_mizzen_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(-55, -55, -55, -55, -55, -55, -55, -55, -55, -55, -55, -55, -55, -55, -55, -55)
+
+[sub_resource type="Resource" id="Resource_l3im6"]
+script = ExtResource("1_l2udb")
+label = "Closed"
+ideal_bearing_deg = nan
+sail_ids = PackedStringArray("sail_jib_1", "sail_jib_2", "sail_jib_3", "sail_jib_4", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_fore_4", "sail_main_1", "sail_main_2", "sail_main_3", "sail_main_4", "sail_mizzen_spanker", "sail_mizzen_1", "sail_mizzen_2", "sail_mizzen_3")
+deployed = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+angles_deg = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_myvdp"]
+script = ExtResource("1_l2udb")
+key = 5
+label = "Broad reach starboard"
+ideal_bearing_deg = 135.0
+peak_thrust = 1.0
+sail_ids = PackedStringArray("sail_jib_1", "sail_jib_2", "sail_jib_3", "sail_jib_4", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_fore_4", "sail_main_1", "sail_main_2", "sail_main_3", "sail_main_4", "sail_mizzen_spanker", "sail_mizzen_1", "sail_mizzen_2", "sail_mizzen_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35)
+
+[sub_resource type="Resource" id="Resource_8bp4g"]
+script = ExtResource("1_l2udb")
+key = 6
+label = "Broad reach port"
+ideal_bearing_deg = -135.0
+peak_thrust = 1.0
+sail_ids = PackedStringArray("sail_jib_1", "sail_jib_2", "sail_jib_3", "sail_jib_4", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_fore_4", "sail_main_1", "sail_main_2", "sail_main_3", "sail_main_4", "sail_mizzen_spanker", "sail_mizzen_1", "sail_mizzen_2", "sail_mizzen_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(-35, -35, -35, -35, -35, -35, -35, -35, -35, -35, -35, -35, -35, -35, -35, -35)
+
+[resource]
+script = ExtResource("2_5m10y")
+configs = Array[ExtResource("1_l2udb")]([SubResource("Resource_patsa"), SubResource("Resource_ps8yy"), SubResource("Resource_1aicb"), SubResource("Resource_l3im6"), SubResource("Resource_myvdp"), SubResource("Resource_8bp4g")])

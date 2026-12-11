@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="SailConfigSet" format=3]
+
+[ext_resource type="Script" path="res://ship/sailing/sail_config.gd" id="1_n6k1h"]
+[ext_resource type="Script" path="res://ship/sailing/sail_config_set.gd" id="2_6trgv"]
+
+[sub_resource type="Resource" id="Resource_ldxst"]
+script = ExtResource("1_n6k1h")
+key = 1
+label = "Running"
+ideal_bearing_deg = 180.0
+peak_thrust = 1.0
+sail_ids = PackedStringArray("sail_jib_1", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_main_spanker", "sail_main_1", "sail_main_2", "sail_main_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_lbtcc"]
+script = ExtResource("1_n6k1h")
+key = 2
+label = "Close reach starboard"
+ideal_bearing_deg = 45.0
+peak_thrust = 0.65
+sail_ids = PackedStringArray("sail_jib_1", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_main_spanker", "sail_main_1", "sail_main_2", "sail_main_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(55, 55, 55, 55, 55, 55, 55, 55)
+
+[sub_resource type="Resource" id="Resource_njulk"]
+script = ExtResource("1_n6k1h")
+key = 3
+label = "Close reach port"
+ideal_bearing_deg = -45.0
+peak_thrust = 0.65
+sail_ids = PackedStringArray("sail_jib_1", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_main_spanker", "sail_main_1", "sail_main_2", "sail_main_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(-55, -55, -55, -55, -55, -55, -55, -55)
+
+[sub_resource type="Resource" id="Resource_8w1nl"]
+script = ExtResource("1_n6k1h")
+label = "Closed"
+ideal_bearing_deg = nan
+sail_ids = PackedStringArray("sail_jib_1", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_main_spanker", "sail_main_1", "sail_main_2", "sail_main_3")
+deployed = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
+angles_deg = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_2q23q"]
+script = ExtResource("1_n6k1h")
+key = 5
+label = "Broad reach starboard"
+ideal_bearing_deg = 135.0
+peak_thrust = 1.0
+sail_ids = PackedStringArray("sail_jib_1", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_main_spanker", "sail_main_1", "sail_main_2", "sail_main_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(35, 35, 35, 35, 35, 35, 35, 35)
+
+[sub_resource type="Resource" id="Resource_55lgs"]
+script = ExtResource("1_n6k1h")
+key = 6
+label = "Broad reach port"
+ideal_bearing_deg = -135.0
+peak_thrust = 1.0
+sail_ids = PackedStringArray("sail_jib_1", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_main_spanker", "sail_main_1", "sail_main_2", "sail_main_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(-35, -35, -35, -35, -35, -35, -35, -35)
+
+[resource]
+script = ExtResource("2_6trgv")
+configs = Array[ExtResource("1_n6k1h")]([SubResource("Resource_ldxst"), SubResource("Resource_lbtcc"), SubResource("Resource_njulk"), SubResource("Resource_8w1nl"), SubResource("Resource_2q23q"), SubResource("Resource_55lgs")])

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://water_ext/scripts/hull_water_mask.gd" id="1_fhey0"]
+[ext_resource type="Image" path="res://assets/ships/tier5_ship_of_the_line/water_mask_sections.res" id="2_hvl27"]
+
+[node name="HullWaterMask" type="Node3D" unique_id=1169189075]
+transform = Transform3D(16.8, 0, 0, 0, 15.2, 0, 0, 0, 60.6, -8.4, -5.3, -30.3)
+script = ExtResource("1_fhey0")
+sections = ExtResource("2_hvl27")

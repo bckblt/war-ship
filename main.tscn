@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://c6cmgptxel7yx"]
 
-[ext_resource type="PackedScene" path="res://ship/PinnaceTemplate.tscn" id="20_ship"]
+[ext_resource type="PackedScene" path="res://ship/tiers/Tier1Schooner.tscn" id="20_ship"]
 [ext_resource type="Script" path="res://ui/wind_debug_panel.gd" id="21_wind"]
 [ext_resource type="Script" path="res://ui/navigation_hud.gd" id="22_nav"]
+[ext_resource type="Script" path="res://ui/ship_switcher_hud.gd" id="23_switcher"]
 [ext_resource type="PackedScene" uid="uid://ct103siyho7v8" path="res://water_ext/scenes/FoamScene.tscn" id="9_ocean"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ocean"]
@@ -59,10 +60,13 @@ atmosphere_enabled = null
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 271.681, 38.43338, -58.256866)
 
 [node name="ShipBody" parent="." unique_id=658489403 instance=ExtResource("20_ship")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 271.681, 38.43338, -58.256866)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 271.681, 37.2997, -58.256866)
 
 [node name="WindDebugPanel" type="CanvasLayer" parent="."]
 script = ExtResource("21_wind")
 
 [node name="NavigationHUD" type="CanvasLayer" parent="."]
 script = ExtResource("22_nav")
+
+[node name="ShipSwitcherHUD" type="CanvasLayer" parent="."]
+script = ExtResource("23_switcher")

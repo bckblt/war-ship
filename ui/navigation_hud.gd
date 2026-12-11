@@ -24,15 +24,44 @@ var _sail_state: Label
 var _sail_bar: ProgressBar
 var _anchor_bar: ProgressBar
 var _debug: Label
+var _root_flow: HFlowContainer
 var _elapsed := 0.0
 
 func _ready() -> void:
-	ship = get_node_or_null(ship_path) as BaseShip
+	var initial := get_node_or_null(ship_path) as BaseShip
+	if initial != null:
+		set_ship(initial)
+
+func set_ship(new_ship: BaseShip) -> void:
+	if _sails != null and is_instance_valid(_sails):
+		if _sails.transition_started.is_connected(_sail_changed.unbind(1)):
+			_sails.transition_started.disconnect(_sail_changed.unbind(1))
+		if _sails.transition_finished.is_connected(_sail_changed):
+			_sails.transition_finished.disconnect(_sail_changed)
+	if _anchor != null and is_instance_valid(_anchor):
+		if _anchor.state_changed.is_connected(_anchor_changed):
+			_anchor.state_changed.disconnect(_anchor_changed)
+	if _root_flow != null and is_instance_valid(_root_flow):
+		_root_flow.queue_free()
+		_root_flow = null
+	_icons.clear()
+	_compass = null
+	_helm = null
+	_navigation = null
+	_wind = null
+	_rudder = null
+	_anchor_state = null
+	_sail_state = null
+	_sail_bar = null
+	_anchor_bar = null
+	_debug = null
+	ship = new_ship
 	if ship == null:
 		return
 	_sails = ship.sail_controller
 	_anchor = ship.anchor_controller
 	var flow := HFlowContainer.new()
+	_root_flow = flow
 	add_child(flow)
 	flow.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	flow.offset_left = 12
@@ -43,7 +72,7 @@ func _ready() -> void:
 	flow.alignment = FlowContainer.ALIGNMENT_CENTER
 	flow.add_theme_constant_override("h_separation", 5)
 	flow.add_theme_constant_override("v_separation", 4)
-	if _sails != null:
+	if _sails != null and _sails.config_set != null:
 		var box := _card(flow)
 		var row := HBoxContainer.new()
 		box.add_child(row)
@@ -175,13 +204,13 @@ static func cardinal(deg: float) -> String:
 
 
 func _process(delta: float) -> void:
-	if ship == null:
+	if ship == null or not is_instance_valid(ship):
 		return
-	if _sails != null and _sails.transitioning:
+	if _sails != null and _sail_bar != null and _sails.transitioning:
 		_sail_bar.value = _sails.progress
-	if _anchor != null and _anchor_bar.visible:
+	if _anchor != null and _anchor_bar != null and _anchor_bar.visible:
 		_update_anchor_progress()
-	if ship.rudder_controller != null:
+	if ship.rudder_controller != null and _helm != null:
 		var wheel := ship.rudder_controller.angle_rad() * 4.0
 		if not is_equal_approx(wheel, _helm.angle):
 			_helm.angle = wheel

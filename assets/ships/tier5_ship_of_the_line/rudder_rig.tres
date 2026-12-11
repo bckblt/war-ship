@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="RudderRig" format=3]
+
+[ext_resource type="Script" path="res://ship/rudder_rig.gd" id="1_6hb1t"]
+
+[resource]
+script = ExtResource("1_6hb1t")
+rudder_bone = "Rudder"
+blade_top_y = 4.55
+blade_bottom_y = -5.05

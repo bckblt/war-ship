@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="SailConfigSet" format=3]
+
+[ext_resource type="Script" path="res://ship/sailing/sail_config.gd" id="1_xmcwh"]
+[ext_resource type="Script" path="res://ship/sailing/sail_config_set.gd" id="2_sgnk3"]
+
+[sub_resource type="Resource" id="Resource_r1c7n"]
+script = ExtResource("1_xmcwh")
+key = 1
+label = "Running"
+ideal_bearing_deg = 180.0
+peak_thrust = 1.0
+sail_ids = PackedStringArray("sail_jib_1", "sail_jib_2", "sail_jib_3", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_fore_4", "sail_main_1", "sail_main_2", "sail_main_3", "sail_main_4", "sail_mizzen_spanker", "sail_mizzen_1", "sail_mizzen_2", "sail_mizzen_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_ooh3k"]
+script = ExtResource("1_xmcwh")
+key = 2
+label = "Close reach starboard"
+ideal_bearing_deg = 45.0
+peak_thrust = 0.65
+sail_ids = PackedStringArray("sail_jib_1", "sail_jib_2", "sail_jib_3", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_fore_4", "sail_main_1", "sail_main_2", "sail_main_3", "sail_main_4", "sail_mizzen_spanker", "sail_mizzen_1", "sail_mizzen_2", "sail_mizzen_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55)
+
+[sub_resource type="Resource" id="Resource_v4sl1"]
+script = ExtResource("1_xmcwh")
+key = 3
+label = "Close reach port"
+ideal_bearing_deg = -45.0
+peak_thrust = 0.65
+sail_ids = PackedStringArray("sail_jib_1", "sail_jib_2", "sail_jib_3", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_fore_4", "sail_main_1", "sail_main_2", "sail_main_3", "sail_main_4", "sail_mizzen_spanker", "sail_mizzen_1", "sail_mizzen_2", "sail_mizzen_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(-55, -55, -55, -55, -55, -55, -55, -55, -55, -55, -55, -55, -55, -55, -55)
+
+[sub_resource type="Resource" id="Resource_fvb81"]
+script = ExtResource("1_xmcwh")
+label = "Closed"
+ideal_bearing_deg = nan
+sail_ids = PackedStringArray("sail_jib_1", "sail_jib_2", "sail_jib_3", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_fore_4", "sail_main_1", "sail_main_2", "sail_main_3", "sail_main_4", "sail_mizzen_spanker", "sail_mizzen_1", "sail_mizzen_2", "sail_mizzen_3")
+deployed = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+angles_deg = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_dpvmb"]
+script = ExtResource("1_xmcwh")
+key = 5
+label = "Broad reach starboard"
+ideal_bearing_deg = 135.0
+peak_thrust = 1.0
+sail_ids = PackedStringArray("sail_jib_1", "sail_jib_2", "sail_jib_3", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_fore_4", "sail_main_1", "sail_main_2", "sail_main_3", "sail_main_4", "sail_mizzen_spanker", "sail_mizzen_1", "sail_mizzen_2", "sail_mizzen_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35)
+
+[sub_resource type="Resource" id="Resource_n3h58"]
+script = ExtResource("1_xmcwh")
+key = 6
+label = "Broad reach port"
+ideal_bearing_deg = -135.0
+peak_thrust = 1.0
+sail_ids = PackedStringArray("sail_jib_1", "sail_jib_2", "sail_jib_3", "sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_fore_4", "sail_main_1", "sail_main_2", "sail_main_3", "sail_main_4", "sail_mizzen_spanker", "sail_mizzen_1", "sail_mizzen_2", "sail_mizzen_3")
+deployed = PackedByteArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+angles_deg = PackedFloat32Array(-35, -35, -35, -35, -35, -35, -35, -35, -35, -35, -35, -35, -35, -35, -35)
+
+[resource]
+script = ExtResource("2_sgnk3")
+configs = Array[ExtResource("1_xmcwh")]([SubResource("Resource_r1c7n"), SubResource("Resource_ooh3k"), SubResource("Resource_v4sl1"), SubResource("Resource_fvb81"), SubResource("Resource_dpvmb"), SubResource("Resource_n3h58")])

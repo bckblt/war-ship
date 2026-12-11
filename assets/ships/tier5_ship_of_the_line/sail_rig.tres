@@ -1,0 +1,331 @@
+[gd_resource type="Resource" script_class="SailRig" format=3]
+
+[ext_resource type="Script" path="res://ship/sailing/sail_group_def.gd" id="1_4h6dn"]
+[ext_resource type="Script" path="res://ship/sailing/sail_def.gd" id="2_xor17"]
+[ext_resource type="Script" path="res://ship/sailing/sail_rig.gd" id="3_ibpfp"]
+
+[sub_resource type="Resource" id="Resource_q5cvy"]
+script = ExtResource("1_4h6dn")
+id = &"jib"
+sail_ids = PackedStringArray("sail_jib_1", "sail_jib_2", "sail_jib_3", "sail_jib_4")
+mast_axis_xz = Vector2(0, 30.244946)
+base_y = 11.764807
+top_y = 42.0
+
+[sub_resource type="Resource" id="Resource_7lj5e"]
+script = ExtResource("1_4h6dn")
+id = &"foremast"
+sail_ids = PackedStringArray("sail_fore_1", "sail_fore_2", "sail_fore_3", "sail_fore_4")
+mast_axis_xz = Vector2(1.4522813e-06, 16.612162)
+base_y = 9.759444
+top_y = 46.082
+
+[sub_resource type="Resource" id="Resource_x6sfw"]
+script = ExtResource("1_4h6dn")
+id = &"mainmast"
+sail_ids = PackedStringArray("sail_main_1", "sail_main_2", "sail_main_3", "sail_main_4")
+mast_axis_xz = Vector2(-1.4176366e-07, -1.6215873)
+base_y = 10.184645
+top_y = 51.6741
+
+[sub_resource type="Resource" id="Resource_xb278"]
+script = ExtResource("1_4h6dn")
+id = &"mizzenmast"
+sail_ids = PackedStringArray("sail_mizzen_spanker", "sail_mizzen_1", "sail_mizzen_2", "sail_mizzen_3")
+mast_axis_xz = Vector2(-1.5651704e-06, -17.903461)
+base_y = 10.801311
+top_y = 38.89464
+
+[sub_resource type="Resource" id="Resource_qmlpw"]
+script = ExtResource("2_xor17")
+id = &"sail_jib_1"
+group = &"jib"
+deployed_mesh = &"Sail_Jib_1"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray()
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(-0.60966134, 42, 30.244946)
+pivot = Vector3(0, 42, 30.244946)
+area = 103.17487497627735
+width = 27.82411
+height = 26.455853
+centre_of_effort = Vector3(-0.60966134, 28.772072, 30.244946)
+
+[sub_resource type="Resource" id="Resource_g55of"]
+script = ExtResource("2_xor17")
+id = &"sail_jib_2"
+group = &"jib"
+deployed_mesh = &"Sail_Jib_2"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray()
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(-0.52983195, 37.2, 28.563457)
+pivot = Vector3(0, 37.2, 28.563457)
+area = 120.4539830237627
+width = 24.327085
+height = 22.836899
+centre_of_effort = Vector3(-0.52983195, 25.781551, 28.563457)
+
+[sub_resource type="Resource" id="Resource_ccm8x"]
+script = ExtResource("2_xor17")
+id = &"sail_jib_3"
+group = &"jib"
+deployed_mesh = &"Sail_Jib_3"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray()
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(-0.4429285, 32, 26.713264)
+pivot = Vector3(0, 32, 26.713264)
+area = 100.17547754943371
+width = 20.481476
+height = 18.936047
+centre_of_effort = Vector3(-0.4429285, 22.531979, 26.713264)
+
+[sub_resource type="Resource" id="Resource_qtrsy"]
+script = ExtResource("2_xor17")
+id = &"sail_jib_4"
+group = &"jib"
+deployed_mesh = &"Sail_Jib_4"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray()
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(-0.3528368, 26.5, 24.865162)
+pivot = Vector3(0, 26.5, 24.865162)
+area = 90.02250400185585
+width = 16.631674
+height = 14.735193
+centre_of_effort = Vector3(-0.3528368, 19.132404, 24.865162)
+
+[sub_resource type="Resource" id="Resource_4mqnx"]
+script = ExtResource("2_xor17")
+id = &"sail_fore_1"
+group = &"foremast"
+deployed_mesh = &"Sail_Fore_1"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray("Yard_Fore_1")
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(1.9073486e-06, 21.824322, 19.10997)
+pivot = Vector3(1.4522813e-06, 22, 16.612162)
+area = 420.00375020504
+width = 34.777348
+height = 12.0648775
+centre_of_effort = Vector3(1.9073486e-06, 15.791883, 19.10997)
+
+[sub_resource type="Resource" id="Resource_nbegv"]
+script = ExtResource("2_xor17")
+id = &"sail_fore_2"
+group = &"foremast"
+deployed_mesh = &"Sail_Fore_2"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray("Yard_Fore_2")
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(1.9073486e-06, 32.442493, 18.815434)
+pivot = Vector3(1.4393415e-06, 32.6, 16.464148)
+area = 325.0042361021042
+width = 31.733837
+height = 10.307941
+centre_of_effort = Vector3(1.9073486e-06, 27.288523, 18.815434)
+
+[sub_resource type="Resource" id="Resource_8yxfd"]
+script = ExtResource("2_xor17")
+id = &"sail_fore_3"
+group = &"foremast"
+deployed_mesh = &"Sail_Fore_3"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray("Yard_Fore_3")
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(9.536743e-07, 40.463036, 18.460226)
+pivot = Vector3(1.4295757e-06, 40.6, 16.35244)
+area = 205.00109404325485
+width = 26.705128
+height = 7.712517
+centre_of_effort = Vector3(9.536743e-07, 36.606777, 18.460226)
+
+[sub_resource type="Resource" id="Resource_34kda"]
+script = ExtResource("2_xor17")
+id = &"sail_fore_4"
+group = &"foremast"
+deployed_mesh = &"Sail_Fore_4"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray("Yard_Fore_4")
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(9.536743e-07, 46.082, 18.12775)
+pivot = Vector3(1.4227396e-06, 46.2, 16.274244)
+area = 115.00068339705467
+width = 21.454275
+height = 5.2861137
+centre_of_effort = Vector3(9.536743e-07, 43.438942, 18.12775)
+
+[sub_resource type="Resource" id="Resource_paqak"]
+script = ExtResource("2_xor17")
+id = &"sail_main_1"
+group = &"mainmast"
+deployed_mesh = &"Sail_Main_1"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray("Yard_Main_1")
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(0, 23.81168, 1.1027384)
+pivot = Vector3(-1.4176366e-07, 24, -1.6215873)
+area = 520.0022125244141
+width = 38.26542
+height = 13.627035
+centre_of_effort = Vector3(0, 16.998161, 1.1027384)
+
+[sub_resource type="Resource" id="Resource_vqoyo"]
+script = ExtResource("2_xor17")
+id = &"sail_main_2"
+group = &"mainmast"
+deployed_mesh = &"Sail_Main_2"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray("Yard_Main_2")
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(0, 35.831432, 0.6268598)
+pivot = Vector3(-1.6923461e-07, 36, -1.9358183)
+area = 399.99989438056946
+width = 34.91246
+height = 11.575523
+centre_of_effort = Vector3(0, 30.04367, 0.6268598)
+
+[sub_resource type="Resource" id="Resource_22lp5"]
+script = ExtResource("2_xor17")
+id = &"sail_main_3"
+group = &"mainmast"
+deployed_mesh = &"Sail_Main_3"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray("Yard_Main_3")
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(0, 45.05356, 0.12956786)
+pivot = Vector3(-1.9029567e-07, 45.2, -2.1767287)
+area = 255.0014009475708
+width = 29.618578
+height = 8.689953
+centre_of_effort = Vector3(0, 40.70858, 0.12956786)
+
+[sub_resource type="Resource" id="Resource_xyt2s"]
+script = ExtResource("2_xor17")
+id = &"sail_main_4"
+group = &"mainmast"
+deployed_mesh = &"Sail_Main_4"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray("Yard_Main_4")
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(0, 51.6741, -0.32289672)
+pivot = Vector3(-2.054047e-07, 51.8, -2.349556)
+area = 145.00059670209885
+width = 23.849232
+height = 6.049553
+centre_of_effort = Vector3(0, 48.649323, -0.32289672)
+
+[sub_resource type="Resource" id="Resource_7inkh"]
+script = ExtResource("2_xor17")
+id = &"sail_mizzen_spanker"
+group = &"mizzenmast"
+deployed_mesh = &"Sail_Mizzen_Spanker"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray("Boom_Mizzen_Spanker")
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(-0.55487347, 28.057789, -26.109426)
+pivot = Vector3(-1.5651704e-06, 11.5, -17.903461)
+area = 209.99998140335083
+width = 16.763721
+height = 17.256477
+centre_of_effort = Vector3(-0.55487347, 19.42955, -26.109426)
+
+[sub_resource type="Resource" id="Resource_q7vfp"]
+script = ExtResource("2_xor17")
+id = &"sail_mizzen_1"
+group = &"mizzenmast"
+deployed_mesh = &"Sail_Mizzen_1"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray("Yard_Mizzen_1")
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(-1.9073486e-06, 25.865013, -16.708866)
+pivot = Vector3(-1.6316039e-06, 26, -18.663374)
+area = 230.00200235843658
+width = 25.214731
+height = 9.46796
+centre_of_effort = Vector3(-1.9073486e-06, 21.131033, -16.708866)
+
+[sub_resource type="Resource" id="Resource_xavgo"]
+script = ExtResource("2_xor17")
+id = &"sail_mizzen_2"
+group = &"mizzenmast"
+deployed_mesh = &"Sail_Mizzen_2"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray("Yard_Mizzen_2")
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(-1.9073486e-06, 33.47963, -17.288876)
+pivot = Vector3(-1.6664243e-06, 33.6, -19.061672)
+area = 150.0006421804428
+width = 21.455881
+height = 7.215439
+centre_of_effort = Vector3(-1.9073486e-06, 29.87191, -17.288876)
+
+[sub_resource type="Resource" id="Resource_t5834"]
+script = ExtResource("2_xor17")
+id = &"sail_mizzen_3"
+group = &"mizzenmast"
+deployed_mesh = &"Sail_Mizzen_3"
+rigging_meshes = PackedStringArray()
+sail_bones = PackedStringArray("Yard_Mizzen_3")
+shared_bones = PackedStringArray()
+attachment_bones = PackedStringArray()
+rigging_deployed_only = PackedStringArray()
+rigging_furled_only = PackedStringArray()
+furl_point = Vector3(-1.9073486e-06, 38.89464, -17.77295)
+pivot = Vector3(-1.6911652e-06, 39, -19.344675)
+area = 85.00007784366608
+width = 17.299252
+height = 5.0057755
+centre_of_effort = Vector3(-1.9073486e-06, 36.391754, -17.77295)
+
+[resource]
+script = ExtResource("3_ibpfp")
+asset_name = "tier5_ship_of_the_line"
+groups = Array[ExtResource("1_4h6dn")]([SubResource("Resource_q5cvy"), SubResource("Resource_7lj5e"), SubResource("Resource_x6sfw"), SubResource("Resource_xb278")])
+sails = Array[ExtResource("2_xor17")]([SubResource("Resource_qmlpw"), SubResource("Resource_g55of"), SubResource("Resource_ccm8x"), SubResource("Resource_qtrsy"), SubResource("Resource_4mqnx"), SubResource("Resource_nbegv"), SubResource("Resource_8yxfd"), SubResource("Resource_34kda"), SubResource("Resource_paqak"), SubResource("Resource_vqoyo"), SubResource("Resource_22lp5"), SubResource("Resource_xyt2s"), SubResource("Resource_7inkh"), SubResource("Resource_q7vfp"), SubResource("Resource_xavgo"), SubResource("Resource_t5834")])
