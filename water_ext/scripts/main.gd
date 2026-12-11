@@ -58,8 +58,8 @@ func _ensure_weather() -> void:
 		weather = WeatherManager.new()
 		add_child(weather)
 	if atmosphere_enabled and _atmosphere == null:
-		var env: Environment
-		var sun: DirectionalLight3D
+		var env: Environment = null
+		var sun: DirectionalLight3D = null
 		for sibling in get_parent().get_children():
 			if sibling is WorldEnvironment and env == null:
 				env = sibling.environment
@@ -145,6 +145,8 @@ func _bind_clipmap() -> bool:
 		ocean_material.set_shader_parameter("time", ocean_time)
 	_mask_members.clear()
 	_apply_wave_mode()
+	foam_sub_near.bind_depth_maps(foam_top_depth, foam_bottom_depth)
+	foam_sub_far.bind_depth_maps(foam_top_depth, foam_bottom_depth)
 	set_foam_enabled(near_foam, foam_sub_near)
 	set_foam_enabled(far_foam, foam_sub_far)
 	set_depth_foam_enabled()
@@ -186,14 +188,14 @@ func _process(delta) -> void:
 			foam_sub_near.set_depth_coverage(depth_coverage)
 			foam_sub_near.update(capture_center, elapsed_s, wave_time)
 			if foam_sub_near.foam_texture != null:
-				ocean_material.set_shader_parameter("foam_map_near", foam_sub_near.foam_texture)
+				FoamSubviewport.bind_texture(ocean_material, &"foam_map_near", foam_sub_near.foam_texture)
 				ocean_material.set_shader_parameter("foam_coverage", foam_sub_near.capture_coverage)
 
 		if(far_foam):
 			foam_sub_far.set_depth_coverage(depth_coverage)
 			foam_sub_far.update(capture_center, elapsed_s, wave_time)
 			if foam_sub_far.foam_texture != null:
-				ocean_material.set_shader_parameter("foam_map_far", foam_sub_far.foam_texture)
+				FoamSubviewport.bind_texture(ocean_material, &"foam_map_far", foam_sub_far.foam_texture)
 				ocean_material.set_shader_parameter("foam_coverage_far", foam_sub_far.capture_coverage)
 		
 		if(depth_foam && (near_foam || far_foam)):
@@ -207,11 +209,9 @@ func set_foam_enabled(value: bool, subviewport: FoamSubviewport) -> void:
 	if is_node_ready() and ocean_material != null:
 		ocean_material.set_shader_parameter("far_foam_enabled", far_foam)
 		ocean_material.set_shader_parameter("near_foam_enabled", near_foam)
-		var update_foam_maps: Callable = func():
-			ocean_material.set_shader_parameter("foam_map_near", foam_sub_near.foam_texture)
-			ocean_material.set_shader_parameter("foam_map_far", foam_sub_far.foam_texture)
-			
-		subviewport.set_enabled(value, update_foam_maps)
+		subviewport.set_enabled(value)
+		var map := &"foam_map_near" if subviewport == foam_sub_near else &"foam_map_far"
+		FoamSubviewport.bind_texture(ocean_material, map, subviewport.foam_texture)
 
 func set_depth_foam_enabled() -> void:
 	if is_node_ready() and ocean_material != null:

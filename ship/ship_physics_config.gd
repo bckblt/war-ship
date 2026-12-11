@@ -109,7 +109,7 @@ func level_in_tier() -> int:
 
 
 func is_level_valid() -> bool:
-	return (level - 1) / LEVELS_PER_TIER + 1 == tier
+	return (tier - 1) * LEVELS_PER_TIER < level and level <= tier * LEVELS_PER_TIER
 
 
 func anchor_deploy_time() -> float:

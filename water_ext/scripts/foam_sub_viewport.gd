@@ -21,6 +21,17 @@ var capture_center := Vector2.ZERO
 var wave_data_initialized := false
 var ocean_settings: OceanSettings = preload("res://water_ext/resources/ocean_settings.tres")
 
+func _ready() -> void:
+	init_history()
+
+# Tool scripts also run while editing. Keep live render targets out of saved ShaderMaterials.
+static func bind_texture(material: ShaderMaterial, parameter: StringName, texture: Texture2D) -> void:
+	RenderingServer.material_set_param(material.get_rid(), parameter, texture.get_rid() if texture != null else RID())
+
+func bind_depth_maps(top: SubViewport, bottom: SubViewport) -> void:
+	bind_texture(m_foam, &"depth_top", top.get_texture())
+	bind_texture(m_foam, &"depth_bottom", bottom.get_texture())
+
 func update(center: Vector2, elapsed_s: float, wave_time: float) -> void:
 	if !history_initialized:
 		if !init_history():
@@ -90,10 +101,11 @@ func init_history() -> bool:
 	m_history_a = history_a.get_node("ColorRect").material
 	m_history_b = history_b.get_node("ColorRect").material
 
-	m_history_a.set_shader_parameter("current_foam", get_texture())
-	m_history_b.set_shader_parameter("current_foam", get_texture())
-	m_history_a.set_shader_parameter("history_foam", history_b.get_texture())
-	m_history_b.set_shader_parameter("history_foam", history_a.get_texture())
+	bind_texture(m_history_a, &"current_foam", get_texture())
+	bind_texture(m_history_b, &"current_foam", get_texture())
+	bind_texture(m_history_a, &"history_foam", history_b.get_texture())
+	bind_texture(m_history_b, &"history_foam", history_a.get_texture())
+	foam_texture = history_a.get_texture()
 
 	history_a.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	history_b.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -109,7 +121,7 @@ func init_wave_data() -> bool:
 	wave_data_initialized = true
 	return true
 
-func set_enabled(enabled: bool, updateFoamMaps: Callable) -> void:
+func set_enabled(enabled: bool) -> void:
 	render_target_update_mode = SubViewport.UPDATE_DISABLED
 	history_a.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	history_b.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -118,7 +130,6 @@ func set_enabled(enabled: bool, updateFoamMaps: Callable) -> void:
 		var image = Image.create(1,1,false, Image.FORMAT_R8)
 		image.fill(Color.BLACK)
 		foam_texture = ImageTexture.create_from_image(image)
-		updateFoamMaps.call()
 
 func set_depth_coverage(depth_coverage: float) -> void:
 	m_foam.set_shader_parameter("depth_coverage", depth_coverage)

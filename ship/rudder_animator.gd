@@ -22,9 +22,9 @@ func setup(ship: Node3D, ctrl: RudderController, rig: RudderRig) -> bool:
 		if _rudder_node == null:
 			return false
 		_node_base_basis = _rudder_node.basis
-		var to_ship := ship.global_transform.affine_inverse() * _rudder_node.global_transform
-		_axis_skel = (to_ship.basis.inverse() * rig.hinge_axis).normalized()
-		pivot_ship = to_ship.origin
+		var rudder_to_ship := ship.global_transform.affine_inverse() * _rudder_node.global_transform
+		_axis_skel = (rudder_to_ship.basis.inverse() * rig.hinge_axis).normalized()
+		pivot_ship = rudder_to_ship.origin
 		return true
 	skeleton = ship.get_node_or_null(rig.skeleton_path) as Skeleton3D
 	if skeleton == null:
@@ -33,23 +33,21 @@ func setup(ship: Node3D, ctrl: RudderController, rig: RudderRig) -> bool:
 	if _bone < 0:
 		return false
 	_base = skeleton.get_bone_global_pose(_bone)
-	var to_ship := ship.global_transform.affine_inverse() * skeleton.global_transform
-	_axis_skel = (to_ship.basis.inverse() * rig.hinge_axis).normalized()
-	pivot_ship = to_ship * _base.origin
+	var skeleton_to_ship := ship.global_transform.affine_inverse() * skeleton.global_transform
+	_axis_skel = (skeleton_to_ship.basis.inverse() * rig.hinge_axis).normalized()
+	pivot_ship = skeleton_to_ship * _base.origin
 	return true
 
 
 func _process(_delta: float) -> void:
 	if controller == null or controller.angle_deg == _last:
 		return
-	if _rudder_node != null:
-		_last = controller.angle_deg
-		var rot := Basis(_axis_skel, _sign * controller.angle_rad())
-		_rudder_node.basis = _node_base_basis * rot
-		return
-	if _bone < 0:
+	if _rudder_node == null and _bone < 0:
 		return
 	_last = controller.angle_deg
 	var rot := Basis(_axis_skel, _sign * controller.angle_rad())
+	if _rudder_node != null:
+		_rudder_node.basis = _node_base_basis * rot
+		return
 	var pose := Transform3D(rot * _base.basis, _base.origin)
 	skeleton.set_bone_global_pose_override(_bone, pose, 1.0, true)

@@ -9,6 +9,7 @@ extends "res://ship/ship_buoyancy.gd"
 @export var rudder_rig: RudderRig
 ## Set before spawning to enable sail, rudder and anchor controllers and passive wind alignment.
 @export var sailing_controls_enabled := true
+@export var wind_alignment_enabled := true
 const ShipModifiers = preload("res://ship/ship_modifiers.gd")
 var modifiers: ShipModifiers
 var rudder_controller: RudderController
@@ -72,7 +73,7 @@ func _ready() -> void:
 func _refresh_sailing_modifiers() -> void:
 	rudder_controller.acceleration_deg = modifiers.rudder_acceleration()
 	anchor_controller.retrieval_duration = modifiers.anchor_duration()
-	if sail_controller != null:
+	if sail_controller != null and sail_controller.config_set != null:
 		sail_controller.duration = modifiers.sail_duration()
 
 
@@ -91,7 +92,8 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		_apply_yaw_drag(state)
 		if sailing_controls_enabled:
 			_apply_rudder_forces(state)
-			_apply_wind_alignment(state)
+			if wind_alignment_enabled:
+				_apply_wind_alignment(state)
 		_apply_capsize(state)
 		if anchor_controller != null:
 			anchor_controller.apply(state)
@@ -135,11 +137,11 @@ var last_yaw_torque := 0.0
 
 ## Anisotropic resistance in the ship's horizontal axes (ShipAxes): per axis linear + quadratic in the water-relative
 ## velocity. This replaces the isotropic horizontal term of the base hull sample, so nothing is counted twice.
-func _horizontal_hull_drag(basis: Basis, velocity: Vector3, wetted_area: float) -> Vector3:
+func _horizontal_hull_drag(ship_basis: Basis, velocity: Vector3, wetted_area: float) -> Vector3:
 	if physics_config == null:
-		return super._horizontal_hull_drag(basis, velocity, wetted_area)
-	var fwd := _flat(basis * ShipAxes.FORWARD)
-	var stbd := _flat(basis * ShipAxes.STARBOARD)
+		return super._horizontal_hull_drag(ship_basis, velocity, wetted_area)
+	var fwd := _flat(ship_basis * ShipAxes.FORWARD)
+	var stbd := _flat(ship_basis * ShipAxes.STARBOARD)
 	var vf := velocity.dot(fwd)
 	var vs := velocity.dot(stbd)
 	var pc := physics_config
@@ -159,11 +161,11 @@ func _apply_yaw_drag(state: PhysicsDirectBodyState3D) -> void:
 	var w := state.angular_velocity.y
 	last_yaw_torque = -physics_config.yaw_drag * (physics_config.yaw_linear * w + physics_config.yaw_quadratic * absf(w) * w)
 	state.apply_torque(Vector3.UP * last_yaw_torque)
-	var inertia := state.inverse_inertia_tensor.inverse()
+	var inertia_tensor := state.inverse_inertia_tensor.inverse()
 	var wv := state.angular_velocity
 	var horizontal := Vector3(wv.x, 0.0, wv.z)
 	var vertical := Vector3(0.0, wv.y, 0.0)
-	state.apply_torque(-(inertia * (horizontal * physics_config.roll_pitch_damp + vertical * physics_config.yaw_damp)))
+	state.apply_torque(-(inertia_tensor * (horizontal * physics_config.roll_pitch_damp + vertical * physics_config.yaw_damp)))
 
 
 ## Last rudder force (world, N), submerged fraction and water-relative flow at the blade, for diagnostics.
@@ -183,7 +185,7 @@ func _apply_rudder_forces(state: PhysicsDirectBodyState3D) -> void:
 	if not rudder_forces_enabled or rc == null or not rc.has_blade or ocean == null:
 		return
 	var pc := physics_config
-	var basis := state.transform.basis
+	var ship_basis := state.transform.basis
 	var world_point := state.transform * rc.pivot
 	var time := ocean.physics_time(state.step)
 	var water_y := _surface_height_at(world_point, time)
@@ -198,8 +200,8 @@ func _apply_rudder_forces(state: PhysicsDirectBodyState3D) -> void:
 	var offset := point - state.transform.origin
 	var flow := _current_at(point, time) - state.get_velocity_at_local_position(offset)
 	flow.y = 0.0
-	var fwd := _flat(basis * ShipAxes.FORWARD)
-	var stbd := _flat(basis * ShipAxes.STARBOARD)
+	var fwd := _flat(ship_basis * ShipAxes.FORWARD)
+	var stbd := _flat(ship_basis * ShipAxes.STARBOARD)
 	var d := rc.angle_rad()
 	var n := stbd * cos(d) + fwd * sin(d)
 	var area := pc.rudder_area * frac
@@ -242,7 +244,6 @@ func _apply_wind_alignment(state: PhysicsDirectBodyState3D) -> void:
 	var wind := weather.get_wind_velocity(Vector2(origin.x, origin.z))
 	if wind.length() < pc.min_breeze:
 		wind = (wind.normalized() if wind.length() > 0.0001 else Vector2.RIGHT) * pc.min_breeze
-	var fwd := _flat(state.transform.basis * ShipAxes.FORWARD)
 	var stbd := _flat(state.transform.basis * ShipAxes.STARBOARD)
 	var wdir := Vector2(wind.x, wind.y).normalized()
 	# bow should point along the wind velocity: err > 0 means the wind direction lies to starboard of the bow
@@ -288,8 +289,8 @@ func _apply_capsize(state: PhysicsDirectBodyState3D) -> void:
 	capsize_critical = tilt_deg >= pc.capsize_critical_heel_deg
 	if tilt_deg >= pc.capsize_irreversible_heel_deg and pc.can_capsize():
 		capsized = true
-	# Emergency closure (key 4 requested) ends the vulnerability at once, while the sails are still easing off.
-	var closing := sail_controller != null and sail_controller.target_key == 4
+	# Targeting fully furled ends the vulnerability while the sails are still easing off.
+	var closing := sail_controller != null and sail_controller.targets_fully_furled()
 	var vulnerable := pc.can_capsize() and not closing and last_wind_speed >= pc.capsize_wind_speed and is_sailing_incorrect()
 	capsize_protected = not vulnerable and not capsized
 	protection_weight = move_toward(protection_weight, 1.0 if capsize_protected else 0.0, state.step / maxf(pc.protection_blend_time, 0.01))

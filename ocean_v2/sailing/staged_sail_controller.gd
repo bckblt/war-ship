@@ -33,6 +33,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _step_stage(step: int) -> void:
+	if step > 0 and external_lock.is_valid() and external_lock.call():
+		return
 	var next := clampi(target_stage + step, 0, stages.size())
 	if next == target_stage:
 		return
@@ -45,7 +47,12 @@ func _step_stage(step: int) -> void:
 			_target_fraction[i] = goal
 			_elapsed_s[i] = 0.0
 	transitioning = true
+	transition_started.emit(target_stage, false)
 	advance(0.0)
+
+
+func targets_fully_furled() -> bool:
+	return target_stage == 0
 
 
 func advance(delta: float) -> void:
@@ -60,3 +67,5 @@ func advance(delta: float) -> void:
 		deployment[i] = lerpf(_start_fraction[i], _target_fraction[i], smoothstep(0.0, 1.0, t))
 		progress = minf(progress, t)
 	transitioning = progress < 1.0
+	if not transitioning:
+		transition_finished.emit(target_stage)

@@ -2,6 +2,7 @@ class_name NavigationHUD
 extends CanvasLayer
 
 const Instrument = preload("res://ui/sailing_instrument.gd")
+const StagedSailController := preload("res://ocean_v2/sailing/staged_sail_controller.gd")
 const MS_TO_KNOTS := 1.0 / 0.514444
 const CARDINALS := ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
 const ANCHOR_STATES := ["Stowed", "Releasing", "Descending", "Holding", "Retrieving"]
@@ -72,22 +73,10 @@ func set_ship(new_ship: BaseShip) -> void:
 	flow.alignment = FlowContainer.ALIGNMENT_CENTER
 	flow.add_theme_constant_override("h_separation", 5)
 	flow.add_theme_constant_override("v_separation", 4)
-	if _sails != null and _sails.config_set != null:
+	if _sails is StagedSailController or (_sails != null and _sails.config_set != null):
 		var box := _card(flow)
-		var row := HBoxContainer.new()
-		box.add_child(row)
-		for key in range(1, 7):
-			var config := _sails.config_set.get_config(key)
-			if config == null:
-				continue
-			var icon := _instrument(row, Instrument.Kind.SAIL, Vector2(34, 44))
-			icon.key = key
-			icon.furled = not config.deployed.has(1)
-			for i in config.deployed.size():
-				if config.deployed[i] != 0:
-					icon.angle = -config.angle_rad(config.sail_ids[i])
-					break
-			_icons.append(icon)
+		if _sails.config_set != null:
+			_add_config_icons(box)
 		_sail_state = _label(box)
 		_sail_bar = _bar(box)
 		_sails.transition_started.connect(_sail_changed.unbind(1))
@@ -153,11 +142,31 @@ func _bar(parent: Control) -> ProgressBar:
 	parent.add_child(bar)
 	return bar
 
+func _add_config_icons(box: Control) -> void:
+	var row := HBoxContainer.new()
+	box.add_child(row)
+	for key in range(1, 7):
+		var config := _sails.config_set.get_config(key)
+		if config == null:
+			continue
+		var icon := _instrument(row, Instrument.Kind.SAIL, Vector2(34, 44))
+		icon.key = key
+		icon.furled = not config.deployed.has(1)
+		for i in config.deployed.size():
+			if config.deployed[i] != 0:
+				icon.angle = -config.angle_rad(config.sail_ids[i])
+				break
+		_icons.append(icon)
+
 func _sail_changed(_key := 0) -> void:
-	var active := _sails.config_set.get_config(_sails.current_key)
-	var target := _sails.config_set.get_config(_sails.target_key)
-	_sail_state.text = ("%s → %s" % [active.label, target.label]) if _sails.transitioning else active.label
-	if _sails.transitioning or (_anchor != null and _anchor.sails_locked()):
+	var staged := _sails as StagedSailController
+	if staged != null:
+		_sail_state.text = "Sails [W/S] · Target stage %d/%d" % [staged.target_stage, staged.stages.size()]
+	else:
+		var active := _sails.config_set.get_config(_sails.current_key)
+		var target := _sails.config_set.get_config(_sails.target_key)
+		_sail_state.text = ("%s → %s" % [active.label, target.label]) if _sails.transitioning else active.label
+	if (staged == null and _sails.transitioning) or (_anchor != null and _anchor.sails_locked()):
 		_sail_state.text += " · Locked"
 	for icon in _icons:
 		icon.selected = icon.key == _sails.current_key
@@ -170,7 +179,7 @@ func _anchor_changed(state: int) -> void:
 	_anchor_state.text = "Anchor [X] · " + ANCHOR_STATES[state]
 	_anchor_bar.visible = state in [AnchorController.State.RELEASING, AnchorController.State.DESCENDING, AnchorController.State.RETRIEVING]
 	_update_anchor_progress()
-	if _sails != null:
+	if _sail_state != null:
 		_sail_changed()
 
 func _update_anchor_progress() -> void:

@@ -1,7 +1,7 @@
 class_name ShipSwitcherHUD
 extends CanvasLayer
 ## Top-center instant ship switcher for the 5 WarShip Tiers (+ legacy Pinnace).
-## Works seamlessly in both main.tscn (OceanWater + legacy sailing/HUD) and OceanShipPreview.tscn (Ocean V2).
+## Uses each ship's staged sails on the main ocean and in the Ocean V2 preview.
 
 const StagedSailScript = preload("res://ocean_v2/sailing/staged_sail_controller.gd")
 const ApparentWindAnimatorScript = preload("res://ocean_v2/sailing/apparent_wind_sail_animator.gd")
@@ -296,11 +296,13 @@ func switch_to(index: int) -> void:
 		new_ship.ocean_provider = weather_ctrl
 		new_ship.sailing_controls_enabled = false
 		new_ship.wake_enabled = false
-		_attach_ocean_v2_sailing(new_ship, SHIPS[index]["stages"])
 	else:
 		new_ship.ocean_path = NodePath("../Ocean")
 		new_ship.sailing_controls_enabled = true
 		new_ship.wake_enabled = true
+		new_ship.sail_configs = null
+		new_ship.wind_alignment_enabled = false
+	_attach_ocean_v2_sailing(new_ship, SHIPS[index]["stages"])
 
 	parent.add_child(new_ship)
 	new_ship.linear_velocity = horiz_vel

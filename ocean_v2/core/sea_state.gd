@@ -32,6 +32,8 @@ const SEAWATER_DENSITY_KG_M3 := 1025.0
 			wind_direction = value
 			emit_changed()
 
+# Keep the serialized SeaState.seed property used by scenes and spectrum callers.
+@warning_ignore("shadowed_global_identifier")
 @export var seed: int = 42:
 	set(value):
 		if seed != value:

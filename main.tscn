@@ -4,6 +4,11 @@
 [ext_resource type="Script" path="res://ui/wind_debug_panel.gd" id="21_wind"]
 [ext_resource type="Script" path="res://ui/navigation_hud.gd" id="22_nav"]
 [ext_resource type="Script" path="res://ui/ship_switcher_hud.gd" id="23_switcher"]
+[ext_resource type="Script" path="res://ocean_v2/sailing/staged_sail_controller.gd" id="3_stages"]
+[ext_resource type="Script" path="res://ocean_v2/sailing/apparent_wind_sail_animator.gd" id="4_animator"]
+[ext_resource type="Script" path="res://ocean_v2/sailing/sail_apparent_wind.gd" id="5_apparent_wind"]
+[ext_resource type="Script" path="res://ocean_v2/sailing/automatic_sail_trim.gd" id="6_trim"]
+[ext_resource type="Script" path="res://ocean_v2/sailing/sail_aerodynamics.gd" id="7_aero"]
 [ext_resource type="PackedScene" uid="uid://ct103siyho7v8" path="res://water_ext/scenes/FoamScene.tscn" id="9_ocean"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ocean"]
@@ -61,6 +66,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 271.681, 38.43338, -58.256866
 
 [node name="ShipBody" parent="." unique_id=658489403 instance=ExtResource("20_ship")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 271.681, 37.2997, -58.256866)
+sail_configs = null
+wind_alignment_enabled = false
+
+[node name="SailController" type="Node" parent="ShipBody"]
+script = ExtResource("3_stages")
+stages = Array[PackedStringArray]([PackedStringArray("sail_main_1", "sail_fore_1"), PackedStringArray("sail_jib_1", "sail_jib_2")])
+
+[node name="SailAnimator" type="Node" parent="ShipBody/SailController" node_paths=PackedStringArray("apparent_wind")]
+script = ExtResource("4_animator")
+apparent_wind = NodePath("../../ApparentWind")
+
+[node name="ApparentWind" type="Node" parent="ShipBody"]
+process_physics_priority = 1
+script = ExtResource("5_apparent_wind")
+
+[node name="SailAerodynamics" type="Node" parent="ShipBody" node_paths=PackedStringArray("apparent_wind")]
+process_physics_priority = 2
+script = ExtResource("7_aero")
+apparent_wind = NodePath("../ApparentWind")
+
+[node name="AutomaticTrim" type="Node" parent="ShipBody" node_paths=PackedStringArray("sails", "apparent_wind")]
+process_physics_priority = 3
+script = ExtResource("6_trim")
+sails = NodePath("../SailController")
+apparent_wind = NodePath("../ApparentWind")
 
 [node name="WindDebugPanel" type="CanvasLayer" parent="."]
 script = ExtResource("21_wind")

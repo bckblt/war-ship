@@ -25,7 +25,7 @@ static func force_coefficient(sail: SailDef, trim_rad: float, unit_flow: Vector3
 func _physics_process(_delta: float) -> void:
 	_ship.last_sail_force = Vector3.ZERO
 	_ship.last_sail_yaw_torque = 0.0
-	_ship.last_wind_speed = _ship.ocean_provider.true_wind_velocity_m_s.length()
+	_ship.last_wind_speed = apparent_wind.true_wind_velocity_m_s.length()
 	if not _ship.sail_forces_enabled:
 		return
 	var sails := _ship.sail_controller

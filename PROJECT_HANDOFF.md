@@ -1,6 +1,6 @@
 # Ocean v2 handoff
 
-Open [OceanShipPreview.tscn](ocean_v2/OceanShipPreview.tscn) for the floating pinnace or [OceanV2.tscn](ocean_v2/OceanV2.tscn) for water alone. Keep all future prompts and reports concise and in English. Preserve the legacy `main.tscn`, ocean and sailing systems, calibrated ship physics, and original assets.
+Run [main.tscn](main.tscn) to start on the schooner. F1–F5 select the five ship tiers and F6 selects the pinnace. [OceanShipPreview.tscn](ocean_v2/OceanShipPreview.tscn) starts on the pinnace and supports the same ship selection on Ocean V2. [OceanV2.tscn](ocean_v2/OceanV2.tscn) shows water alone. Keep future prompts and reports concise and in English. Preserve both oceans, legacy sailing support, calibrated ship physics and original assets.
 
 ## Completed milestones
 
@@ -31,10 +31,15 @@ Open [OceanShipPreview.tscn](ocean_v2/OceanShipPreview.tscn) for the floating pi
 - `WeatherController.set_preset(preset, downwind)` selects a sea. Omitting the heading allows a seeded turn. Presets in **wind m/s, Hs m, peak period s** are Calm (3, 0.3, 3), Light (6, 0.8, 5), **Normal (10, 1.5, 7)**, Rough (15, 3, 9) and Storm (22, 5, 11). Initial downwind is +Z. Read `true_wind_velocity_m_s` or call `set_wind_velocity(Vector3.ZERO)` to transition to still air.
 - Read `samples[sail.id]` on `ShipBody/ApparentWind` for `world_m_s`, `ship_local_m_s`, `speed_m_s`, `wind_from_bearing_rad` and the matching `trim_angle_rad`. Bearing is measured from the bow, positive to starboard, and defaults to zero when the ship-local horizontal projection vanishes. Speed is the full 3D magnitude and can reach zero.
 - Each physics tick samples wind after deployment, applies forces at the same pose using `centre_offset_world_m`, then advances trim for the next tick. Fully furled sails and zero apparent wind produce zero force.
+- `ShipBody/ApparentWind.true_wind_velocity_m_s` caches one world-space reading per tick. Main samples its existing ocean weather at the ship’s XZ, including gusts. The preview reads its Ocean V2 provider.
 
-## Ship preview and verification
+## Main ship, preview and verification
 
-`ShipBody` spawns at (0, −1, 0), placing its local +1 m design waterline at sea level. It retains the 389330 kg mass, local center of mass (0.013, 1.61368, −1.936), collision hull and 12 buoyancy samples. The clipmap follows `ShipBody`. The preview animates W/S deployment and automatic trim independently through the existing sail bones and rope attachments. Ocean V2 supplies sail forces directly. Rudder, anchor, passive wind alignment, numeric 1–6 controls, legacy wake and weather HUD are disabled.
+In main, W/S changes the selected ship’s target stage on the navigation HUD. The schooner has two deployment groups and the pinnace has four. Stage changes can interrupt a sail’s 3 s transition. Ship modifiers still affect the A/D rudder and X anchor. Targeting stage 0 restores capsize protection while the ship is recoverable. X can release the anchor once all sails finish furling, and W stays locked until retrieval finishes. Each ship uses the main ocean for buoyancy and wake, with per-sail aerodynamics as its sole sail thrust and passive wind alignment disabled.
+
+**Main verification.** Before fleet integration, the pinnace passed 33 scripted checks covering stage timing, HUD updates, anchor locking, capsize protection and live sail thrust. After integration, a Vulkan run verified ship selection, cumulative W/S stages and HUD rebinding across all six ships. That run aborted at shutdown with a heap corruption error, also seen in an earlier short run. Hands-on sailing and visual checks are pending.
+
+In the preview, `ShipBody` spawns at (0, −1, 0), placing its local +1 m design waterline at sea level. It retains the 389330 kg mass, local center of mass (0.013, 1.61368, −1.936), collision hull and 12 buoyancy samples. The clipmap follows `ShipBody`. The preview animates W/S deployment and automatic trim independently through the existing sail bones and rope attachments. Ocean V2 supplies sail forces directly. Rudder, anchor, passive wind alignment, numeric 1–6 controls, legacy wake and weather HUD are disabled.
 
 **S1–S4 verification.** Godot parsed the sail scripts and preview scene. Pending gameplay checks include reversing W/S mid-deployment, comparing apparent wind across sails as the ship rolls, checking trim near headwind and in calm air, and observing acceleration and heel as sail groups open.
 

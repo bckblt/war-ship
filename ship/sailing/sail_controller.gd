@@ -50,6 +50,10 @@ func is_locked() -> bool:
 	return transitioning
 
 
+func targets_fully_furled() -> bool:
+	return target_key == emergency_key
+
+
 ## Returns true if the request was accepted.
 func request(key: int) -> bool:
 	if config_set == null or config_set.get_config(key) == null:

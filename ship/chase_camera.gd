@@ -100,12 +100,12 @@ func _ready() -> void:
 
 
 func _initialize_ship_bounds() -> void:
-	var to_local := ship.global_transform.affine_inverse()
+	var world_to_ship := ship.global_transform.affine_inverse()
 	for item in ship.find_children("*", "MeshInstance3D", true, false):
 		var instance := item as MeshInstance3D
 		if instance.mesh == null:
 			continue
-		var mesh_to_ship := to_local * instance.global_transform
+		var mesh_to_ship := world_to_ship * instance.global_transform
 		var source := instance.get_aabb()
 		if instance.custom_aabb != AABB():
 			source = source.merge(instance.custom_aabb)
@@ -120,7 +120,7 @@ func _initialize_ship_bounds() -> void:
 		var collider := item as CollisionShape3D
 		if collider.shape != null and not collider.disabled:
 			var shape_bounds := collider.shape.get_debug_mesh().get_aabb()
-			_static_ship_bounds = _static_ship_bounds.merge((to_local * collider.global_transform) * shape_bounds)
+			_static_ship_bounds = _static_ship_bounds.merge((world_to_ship * collider.global_transform) * shape_bounds)
 	_refresh_ship_bounds()
 	var target_pose := _target_transform()
 	_previous_target = target_pose.origin

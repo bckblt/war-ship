@@ -30,7 +30,6 @@ var _since := 0.0
 var _bow_z := 0.0
 var _stern_z := 0.0
 var _center_z := 0.0
-var _wait := 0.0
 
 
 func _ready() -> void:
