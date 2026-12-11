@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wa626tih5yb"
-path="res://.godot/imported/tier5_ship_of_the_line_Tex_Mat_HullBottom_Rough.png-fc4b3d7f5f7f01e766c0fd71a760b678.ctex"
+path.s3tc="res://.godot/imported/tier5_ship_of_the_line_Tex_Mat_HullBottom_Rough.png-fc4b3d7f5f7f01e766c0fd71a760b678.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "368f6571cf5c50c577d4931dc4244b65"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/ships/tier5_ship_of_the_line/tier5_ship_of_the_line_Tex_Mat_HullBottom_Rough.png"
-dest_files=["res://.godot/imported/tier5_ship_of_the_line_Tex_Mat_HullBottom_Rough.png-fc4b3d7f5f7f01e766c0fd71a760b678.ctex"]
+dest_files=["res://.godot/imported/tier5_ship_of_the_line_Tex_Mat_HullBottom_Rough.png-fc4b3d7f5f7f01e766c0fd71a760b678.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

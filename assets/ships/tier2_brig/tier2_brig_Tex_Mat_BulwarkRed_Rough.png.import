@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhy7a8u1cy5h7"
-path="res://.godot/imported/tier2_brig_Tex_Mat_BulwarkRed_Rough.png-6b370e7aeb358f3ad649a91a2de60611.ctex"
+path.s3tc="res://.godot/imported/tier2_brig_Tex_Mat_BulwarkRed_Rough.png-6b370e7aeb358f3ad649a91a2de60611.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0a623097fa237e81a51fa64dc0851d03"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/ships/tier2_brig/tier2_brig_Tex_Mat_BulwarkRed_Rough.png"
-dest_files=["res://.godot/imported/tier2_brig_Tex_Mat_BulwarkRed_Rough.png-6b370e7aeb358f3ad649a91a2de60611.ctex"]
+dest_files=["res://.godot/imported/tier2_brig_Tex_Mat_BulwarkRed_Rough.png-6b370e7aeb358f3ad649a91a2de60611.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

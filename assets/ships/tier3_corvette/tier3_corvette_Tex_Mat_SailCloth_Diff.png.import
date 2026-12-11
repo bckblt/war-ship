@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d34waqc8e7qu5"
-path="res://.godot/imported/tier3_corvette_Tex_Mat_SailCloth_Diff.png-e45012922c1038b9de2c9e7ee5617227.ctex"
+path.s3tc="res://.godot/imported/tier3_corvette_Tex_Mat_SailCloth_Diff.png-e45012922c1038b9de2c9e7ee5617227.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "302bff497934ee928ec92863075eb783"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/ships/tier3_corvette/tier3_corvette_Tex_Mat_SailCloth_Diff.png"
-dest_files=["res://.godot/imported/tier3_corvette_Tex_Mat_SailCloth_Diff.png-e45012922c1038b9de2c9e7ee5617227.ctex"]
+dest_files=["res://.godot/imported/tier3_corvette_Tex_Mat_SailCloth_Diff.png-e45012922c1038b9de2c9e7ee5617227.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

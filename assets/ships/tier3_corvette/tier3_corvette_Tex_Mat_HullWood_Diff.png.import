@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://40ift3174pr"
-path="res://.godot/imported/tier3_corvette_Tex_Mat_HullWood_Diff.png-c4be7f5dba724079937ef9c2c7bbb31c.ctex"
+path.s3tc="res://.godot/imported/tier3_corvette_Tex_Mat_HullWood_Diff.png-c4be7f5dba724079937ef9c2c7bbb31c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0b9a1bfdf1045913b584a1cfddfa25b5"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/ships/tier3_corvette/tier3_corvette_Tex_Mat_HullWood_Diff.png"
-dest_files=["res://.godot/imported/tier3_corvette_Tex_Mat_HullWood_Diff.png-c4be7f5dba724079937ef9c2c7bbb31c.ctex"]
+dest_files=["res://.godot/imported/tier3_corvette_Tex_Mat_HullWood_Diff.png-c4be7f5dba724079937ef9c2c7bbb31c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
