@@ -20,6 +20,10 @@ const SAIL_KEYS := 6
 @export var sail_area := 400.0 ## m^2 total deployed area (calibrated in 4.02+)
 @export var air_density := 1.225 ## kg/m^3
 @export var thrust_coefficient := 1.0 ## aerodynamic force coefficient applied to every sail (F = 0.5 rho S v^2 Cf x efficiency)
+## Sail-force scale at rest relative to the water. Eases to 1.0 at 3 m/s.
+@export_range(0.0, 2.0, 0.01, "or_greater") var low_speed_sail_force_multiplier := 1.0
+## Additional forward force as a fraction of the first group's positive drive, by forward water speed (m/s).
+@export var stage_one_forward_drive: Curve
 ## Peak thrust factor per key 1..6 (key 4 closed = 0), index = key - 1.
 @export var key_thrust_scale := PackedFloat32Array([1.0, 0.65, 0.65, 0.0, 1.0, 1.0])
 ## Ideal wind bearing per key in degrees (0 = ahead, + starboard); NAN for closed.

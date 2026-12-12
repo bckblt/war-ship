@@ -51,6 +51,20 @@ func _current_at(world_point: Vector3, time: float) -> Vector3:
 		return Vector3.ZERO
 	return ocean.current.get_velocity(xz)
 
+
+func horizontal_speed_through_water_m_s() -> float:
+	return horizontal_velocity_through_water_m_s().length()
+
+
+func horizontal_velocity_through_water_m_s() -> Vector3:
+	var time := 0.0
+	if ocean_provider != null and is_instance_valid(ocean_provider.clock):
+		time = ocean_provider.clock.simulation_time_s
+	var relative_velocity := linear_velocity - _current_at(global_position, time)
+	relative_velocity.y = 0.0
+	return relative_velocity
+
+
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if buoyancy_markers.is_empty():
 		return

@@ -1,6 +1,8 @@
 extends Node
 ## Applies the two-sided sail polar at each sampled center of effort, once per physics tick.
 const WindSampler := preload("res://ocean_v2/sailing/sail_apparent_wind.gd")
+const StagedSails := preload("res://ocean_v2/sailing/staged_sail_controller.gd")
+const LOW_SPEED_FADE_END_M_S := 3.0
 
 @export var apparent_wind: WindSampler
 @onready var _ship := get_parent() as BaseShip
@@ -31,7 +33,21 @@ func _physics_process(_delta: float) -> void:
 	var sails := _ship.sail_controller
 	var ship_to_world := _ship.global_basis.orthonormalized()
 	var com_offset := _ship.global_basis * _ship.center_of_mass
-	var air_density := _ship.physics_config.air_density
+	var profile := _ship.physics_config
+	var air_density := profile.air_density
+	var gain := 1.0
+	var extra_drive_gain := 0.0
+	var forward := (ship_to_world * ShipAxes.FORWARD).slide(Vector3.UP).normalized()
+	var first_group := PackedStringArray()
+	if profile.low_speed_sail_force_multiplier != 1.0 or profile.stage_one_forward_drive != null:
+		var velocity := _ship.horizontal_velocity_through_water_m_s()
+		gain = lerpf(profile.low_speed_sail_force_multiplier, 1.0, smoothstep(0.0, LOW_SPEED_FADE_END_M_S, velocity.length()))
+		var staged := sails as StagedSails
+		if profile.stage_one_forward_drive != null and staged != null and not staged.stages.is_empty():
+			first_group = staged.stages[0]
+			extra_drive_gain = profile.stage_one_forward_drive.sample(maxf(velocity.dot(forward), 0.0))
+	var wind_pressure := 0.5 * air_density * apparent_wind.true_wind_velocity_m_s.length_squared()
+	var extra_drive_n := 0.0
 	for i in sails.rig.sails.size():
 		var sail := sails.rig.sails[i]
 		var area := sail.area * sails.deployment[i]
@@ -40,7 +56,15 @@ func _physics_process(_delta: float) -> void:
 			continue
 		var q := 0.5 * air_density * sample.speed_m_s * sample.speed_m_s
 		var coefficient := force_coefficient(sail, sails.angles[i], sample.ship_local_m_s.normalized())
-		var force := (ship_to_world * coefficient) * (q * area)
+		var world_coefficient := ship_to_world * coefficient
+		var force := world_coefficient * (q * area * gain)
 		_ship.apply_force(force, sample.centre_offset_world_m)
 		_ship.last_sail_force += force
 		_ship.last_sail_yaw_torque += (sample.centre_offset_world_m - com_offset).cross(force).y
+		if extra_drive_gain > 0.0 and first_group.has(sail.id):
+			var drive := maxf(world_coefficient.dot(forward), 0.0)
+			extra_drive_n += drive * area * minf(q, wind_pressure) * extra_drive_gain
+	if extra_drive_n > 0.0:
+		var extra_force := forward * extra_drive_n
+		_ship.apply_central_force(extra_force)
+		_ship.last_sail_force += extra_force

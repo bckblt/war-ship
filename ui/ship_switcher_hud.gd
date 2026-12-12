@@ -353,10 +353,9 @@ func _attach_ocean_v2_sailing(ship: BaseShip, raw_stages: Array) -> void:
 	sail_ctrl.add_child(sail_anim)
 	ship.add_child(sail_ctrl)
 
-	var aero := Node.new()
+	var aero := SailAeroScript.new()
 	aero.name = "SailAerodynamics"
 	aero.process_physics_priority = 2
-	aero.set_script(SailAeroScript)
 	aero.set("apparent_wind", apparent_wind)
 	ship.add_child(aero)
 
