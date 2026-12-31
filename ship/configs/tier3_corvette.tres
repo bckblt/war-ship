@@ -3,11 +3,11 @@
 [ext_resource type="Script" path="res://ship/ship_physics_config.gd" id="1_7cmmv"]
 
 [sub_resource type="Curve" id="Curve_corvette_stage_one"]
-resource_name = "Provisional Corvette stage 1"
+resource_name = "Corvette stage 1 forward drive"
 max_domain = 3.85
-max_value = 3.05
-_data = [Vector2(0, 3.05), 0.0, 0.0, 0, 0, Vector2(3.85, 0), 0.0, 0.0, 0, 0]
-point_count = 2
+max_value = 8.15
+_data = [Vector2(0, 8.15), 0.0, 0.0, 0, 0, Vector2(2.8, 3.57), -3.5, -3.5, 0, 0, Vector2(3.85, 0), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [resource]
 script = ExtResource("1_7cmmv")

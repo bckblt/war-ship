@@ -41,8 +41,10 @@ func advance(delta: float) -> void:
 		rate_deg = 0.0
 
 
+static func keyboard_steer() -> float:
+	return float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A))
+
+
 func _physics_process(delta: float) -> void:
-	steer = 0.0
-	if input_enabled:
-		steer = float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A))
+	steer = keyboard_steer() if input_enabled else 0.0
 	advance(delta)

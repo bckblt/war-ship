@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cuum6g4wfl1ck"]
+
+[ext_resource type="PackedScene" path="res://main.tscn" id="1_world"]
+[ext_resource type="Script" path="res://combat/combat_test.gd" id="2_test"]
+[ext_resource type="PackedScene" path="res://assets/ships/tier2_brig/tier2_brig.glb" id="3_brig"]
+[ext_resource type="Shape3D" path="res://assets/ships/tier2_brig/hull_collision.tres" id="4_hull"]
+[ext_resource type="PackedScene" path="res://assets/ships/tier2_brig/water_mask.tscn" id="5_mask"]
+
+[sub_resource type="StyleBoxFlat" id="Style_helm"]
+content_margin_left = 20.0
+content_margin_top = 11.0
+content_margin_right = 20.0
+content_margin_bottom = 11.0
+bg_color = Color(0.047, 0.113, 0.15, 0.91)
+border_width_bottom = 2
+border_color = Color(0.93, 0.74, 0.44, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Style_target"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.105, 0.083, 0.09, 0.89)
+border_width_bottom = 2
+border_color = Color(1, 0.48, 0.37, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="CombatTest" instance=ExtResource("1_world")]
+process_priority = 1
+script = ExtResource("2_test")
+
+[node name="Target" type="StaticBody3D" parent="."]
+
+[node name="HullCollision" type="CollisionShape3D" parent="Target"]
+shape = ExtResource("4_hull")
+
+[node name="ShipModel" parent="Target" instance=ExtResource("3_brig")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1, 0)
+
+[node name="HullWaterMask" parent="Target" instance=ExtResource("5_mask")]
+
+[node name="TagAnchor" type="Marker3D" parent="Target"]
+position = Vector3(0, 38, 0)
+
+[node name="CombatHUD" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Controls" type="RichTextLabel" parent="CombatHUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 18.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.92, 0.94, 0.92, 1)
+theme_override_font_sizes/normal_font_size = 16
+theme_override_styles/normal = SubResource("Style_helm")
+bbcode_enabled = true
+text = "[color=#efc479][b]F3  KORVET[/b][/color]       [color=#7dd6c8]W / S[/color]  Yelken       [color=#7dd6c8]A / D[/color]  Dümen       [color=#7dd6c8]X[/color]  Demir       [color=#7dd6c8]Backspace[/color]  Yeniden başlat"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="TargetTag" type="Label" parent="CombatHUD"]
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Style_target")
+horizontal_alignment = 1

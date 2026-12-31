@@ -82,7 +82,7 @@ func _apply_wave_mode() -> void:
 		_spray.spray_enabled = sea_spray_enabled
 		_spray.intensity = sea_spray_intensity
 		add_child(_spray)
-		_spray.setup(_fft, follow_target, self)
+		_spray.setup(_fft, self)
 	elif wave_mode == WaveMode.GERSTNER and _fft != null:
 		if _spray != null:
 			_spray.queue_free()

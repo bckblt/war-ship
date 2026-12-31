@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+starboard 42 m | D | rudder +35.00 deg | heading +15.17 deg | travel 25.34 m | anchor HOLDING | target drift 0.000 m
+Backspace | target position (313.681, 37.29969, -58.25687) | player (271.681, 37.29969, -58.25687)
+port 52 m | A | rudder -35.00 deg | heading -21.20 deg | travel 26.16 m | anchor HOLDING | target drift 0.000 m
+Backspace | target position (219.681, 37.29969, -58.25686) | player (271.681, 37.29969, -58.25687)
+main | F1 | tier1_schooner | stage 1
+main | F3 | tier3_corvette | stage 1
+main | F2 | tier2_brig | stage 1
+main | F1 | tier1_schooner | stage 1
+PASS P03

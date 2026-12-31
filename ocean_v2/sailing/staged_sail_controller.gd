@@ -26,13 +26,15 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	var code := key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode
 	match code:
-		KEY_W: _step_stage(1)
-		KEY_S: _step_stage(-1)
+		KEY_W: step_stage(1)
+		KEY_S: step_stage(-1)
 		_: return
 	get_viewport().set_input_as_handled()
 
 
-func _step_stage(step: int) -> void:
+func step_stage(step: int) -> void:
+	if step != 1 and step != -1:
+		return
 	if step > 0 and external_lock.is_valid() and external_lock.call():
 		return
 	var next := clampi(target_stage + step, 0, stages.size())

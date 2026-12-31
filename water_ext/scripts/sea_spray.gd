@@ -30,14 +30,12 @@ extends GPUParticles3D
 		_set_param("foam_threshold", value)
 
 var _process_material := ShaderMaterial.new()
-var _target: Node3D
-var _ocean: Node3D
+var _ocean: OceanWater
 var _fft: FFTOcean
 
 
-func setup(fft: FFTOcean, target: Node3D, ocean: Node3D) -> void:
+func setup(fft: FFTOcean, ocean: OceanWater) -> void:
 	_fft = fft
-	_target = target
 	_ocean = ocean
 	_process_material.shader = preload("res://water_ext/shaders/sea_spray_process.gdshader")
 	process_material = _process_material
@@ -84,9 +82,11 @@ func _process(_delta: float) -> void:
 
 
 func _update_center() -> void:
-	if _target == null or _ocean == null or not is_instance_valid(_target):
+	# The switcher replaces the hull while the ocean and its spray stay alive.
+	if not is_instance_valid(_ocean) or not is_instance_valid(_ocean.follow_target):
 		return
-	var center := Vector3(_target.global_position.x, _ocean.global_position.y, _target.global_position.z)
+	var center := _ocean.follow_target.global_position
+	center.y = _ocean.global_position.y
 	global_position = center
 	_process_material.set_shader_parameter("center", center)
 
