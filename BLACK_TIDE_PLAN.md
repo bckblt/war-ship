@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P04 · Borda seçimi ve nişan yayını çiz](#p04)**
+**Aktif part [P05 · Tek demir gülleyi balistik yörüngede gönder](#p05)**
 
-Tamamlanan 3/84 · Sonraki P05 · İlk hedef P07’de bir gemiyi borda ateşiyle batırmak.
+Tamamlanan 4/84 · Sonraki P06 · İlk hedef P07’de bir gemiyi borda ateşiyle batırmak.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -162,7 +162,15 @@ P03 sahnesinde kaptana hangi bordayla ateş edebileceğini göster. Bu aşamada 
 **Bitiş testi**  
 İskele ve sancak dönüşte doğru tarafta kalır. Pruvada ateş engellenir. Nişan sırasında kamera sürüklenmez.
 
-Açık
+31 Aralık 2026 · combat/CombatTest.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+Sağ fare basılıyken iki nişan yayı, mesafe ve geçersiz noktada engelin nedeni gösteriliyor. Her borda için varsayılan menzil 60 m, yarı açı 25°. Gövde merkezine 6 m’den yakın noktalar engellendi. Geçerli sol basış BroadsideAim düğümünden gemi kimliği, borda ve dünya noktası taşıyan tek bir fire_requested sinyali üretiyor. Gülle uçuşu P05’te.
+
+İki testte de 42 m’de iskele ve sancak birer istek üretti. Pruva, kıç, 65 m ve menü tıklamaları sıfır istek üretti. Kamera 180° çevrildiğinde taraflar korundu. Korvet 36° döndüğünde önceki sancak doğrultusu engellendi ve iki yeni borda doğru seçildi. Nişanda sürükleme kamerayı 0,00° oynattı. Odak kaybı, nişandan çıkış, normal kamera sürükleme ve P03 seyir testi geçti.
+
+Kanıtlar validation/p04/README.md, aim_scenario.gd, fft.txt, gerstner.txt ve üç ekran görüntüsünde.
+
+Yapıldı
 
 ### P05
 
@@ -1394,3 +1402,4 @@ Açık
 | 31 Aralık 2026 | [P01](#p01) | main.tscn · F3 · 988e5b6 | [Üç kalkış ölçüldü](validation/p01/corvette_launch.csv). 10 sn’de 2,840151 kn, 15 sn’de 3,762914 kn. Tekrar testi geçti. | P02 · Hedeflere kalan farklar 2,159849 ve 2,237086 kn. |
 | 31 Aralık 2026 | [P02](#p02) | main.tscn · F3 ve F1 | [Korvet eğrisi ayarlandı](validation/p02/README.md). 10 ve 15 sn’de 4,999429 ve 5,999802 kn. İkinci kademe, rüzgâr kesme ve F1 karşılaştırması geçti. | P03 · Korvet ve sabit hedefle savaş sahnesi. |
 | 31 Aralık 2026 | [P03](#p03) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 ve sabit Brik | [İki konumda seyir, çapa ve yeniden başlatma geçti](validation/p03/README.md). Brik’in yer değiştirmesi 0,000 m. Ana sahnede gemi seçimi çalıştı. | P04 · Borda seçimi ve nişan yayı. |
+| 31 Aralık 2026 | [P04](#p04) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 | [İki bordada nişan ve ateş isteği doğrulandı](validation/p04/README.md). Kamera 180°, gemi 36° döndü. Pruva, kıç, menzil dışı ve menüde istek oluşmadı. | P05 · Tek demir gülle ve ilk temas. |

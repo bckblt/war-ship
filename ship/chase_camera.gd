@@ -59,6 +59,11 @@ var _smoothed_anchor: Vector3
 var _previous_target: Vector3
 var _water_issue := ""
 var _orbit_dragging := false
+var orbit_blocked := false:
+	set(value):
+		orbit_blocked = value
+		if value:
+			_end_orbit_drag(false)
 var _previous_mouse_mode: Input.MouseMode
 var _drag_origin: Vector2
 var _azimuth_deg: float
@@ -184,7 +189,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			target_zoom_size = _clamp_zoom(target_zoom_size * zoom_step_multiplier)
 		get_viewport().set_input_as_handled()
 		return
-	if event.button_index != MOUSE_BUTTON_LEFT or _orbit_dragging:
+	if event.button_index != MOUSE_BUTTON_LEFT or _orbit_dragging or orbit_blocked:
 		return
 	# Controls get first refusal on the press. Capture only a gameplay drag.
 	_drag_origin = event.position

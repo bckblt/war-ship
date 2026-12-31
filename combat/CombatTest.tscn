@@ -5,6 +5,19 @@
 [ext_resource type="PackedScene" path="res://assets/ships/tier2_brig/tier2_brig.glb" id="3_brig"]
 [ext_resource type="Shape3D" path="res://assets/ships/tier2_brig/hull_collision.tres" id="4_hull"]
 [ext_resource type="PackedScene" path="res://assets/ships/tier2_brig/water_mask.tscn" id="5_mask"]
+[ext_resource type="Script" path="res://combat/broadside_aim.gd" id="6_aim"]
+[ext_resource type="Script" path="res://combat/broadside_overlay.gd" id="7_overlay"]
+
+[sub_resource type="StyleBoxFlat" id="Style_aim"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.035, 0.085, 0.115, 0.94)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="Style_helm"]
 content_margin_left = 20.0
@@ -49,8 +62,36 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1, 0)
 [node name="TagAnchor" type="Marker3D" parent="Target"]
 position = Vector3(0, 38, 0)
 
+[node name="BroadsideAim" type="Node" parent="."]
+process_priority = 2
+script = ExtResource("6_aim")
+
 [node name="CombatHUD" type="CanvasLayer" parent="."]
 layer = 5
+
+[node name="BroadsideOverlay" type="Control" parent="CombatHUD"]
+visible = false
+process_priority = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_overlay")
+
+[node name="Status" type="Label" parent="CombatHUD/BroadsideOverlay"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 75.0
+grow_horizontal = 2
+mouse_filter = 0
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("Style_aim")
+horizontal_alignment = 1
 
 [node name="Controls" type="RichTextLabel" parent="CombatHUD"]
 anchors_preset = 5
@@ -58,18 +99,18 @@ anchor_left = 0.5
 anchor_right = 0.5
 offset_top = 18.0
 grow_horizontal = 2
-mouse_filter = 2
+mouse_filter = 0
 theme_override_colors/default_color = Color(0.92, 0.94, 0.92, 1)
 theme_override_font_sizes/normal_font_size = 16
 theme_override_styles/normal = SubResource("Style_helm")
 bbcode_enabled = true
-text = "[color=#efc479][b]F3  KORVET[/b][/color]       [color=#7dd6c8]W / S[/color]  Yelken       [color=#7dd6c8]A / D[/color]  Dümen       [color=#7dd6c8]X[/color]  Demir       [color=#7dd6c8]Backspace[/color]  Yeniden başlat"
+text = "[color=#efc479][b]F3  KORVET[/b][/color]       [color=#7dd6c8]W / S[/color]  Yelken       [color=#7dd6c8]A / D[/color]  Dümen       [color=#7dd6c8]X[/color]  Demir       [color=#7dd6c8]Sağ tuş[/color]  Nişan       [color=#7dd6c8]Backspace[/color]  Yeniden başlat"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
 
 [node name="TargetTag" type="Label" parent="CombatHUD"]
-mouse_filter = 2
+mouse_filter = 0
 theme_override_colors/font_color = Color(1, 0.9, 0.84, 1)
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("Style_target")

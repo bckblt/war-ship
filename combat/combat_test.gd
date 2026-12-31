@@ -50,6 +50,8 @@ func _ready() -> void:
 	player.sail_controller.set_process_unhandled_key_input(false)
 	player.anchor_controller.set_process_unhandled_key_input(false)
 	player.rudder_controller.set_physics_process(false)
+	$NavigationHUD.set_card_mouse_filter(Control.MOUSE_FILTER_STOP)
+	$BroadsideAim.setup(player, $Ocean)
 
 
 func issue_order(ship_id: StringName, order: Order, steer := 0.0) -> bool:

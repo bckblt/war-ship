@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+case                  | broadside | state        | requests
+starboard             | STARBOARD | READY        | 1
+port                  | PORT      | READY        | 1
+bow                   | NONE      | BOW          | 0
+stern                 | NONE      | STERN        | 0
+outside 65 m          | STARBOARD | OUT_OF_RANGE | 0
+center                | NONE      | TOO_CLOSE    | 0
+range edge            | PORT      | READY        | 1
+short starboard       | STARBOARD | OUT_OF_RANGE | 0
+narrow port           | NONE      | BOW          | 0
+normal port range     | PORT      | READY        | 1
+normal stbd angle     | STARBOARD | READY        | 1
+menu over starboard   | NONE      | UI           | 0 | menu 1
+orbit 180 world +X    | STARBOARD | READY        | 1
+orbit 180 world -X    | PORT      | READY        | 1
+orbit while aiming    | azimuth change 0.00 | elevation change 0.00 | requests 1
+zoom, drag after aim, interrupt, focus loss, V | azimuth 26.57
+sailing turn          | heading +36.00 deg
+old starboard         | NONE      | BOW          | 0
+turned starboard      | STARBOARD | READY        | 1
+turned port           | PORT      | READY        | 1
+PASS P04 | total valid requests 10

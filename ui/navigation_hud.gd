@@ -102,6 +102,11 @@ func set_ship(new_ship: BaseShip) -> void:
 	_ignore_mouse(flow)
 	_read_instruments()
 
+func set_card_mouse_filter(filter: Control.MouseFilter) -> void:
+	# Keep gaps in the flow transparent to gameplay input.
+	for panel in _root_flow.get_children():
+		panel.mouse_filter = filter
+
 func _ignore_mouse(c: Control) -> void:
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for child in c.get_children():
