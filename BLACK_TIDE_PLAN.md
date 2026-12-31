@@ -14,6 +14,8 @@ Tamamlama kuralı — Bitiş testinin tamamı geçince tarih, sahne veya sürüm
 
 Bu işlemi BLACK_TIDE_PLAN.md içindeki partta ve NotebookLM’de o aşamanın düzenlenebilir notunda uygula. Günlüğü, tamamlanan sayısını ve ilk açık partı güncelle. İki kaydı yeniden oku. Birine erişilemiyorsa eşitlemenin beklediğini bildir. Birbirini tutmayan kayıtlarda önce test kanıtını incele. Kaynak metinler uygulama tarifidir. Canlı durum için proje günlüğü ile düzenlenebilir notlara bak.
 
+Git kuralı — Her partın bitiş testi geçip Yapıldı kaydı eklendiğinde ayrıca komut beklemeden o partın değişikliklerini, test kanıtlarını ve güncel planı part numarasını içeren bir commit ile kaydet. Commit’i origin/main dalına push et. Uzak dalda doğrula ve commit kimliğini bildir. İlgisiz yerel dosyaları dahil etme. Push başarısız olursa yerel commit’i koru, zorla gönderme ve bekleyen işlemi bildir.
+
 ## Oyunun kapsamı
 
 War Ship bir Godot 4 yelkenli gemi oyunudur. Black Tide çalışma adıdır. Her kaptan bir gemiyi yönetir, savaşır, demirleyip ganimet alır ve çıkışa ulaşırsa yükünü korur. İlk 42 part tek oyunculu demoyu, sonraki partlar çevrim içi seferleri ve yayın hazırlığını kapsar. 84 part kapsam tahminidir.

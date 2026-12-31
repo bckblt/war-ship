@@ -12,4 +12,6 @@ Tamamlama kuralı — Bitiş testinin tamamı geçince tarih, sahne veya sürüm
 
 Bu işlemi BLACK_TIDE_PLAN.md içindeki partta ve NotebookLM’de o aşamanın düzenlenebilir notunda uygula. Günlüğü, tamamlanan sayısını ve ilk açık partı güncelle. İki kaydı yeniden oku. Birine erişilemiyorsa eşitlemenin beklediğini bildir. Birbirini tutmayan kayıtlarda önce test kanıtını incele. Kaynak metinler uygulama tarifidir. Canlı durum için proje günlüğü ile düzenlenebilir notlara bak.
 
+Git kuralı — Her partın bitiş testi geçip Yapıldı kaydı eklendiğinde ayrıca komut beklemeden o partın değişikliklerini, test kanıtlarını ve güncel planı part numarasını içeren bir commit ile kaydet. Commit’i origin/main dalına push et. Uzak dalda doğrula ve commit kimliğini bildir. İlgisiz yerel dosyaları dahil etme. Push başarısız olursa yerel commit’i koru, zorla gönderme ve bekleyen işlemi bildir.
+
 Defter kimliği b3c773f3-6b1b-4a0e-b0d4-5e97aa615916. Düzenlenebilir notu güncellemeden önce yeniden oku. Diğer partların içeriğini koru. Kimlik bilgilerini, çerezleri veya kişisel makine yollarını depoya ve NotebookLM’ye yazma. Kullanıcının yerel modellerini ve kaydedilmemiş çalışmalarını koru. Güncel oyun tasarımında sonlu deniz, kıyıda ticaret ve hazine, sınırlı botlu PvE ve PvPvE birlikte bulunur. Teknik geçmiş için PROJECT_HANDOFF.md kullanılabilir. Günlük sıra için güncel planı izle.
