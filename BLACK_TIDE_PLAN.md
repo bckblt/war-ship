@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P15 · Tüccar gemisine rota ve yelken emirleri ver](#p15)**
+**Aktif part [P16 · Tüccara tehdit algısı ve kaçış ekle](#p16)**
 
-Tamamlanan 14/84 · Sonraki P16 · Üçüncü aşama karşılık veren düşmanlar.
+Tamamlanan 15/84 · Sonraki P17 · Üçüncü aşama karşılık veren düşmanlar.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -419,7 +419,15 @@ P14’teki denize açık suda seyreden bir tüccar ekle. Bu ilk hareketli rakip,
 **Bitiş testi**  
 Rüzgâr altında iki noktayı kendi dümeniyle geçer. Oyuncunun tuşları onu hareket ettirmez.
 
-Açık
+1 Ocak 2027 · voyage/Harbor.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+Fener’in doğusunda ayrı bir T2 Brik yola çıkıyor. MerchantPilot pruva, yanal sürüklenme ve dönüş hızına göre dümeni yönetiyor. Tüccar noktaya 30 m kala yelken azaltıyor, 12 m içinde geçişi sayıyor ve son noktadan sonra demirliyor. Kamera ve seyir paneli Korvet’te kalıyor.
+
+10 m/s doğu rüzgârında kuzeye A ve B geçişleri FFT’de 30,17 ve 61,93 sn, Gerstner’de 30,05 ve 61,75 sn sürdü. Güneye B ve A geçişleri sırasıyla 30,22 ve 61,83 sn ile 30,47 ve 61,25 sn sürdü. İki yönde de temas olmadı. W, S, A, D ve X yalnız kaptanın gemisini yönetti. Tüccarın batışında kendine ait tek enkaz oluştu. P03–P14 yeniden geçti.
+
+Kanıtlar validation/p15/README.md, merchant.gd, gerstner.txt, fft.txt, regression.txt, north.jpg ve south.jpg dosyalarında.
+
+Yapıldı
 
 ### P16
 
@@ -1493,3 +1501,4 @@ Açık
 | 1 Ocak 2027 | [P12](#p12) | [Harbor.tscn](voyage/Harbor.tscn) · Açık deniz | [İki rüzgârda 19. saniyede sıfırlama ve 20 saniyede tek çıkış doğrulandı](validation/p12/README.md). İskeleden iki seyir de geçti. | P13 · Çapa zincirini kesme seçeneği ver. |
 | 1 Ocak 2027 | [P13](#p13) | [Harbor.tscn](voyage/Harbor.tscn) · Acil kaçış | [Zincir kesme](validation/p13/README.md) iki dalga modelinde geçti. Bez korundu, yarım yağma durdu ve çapasız tek çıkış alındı. | P14 · İlk sefer sonucunu limana işle. |
 | 1 Ocak 2027 | [P14](#p14) | [Harbor.tscn](voyage/Harbor.tscn) · Tek sefer hesabı | [Üç profilde](validation/p14/README.md) 4 odun getirildi, çapasız dönüldü ve eşzamanlı batışta depo korundu. Ödül tekrarlanmadı. | P15 · Tüccar gemisine rota ve yelken emirleri ver. |
+| 1 Ocak 2027 | [P15](#p15) | [Harbor.tscn](voyage/Harbor.tscn) · Tüccar seyri | [İki yönde iki nokta](validation/p15/README.md) 61,25–61,93 saniyede geçildi. Tuşlar Korvet’te kaldı. P03–P14 geçti. | P16 · Tüccara tehdit algısı ve kaçış ekle. |

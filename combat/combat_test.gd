@@ -1,5 +1,5 @@
 extends Node3D
-## Reuse the main scene's F3 rig. Only the corvette accepts sailing orders.
+## Only the captain's ship accepts keyboard orders.
 
 const StagedSails := preload("res://ocean_v2/sailing/staged_sail_controller.gd")
 const HullCombat := preload("res://combat/hull_combat.gd")
@@ -26,7 +26,7 @@ var target_hull: HullCombat.Hull
 @onready var salvage: Salvage = $Salvage
 @onready var looting: Looting = $Looting
 @onready var target: StaticBody3D = $Target
-@onready var _tag_anchor: Marker3D = $Target/TagAnchor
+var _tags: Dictionary[StringName, HullMeter] = {}
 @onready var _tag: HullMeter = $CombatHUD/TargetTag
 @onready var _outcome: Label = $CombatHUD/Outcome
 
@@ -60,9 +60,7 @@ func _ready() -> void:
 	target.global_position += beam.normalized() * target_side * target_distance_m
 
 	# Route keyboard input once, preserving the rig's locks and steering physics.
-	player.sail_controller.set_process_unhandled_key_input(false)
-	player.anchor_controller.set_process_unhandled_key_input(false)
-	player.rudder_controller.set_physics_process(false)
+	player.use_external_helm()
 	$NavigationHUD.set_card_mouse_filter(Control.MOUSE_FILTER_STOP)
 	$BroadsideAim.setup(player, $Ocean)
 	$Cannon.setup(player, $BroadsideAim)
@@ -72,6 +70,7 @@ func _ready() -> void:
 	looting.setup(salvage, player.anchor_controller)
 	_tag.hull = target_hull
 	_tag.caption = "BRİK"
+	_tags[TARGET_ID] = _tag
 	$CombatHUD/PlayerHull.hull = player_hull
 	$CombatHUD/PlayerHull.caption = "KORVET"
 	$Cannon.impacted.connect(combat.apply_impact)
@@ -122,24 +121,45 @@ func _physics_process(delta: float) -> void:
 	rudder.advance(delta)
 
 
+func track_bot(hull: HullCombat.Hull, title: String) -> void:
+	var tag := _tag.duplicate() as HullMeter
+	tag.name = "Tag_" + hull.ship_id
+	tag.hull = hull
+	tag.caption = title
+	tag.size.x = 350.0
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	$CombatHUD.add_child(tag)
+	_tags[hull.ship_id] = tag
+
+
 func _process(_delta: float) -> void:
-	if not player_hull.afloat() or not target_hull.afloat():
-		_tag.hide()
-		return
 	var camera := get_viewport().get_camera_3d()
-	_tag.visible = is_instance_valid(target) and camera != null and camera.is_position_in_frustum(target.global_position)
-	if not _tag.visible:
-		return
-	var offset := target.global_position - player.global_position
-	_tag.distance = roundi(Vector2(offset.x, offset.z).length())
-	var mast := camera.unproject_position(_tag_anchor.global_position)
-	var origin := mast - Vector2(_tag.size.x * 0.5, _tag.size.y + 8.0)
-	var margin := Vector2(12, 12)
-	# When the upper mast reaches the HUD, show the range below the hull instead.
-	if origin.y < margin.y or Rect2(origin, _tag.size).intersects($CombatHUD/Controls.get_global_rect()):
-		var below := target.global_position - camera.global_basis.y * 18.0
-		origin.y = camera.unproject_position(below).y
-	_tag.position = origin.clamp(margin, get_viewport().get_visible_rect().size - _tag.size - margin).round()
+	for tag: HullMeter in _tags.values():
+		var body := tag.hull.body
+		tag.visible = player_hull.afloat() and tag.hull.afloat() and is_instance_valid(body) and (
+			camera != null and camera.is_position_in_frustum(body.global_position))
+		if not tag.visible:
+			continue
+		var offset := body.global_position - player.global_position
+		tag.distance = roundi(Vector2(offset.x, offset.z).length())
+		var mast := camera.unproject_position(body.get_node("TagAnchor").global_position)
+		var origin := mast - Vector2(tag.size.x * 0.5, tag.size.y + 8.0)
+		# Keep room at the bottom for the captain's health, cannons and navigation.
+		var margin := Vector2(12, 12)
+		var bounds := Vector2(get_viewport().get_visible_rect().size.x, $CombatHUD/PlayerHull.position.y)
+		if origin.y < margin.y or Rect2(origin, tag.size).intersects($CombatHUD/Controls.get_global_rect()):
+			var below := body.global_position - camera.global_basis.y * 18.0
+			origin.y = camera.unproject_position(below).y
+		origin = origin.clamp(margin, bounds - tag.size - margin)
+		if tag != _tag and _tag.visible:
+			var occupied := _tag.get_global_rect().grow(8.0)
+			if occupied.intersects(Rect2(origin, tag.size)):
+				var left := occupied.position.x - tag.size.x
+				var right := occupied.end.x
+				origin.x = right if absf(right - origin.x) < absf(left - origin.x) else left
+				if origin.x < margin.x or origin.x + tag.size.x > bounds.x - margin.x:
+					origin.y = occupied.position.y - tag.size.y if occupied.position.y > 130.0 else occupied.end.y
+		tag.position = origin.clamp(margin, bounds - tag.size - margin).round()
 
 
 func _on_sunk(loss: HullCombat.Loss) -> void:
@@ -148,18 +168,22 @@ func _on_sunk(loss: HullCombat.Loss) -> void:
 	var wreck := salvage.from_loss(loss)
 	if wreck == null:
 		return
-	_tag.hide()
+	if _tags.has(loss.ship_id):
+		_tags[loss.ship_id].hide()
 	if loss.ship_id == PLAYER_ID:
 		_stop_player()
 		_outcome.text = "KORVET BATIYOR"
 	elif player_hull.afloat():
-		_outcome.text = "BRİK BATIYOR"
+		_outcome.text = _tags[loss.ship_id].caption + " BATIYOR"
 	_outcome.show()
 	var sinking := Sinking.new()
 	add_child(sinking)
 	sinking.finished.connect(wreck.show)
 	sinking.finished.connect(_on_submerged.bind(loss.ship_id))
-	sinking.begin(combat.hulls[loss.ship_id].body, loss.final_hit.position, $Ocean.global_position.y)
+	var body := combat.hulls[loss.ship_id].body
+	if body is RigidBody3D:
+		body.freeze = true
+	sinking.begin(body, loss.final_hit.position, $Ocean.global_position.y)
 
 
 func _stop_player() -> void:
@@ -168,7 +192,6 @@ func _stop_player() -> void:
 	$NavigationHUD.set_ship(null)
 	$CombatHUD/SalvoHUD.hide()
 	$CombatHUD/Controls.hide()
-	player.freeze = true
 	# Keep the last view when the ship and its chase camera leave the scene.
 	var chase: Camera3D = player.get_node("ChaseCamera")
 	var view := Camera3D.new()
@@ -185,7 +208,7 @@ func _on_submerged(ship_id: StringName) -> void:
 		if get_tree().current_scene == self:
 			_outcome.text += "    ·    Backspace ile yeniden başlat"
 	elif player_hull.afloat():
-		_outcome.text = "BRİK BATTI"
+		_outcome.text = _tags[ship_id].caption + " BATTI"
 		await get_tree().create_timer(3.0).timeout
 		if player_hull.afloat():
 			_outcome.hide()

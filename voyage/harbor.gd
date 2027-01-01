@@ -6,6 +6,7 @@ enum State { PREPARING, AT_SEA, RESOLVED }
 const SUNK := &"sunk"
 const MENU := preload("res://voyage/Menu.tscn")
 const Results := preload("res://voyage/results.gd")
+const Merchant := preload("res://voyage/merchant.gd")
 const ChainCut := preload("res://voyage/chain_cut.gd")
 const FenerPort := preload("res://voyage/fener_port.gd")
 const Strait := preload("res://voyage/strait.gd")
@@ -14,6 +15,8 @@ const Manifest := preload("res://voyage/manifest.gd")
 const Dock := preload("res://voyage/dock.gd")
 const Battle := preload("res://combat/combat_test.gd")
 @export var encounter: PackedScene = preload("res://combat/CombatTest.tscn")
+@export var reverse_merchant_route := false
+var merchant: Merchant
 var manifest := Manifest.new()
 var battle: Battle
 var chain_cut: ChainCut
@@ -72,6 +75,10 @@ func _open_sea() -> void:
 			chain_cut = ChainCut.new()
 			battle.add_child(chain_cut)
 			port.get_node("Guidance/PortHUD").chain_cut = chain_cut
+			merchant = Merchant.new()
+			merchant.name = "MerchantPilot"
+			battle.add_child(merchant)
+			merchant.setup(battle, reverse_merchant_route)
 			$Menu.queue_free()
 			launching = false
 			return
@@ -132,6 +139,7 @@ func _close_results() -> void:
 	battle.queue_free()
 	result_layer = null
 	battle = null
+	merchant = null
 	chain_cut = null
 	port = null
 	strait = null

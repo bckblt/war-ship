@@ -70,6 +70,14 @@ func _ready() -> void:
 		_refresh_sailing_modifiers()
 
 
+# A single external helm (player input router or pilot) now issues the orders.
+# Sail transitions and anchor forces keep their own physics updates.
+func use_external_helm() -> void:
+	sail_controller.set_process_unhandled_key_input(false)
+	anchor_controller.set_process_unhandled_key_input(false)
+	rudder_controller.set_physics_process(false)
+
+
 func _refresh_sailing_modifiers() -> void:
 	rudder_controller.acceleration_deg = modifiers.rudder_acceleration()
 	anchor_controller.retrieval_duration = modifiers.anchor_duration()

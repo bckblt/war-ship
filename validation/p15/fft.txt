@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+north | captain player_corvette | controller MerchantPilot | merchant_brig | start (365.6816, 37.30783, 33.74467) | marks [(357.681, -10.25687), (357.681, -76.25687)] | wind 10.0 m/s
+key A | rudder deg captain -17.39 merchant -21.56
+key D | rudder deg captain 0.00 merchant -34.89
+W S X | captain stage 1 -> 0 HOLDING | merchant stage 3 STOWED | different helm orders 60/120
+north | A at 30.17 s | 11.99 m | stage 1 | helm 19.31 deg | speed 1.73 m/s
+north | B at 61.93 s | 11.98 m | stage 1 | helm 34.63 deg | speed 1.96 m/s
+north | stages from 3 [2, 1, 2, 3, 2, 1, 0] | peak sail N 58967.8 | peak rudder Nm 342000.9 | contacts []
+anchor after arrival HOLDING | position (353.8905, 36.96668, -83.05051)
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+south | captain player_corvette | controller MerchantPilot | merchant_brig | start (365.6801, 37.28177, -120.2578) | marks [(357.681, -10.25687), (357.681, -76.25687)] | wind 10.0 m/s
+key A | rudder deg captain -17.39 merchant 21.56
+key D | rudder deg captain 0.00 merchant 34.89
+W S X | captain stage 1 -> 0 HOLDING | merchant stage 3 STOWED | different helm orders 88/120
+south | B at 30.22 s | 11.97 m | stage 1 | helm -17.67 deg | speed 1.74 m/s
+south | A at 61.83 s | 11.98 m | stage 1 | helm -34.61 deg | speed 1.95 m/s
+south | stages from 3 [2, 1, 2, 3, 2, 1, 0] | peak sail N 62495.6 | peak rudder Nm 328331.0 | contacts []
+anchor after arrival HOLDING | position (354.0179, 37.81099, -3.580885)
+merchant sunk | own wreck | original target and captain afloat
+PASS P15 | merchant owns helm | two marks both ways | player W S A D X isolated

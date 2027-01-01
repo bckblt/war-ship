@@ -1,0 +1,12 @@
+PASS P03
+PASS P04 | total valid requests 10
+PASS P05 | 8 unique contacts | no shots left
+PASS P06 | independent reloads | stock 29 -> 0 | restart 72
+PASS P07 | one loss per ship | no targetable wreck | restart clean
+PASS P08 | unique wreck | whole crates | one owner each
+PASS P09 | HOLDING only | one timed crate | port fired | X canceled second
+PASS P10 | cancel, overload, locked mode, invalid stock, failed open, double click, one raid
+PASS P11 | 29 s abort | trade, drift and sinking reset | 30 s once | one settlement
+PASS P12 | 20 s outward | one open_sea request | one settlement
+PASS P13 | 2 s cut | no impulse | one crate retained | open sea only
+PASS P14 | 3 profiles | 2 returns | sink wins same tick | no duplication

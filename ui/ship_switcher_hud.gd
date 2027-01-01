@@ -291,18 +291,7 @@ func switch_to(index: int) -> void:
 	new_ship.name = "ShipBody"
 	new_ship.transform = Transform3D(Basis(Vector3.UP, spawn_yaw), Vector3(spawn_x, spawn_y, spawn_z))
 
-	var is_ocean_v2 := weather_ctrl != null
-	if is_ocean_v2:
-		new_ship.ocean_provider = weather_ctrl
-		new_ship.sailing_controls_enabled = false
-		new_ship.wake_enabled = false
-	else:
-		new_ship.ocean_path = NodePath("../Ocean")
-		new_ship.sailing_controls_enabled = true
-		new_ship.wake_enabled = true
-		new_ship.sail_configs = null
-		new_ship.wind_alignment_enabled = false
-	_attach_ocean_v2_sailing(new_ship, SHIPS[index]["stages"])
+	configure_sailing(new_ship, index, weather_ctrl)
 
 	parent.add_child(new_ship)
 	new_ship.linear_velocity = horiz_vel
@@ -327,7 +316,19 @@ func switch_to(index: int) -> void:
 	_refresh_buttons()
 
 
-func _attach_ocean_v2_sailing(ship: BaseShip, raw_stages: Array) -> void:
+# Also used by non-player ships before entering the tree. Never rebind the view.
+static func configure_sailing(ship: BaseShip, index: int, weather_ctrl: WeatherController = null) -> void:
+	if weather_ctrl != null:
+		ship.ocean_provider = weather_ctrl
+		ship.sailing_controls_enabled = false
+		ship.wake_enabled = false
+	else:
+		ship.ocean_path = NodePath("../Ocean")
+		ship.sailing_controls_enabled = true
+		ship.wake_enabled = true
+		ship.sail_configs = null
+		ship.wind_alignment_enabled = false
+	var raw_stages: Array = SHIPS[index]["stages"]
 	var stages: Array[PackedStringArray] = []
 	for grp in raw_stages:
 		var packed_grp := PackedStringArray()
