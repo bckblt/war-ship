@@ -7,23 +7,55 @@ const SEA := Color("#96e9ff")
 const INK := Color("#0b1d26ed")
 const DISPLAY_S := 1.35
 
+class Salvo:
+	var contacts: Array[Shot.Impact] = []
+	var remaining := 0.0
+	var hull := 0
+	var water := 0
+	var obstacles := 0
+
+	func caption() -> String:
+		var parts := PackedStringArray()
+		if hull > 0:
+			parts.append("%d İSABET" % hull)
+		if water > 0:
+			parts.append("%d GÜLLE SUYA DÜŞTÜ" % water)
+		if obstacles > 0:
+			parts.append("%d GÜLLE ENGELE ÇARPTI" % obstacles)
+		return "   ·   ".join(parts)
+
 @onready var _cannon: Cannon = $"../../Cannon"
-var _last: Shot.Impact
-var _remaining := 0.0
+var _markers: Array[Salvo] = []
 
 
 func _ready() -> void:
-	_cannon.impacted.connect(_mark)
+	_cannon.salvo_fired.connect(_track_salvo)
 
 
-func _mark(hit: Shot.Impact) -> void:
-	_last = hit
-	_remaining = DISPLAY_S
+func _track_salvo(_side: int, shots: Array[Shot]) -> void:
+	# Salvos can overlap in flight. Each shot contributes only to its own caption.
+	var group := Salvo.new()
+	for shot in shots:
+		shot.impacted.connect(_mark.bind(group), CONNECT_ONE_SHOT)
+
+
+func _mark(hit: Shot.Impact, group: Salvo) -> void:
+	if group.remaining <= 0.0:
+		_markers.append(group)
+	group.remaining = DISPLAY_S
+	group.contacts.append(hit)
+	match hit.kind:
+		Shot.Kind.HULL: group.hull += 1
+		Shot.Kind.WATER: group.water += 1
+		Shot.Kind.OBSTACLE: group.obstacles += 1
 
 
 func _process(delta: float) -> void:
-	_remaining = maxf(0.0, _remaining - delta)
-	visible = _remaining > 0.0 or _cannon.get_child_count() > 0
+	for i in range(_markers.size() - 1, -1, -1):
+		_markers[i].remaining -= delta
+		if _markers[i].remaining <= 0.0:
+			_markers.remove_at(i)
+	visible = not _markers.is_empty() or _cannon.get_child_count() > 0
 	if visible:
 		queue_redraw()
 
@@ -35,8 +67,8 @@ func _draw() -> void:
 	for shot: Shot in _cannon.get_children():
 		if not shot.is_queued_for_deletion():
 			_draw_shot(camera, shot)
-	if _remaining > 0.0 and camera.is_position_in_frustum(_last.position):
-		_draw_contact(camera.unproject_position(_last.position))
+	for group in _markers:
+		_draw_contacts(camera, group)
 
 
 func _draw_shot(camera: Camera3D, shot: Shot) -> void:
@@ -55,24 +87,30 @@ func _draw_shot(camera: Camera3D, shot: Shot) -> void:
 	draw_circle(head + Vector2(-1.0, -1.5), 1.4, Color("#d2d2c2"), true, -1.0, true)
 
 
-func _draw_contact(point: Vector2) -> void:
-	var water := _last.kind == Shot.Kind.WATER
-	var color := SEA if water else GOLD
-	var text := "SUYA DÜŞTÜ" if water else "GÖVDEYE İSABET"
-	if _last.kind == Shot.Kind.OBSTACLE:
-		text = "ENGELE ÇARPTI"
-	var alpha := smoothstep(0.0, 0.3, _remaining)
-	var radius := 12.0 + 15.0 * smoothstep(0.0, 0.35, DISPLAY_S - _remaining)
-	for i in 4:
-		var a := i * PI / 2.0
-		draw_arc(point, radius, a + 0.2, a + PI / 2.0 - 0.2, 16, Color(INK, 0.65 * alpha), 4.0, true)
-		draw_arc(point, radius, a + 0.2, a + PI / 2.0 - 0.2, 16, Color(color, alpha), 2.0, true)
+func _draw_contacts(camera: Camera3D, group: Salvo) -> void:
+	var alpha := smoothstep(0.0, 0.3, group.remaining)
+	var radius := 4.0 + 4.0 * smoothstep(0.0, 0.35, DISPLAY_S - group.remaining)
+	var bounds_on_screen := Rect2()
+	var any_visible := false
+	for hit in group.contacts:
+		if not camera.is_position_in_frustum(hit.position):
+			continue
+		var p := camera.unproject_position(hit.position)
+		bounds_on_screen = bounds_on_screen.expand(p) if any_visible else Rect2(p, Vector2.ZERO)
+		any_visible = true
+		var tint := SEA if hit.kind == Shot.Kind.WATER else GOLD
+		draw_arc(p, radius, 0, TAU, 24, Color(INK, 0.7 * alpha), 4.0, true)
+		draw_arc(p, radius, 0, TAU, 24, Color(tint, alpha), 2.0, true)
+	if not any_visible:
+		return
+	var color := SEA if group.water == group.contacts.size() else GOLD
+	var text := group.caption()
 	var font := get_theme_default_font()
 	var bounds := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16)
 	var box := Rect2(Vector2.ZERO, bounds + Vector2(22, 12))
-	var center := point - Vector2(0, 55.0)
+	var center := Vector2(bounds_on_screen.get_center().x, bounds_on_screen.position.y - 40.0)
 	if center.y < 145.0:
-		center.y = point.y + 55.0
+		center.y = bounds_on_screen.end.y + 40.0
 	box.position = (center - box.size * 0.5).clamp(Vector2.ZERO, size - box.size).round()
 	draw_rect(box, Color(INK, 0.93 * alpha))
 	draw_line(box.position, box.position + Vector2(box.size.x, 0), Color(color, alpha), 2.0)

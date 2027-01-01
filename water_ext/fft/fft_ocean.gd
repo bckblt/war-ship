@@ -67,9 +67,19 @@ const RAW_SIGMA_TABLE: Array[Vector3] = [
 ]
 
 const READBACK_HZ := 30.0
+
+# The device can finish a readback after a combat scene restart. Keep only the
+# request alive until then, never an instance lambda bound to the old ocean.
+class Readback:
+	var source: WeakRef
+	var started := Time.get_ticks_usec()
+	var frame := Engine.get_process_frames()
+	var scale: float
+	var layers: Array[PackedByteArray] = []
+	var pending := PHYSICAL_CASCADES
+
 var _readback_wait := 0.0
-var _readback_pending := 0
-var _readback_layers: Array[PackedByteArray] = []
+var _readback: Readback
 var last_latency_msec := 0.0
 var last_latency_frames := 0
 var snapshot_count := 0
@@ -197,7 +207,7 @@ func _process(delta: float) -> void:
 				_apply_weather(elapsed)
 		generator.update(delta, parameters)
 		_readback_wait += delta
-		if _readback_pending == 0 and _readback_wait >= 1.0 / READBACK_HZ:
+		if _readback == null and _readback_wait >= 1.0 / READBACK_HZ:
 			_request_readback()
 
 
@@ -206,34 +216,38 @@ func _request_readback() -> void:
 	var device := RenderingServer.get_rendering_device()
 	var rid: RID = generator.descriptors[&"displacement_map"].rid
 	_readback_wait = 0.0
-	var started := Time.get_ticks_usec()
-	var request_scale := displacement_scale
-	var frame := Engine.get_process_frames()
-	_readback_layers = []
-	_readback_layers.resize(PHYSICAL_CASCADES)
-	_readback_pending = PHYSICAL_CASCADES
+	_readback = Readback.new()
+	_readback.source = weakref(self)
+	_readback.scale = displacement_scale
+	_readback.layers.resize(PHYSICAL_CASCADES)
 	for layer in PHYSICAL_CASCADES:
-		var err := device.texture_get_data_async(rid, layer, func(data: PackedByteArray) -> void:
-			_readback_pending -= 1
-			if generator == null:
-				return
-			_readback_layers[layer] = data
-			if _readback_pending > 0:
-				return
-			last_latency_msec = (Time.get_ticks_usec() - started) / 1000.0
-			last_latency_frames = Engine.get_process_frames() - frame
-			snapshot_count += 1
-			WaterHeight.set_fft_snapshot(_readback_layers, MAP_SIZE,
-					PackedFloat32Array([TILE_LENGTHS[0], TILE_LENGTHS[1]]),
-					PackedFloat32Array([request_scale, request_scale]))
-			# Render FFT only once physics has data for it, so both start together.
-			_material.set_shader_parameter("use_fft", true))
+		var err := device.texture_get_data_async(rid, layer, _receive_layer.bind(_readback, layer))
 		if err != OK:
-			_readback_pending = 0
+			_readback = null
 			return
 
 
+static func _receive_layer(data: PackedByteArray, request: Readback, layer: int) -> void:
+	var ocean := request.source.get_ref() as FFTOcean
+	if ocean == null or ocean._readback != request:
+		return
+	request.layers[layer] = data
+	request.pending -= 1
+	if request.pending > 0:
+		return
+	ocean._readback = null
+	ocean.last_latency_msec = (Time.get_ticks_usec() - request.started) / 1000.0
+	ocean.last_latency_frames = Engine.get_process_frames() - request.frame
+	ocean.snapshot_count += 1
+	WaterHeight.set_fft_snapshot(request.layers, MAP_SIZE,
+			PackedFloat32Array([TILE_LENGTHS[0], TILE_LENGTHS[1]]),
+			PackedFloat32Array([request.scale, request.scale]))
+	# Render FFT only once physics has data for it, so both start together.
+	ocean._material.set_shader_parameter("use_fft", true)
+
+
 func stop() -> void:
+	_readback = null
 	WaterHeight.clear_fft()
 	if _material != null:
 		_material.set_shader_parameter("use_fft", false)

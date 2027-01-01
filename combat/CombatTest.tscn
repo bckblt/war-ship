@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://combat/broadside_overlay.gd" id="7_overlay"]
 [ext_resource type="Script" path="res://combat/cannon.gd" id="8_cannon"]
 [ext_resource type="Script" path="res://combat/shot_feedback.gd" id="9_feedback"]
+[ext_resource type="Script" path="res://combat/salvo_hud.gd" id="10_salvo"]
 
 [sub_resource type="StyleBoxFlat" id="Style_aim"]
 content_margin_left = 18.0
@@ -131,3 +132,19 @@ theme_override_colors/font_color = Color(1, 0.9, 0.84, 1)
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("Style_target")
 horizontal_alignment = 1
+
+[node name="SalvoHUD" type="Panel" parent="CombatHUD"]
+process_priority = 4
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -350.0
+offset_top = -152.0
+offset_right = 350.0
+offset_bottom = -88.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Style_aim")
+script = ExtResource("10_salvo")

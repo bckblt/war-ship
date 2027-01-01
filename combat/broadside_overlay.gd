@@ -2,6 +2,7 @@ extends Control
 ## Project both range sectors with the same sea plane and axes used for firing.
 
 const Aim := preload("res://combat/broadside_aim.gd")
+const Cannon := preload("res://combat/cannon.gd")
 const ACTIVE := Color("#79f0d4")
 const IDLE := Color("#c2d9dc")
 const INVALID := Color("#ffac87")
@@ -9,17 +10,20 @@ const SHADOW := Color("#071920ac")
 const STEPS := 40
 
 @onready var aim: Aim = $"../../BroadsideAim"
+@onready var _cannon: Cannon = $"../../Cannon"
 @onready var _status: Label = $Status
 var _confirmed := Aim.Broadside.NONE
+var _fired_count := 0
 var _remaining := 0.0
 
 
 func _ready() -> void:
-	$"../../Cannon".fired.connect(_on_fired)
+	_cannon.salvo_fired.connect(_on_salvo)
 
 
-func _on_fired(_shot: Node3D) -> void:
-	_confirmed = aim.side
+func _on_salvo(side: Aim.Broadside, shots: Array) -> void:
+	_confirmed = side
+	_fired_count = shots.size()
 	_remaining = 0.6
 
 
@@ -30,8 +34,16 @@ func _process(delta: float) -> void:
 		return
 	_remaining = maxf(0.0, _remaining - delta)
 	_status.text = _message()
-	_status.modulate = ACTIVE if aim.state == Aim.State.READY else INVALID
+	_status.modulate = _aim_color()
 	queue_redraw()
+
+
+func _aim_color() -> Color:
+	if aim.state != Aim.State.READY:
+		return INVALID
+	if _cannon.salvo_size(aim.side) > 0:
+		return ACTIVE
+	return Color("#ffd382") if _cannon.ammunition > 0 else INVALID
 
 
 func _message() -> String:
@@ -41,11 +53,15 @@ func _message() -> String:
 		Aim.State.TOO_CLOSE: return "Çok yakın   ·   En az %d m uzaklığı seç" % Aim.INNER_RADIUS_M
 		Aim.State.BOW: return "PRUVA   ·   Bordayı hedefe çevir"
 		Aim.State.STERN: return "KIÇ   ·   Bordayı hedefe çevir"
-	var action := "Sol tık ile ateş"
+	var action := "Sol tık ile ateş  ·  %d top" % _cannon.salvo_size(aim.side)
 	if aim.state == Aim.State.OUT_OF_RANGE:
 		action = "Menzil dışında"
 	elif _remaining > 0.0 and aim.side == _confirmed:
-		action = "Atış yapıldı"
+		action = "%d top ateşlendi" % _fired_count
+	elif _cannon.ammunition == 0:
+		action = "Gülle yok"
+	elif not _cannon.battery(aim.side).is_ready():
+		action = "Borda doluyor"
 	return "%s   ·   %.1f / %d m      |      %s" % [
 		_name_for(aim.side), aim.distance_m, aim.range_m(aim.side), action]
 
@@ -61,7 +77,7 @@ func _draw() -> void:
 	_draw_sector(Aim.Broadside.STARBOARD)
 	if aim.state in [Aim.State.UI, Aim.State.NO_SURFACE]:
 		return
-	var color := ACTIVE if aim.state == Aim.State.READY else INVALID
+	var color := _aim_color()
 	var center := aim.camera.unproject_position(aim.origin)
 	var direction := (aim.cursor - center).normalized()
 	if aim.state == Aim.State.READY:
@@ -74,7 +90,7 @@ func _draw_sector(board: Aim.Broadside) -> void:
 	var selected := aim.side == board
 	var color := IDLE
 	if selected:
-		color = ACTIVE if aim.state == Aim.State.READY else INVALID
+		color = _aim_color()
 	var center := aim.camera.unproject_position(aim.origin)
 	var beam := aim.starboard * board
 	var limit := aim.half_angle_rad(board)

@@ -21,6 +21,8 @@ func _run() -> void:
 	scene = current_scene
 	aim = scene.get_node("BroadsideAim")
 	cannon = scene.get_node("Cannon")
+	# Keep these individual trajectory checks isolated from P06's full salvos.
+	cannon.reload_seconds = 1.0
 	cannon.fired.connect(func(_ball): launches += 1)
 	cannon.impacted.connect(_on_impact)
 	mean_y = _sea_origin().y
@@ -62,6 +64,7 @@ func _broadside(label: String, distance: float, speed: float, kind: int) -> void
 		scene.target.global_position = _sea_origin() + Vector3.RIGHT * distance + Vector3.DOWN
 		await _frames(3)
 	var point := scene.target.global_position + Vector3.UP
+	cannon.ammunition = 1
 	cannon.muzzle_speed = speed
 	var before := launches
 	_fire_at(point)
