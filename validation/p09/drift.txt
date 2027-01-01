@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+losses 1 | wrecks 1 | key 75396810770/target_brig
+sail | 100.0%
+F | STOWED | 18.22 m | SAILS | active false
+F | STOWED | 19.83 m | ANCHOR | active false
+F | RELEASING | 19.94 m | DROPPING | active false
+F | DESCENDING | 22.55 m | DROPPING | active false
+HOLDING | 24.58 m | pending F false
+F | HOLDING | 27.37 m | DISTANCE | active false
+outside radius | hold 0/5 | total units 12
+  75396810770/target_brig/1 wood x4 (3) -> wreck | 75396810770/target_brig/2 cloth x6 (2) -> wreck | 75396810770/target_brig/3 rope x2 (2) -> wreck
+PASS P09 | drift past 26 m | no cargo transferred

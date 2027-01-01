@@ -47,9 +47,15 @@ func _sails_open() -> bool:
 	return false
 
 
+func sails_furled() -> bool:
+	return sail_controller == null or (
+		not sail_controller.transitioning and sail_controller.targets_fully_furled() and not _sails_open()
+	)
+
+
 func toggle() -> bool:
 	if state == State.STOWED:
-		if sail_controller != null and (sail_controller.transitioning or not sail_controller.targets_fully_furled() or _sails_open()):
+		if not sails_furled():
 			return false
 		var p := hawse_world()
 		anchor_point = Vector3(p.x, 0.0, p.z)

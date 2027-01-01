@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+losses 1 | wrecks 1 | key 75396810770/target_brig
+sail | 25.9%
+F | STOWED | 17.94 m | SAILS | active false
+F | STOWED | 17.98 m | ANCHOR | active false
+F | RELEASING | 17.98 m | DROPPING | active false
+F | DESCENDING | 18.03 m | DROPPING | active false
+HOLDING | 18.10 m | pending F false
+F | HOLDING | 18.09 m | SAILS | active false
+nearer wreck | locked 179 ticks | capacity and ownership rejected at tick 180
+before loading | hold 0/5 | total units 12
+  75396810770/target_brig/1 wood x4 (3) -> wreck | 75396810770/target_brig/2 cloth x6 (2) -> wreck | 75396810770/target_brig/3 rope x2 (2) -> wreck
+HOLDING | 1.33 s | port salvo | remaining rounds 36
+180 ticks | 0.709 m horizontal motion | 18.09 m range
+first complete | hold 3/5 | total units 12
+  75396810770/target_brig/1 wood x4 (3) -> player_corvette | 75396810770/target_brig/2 cloth x6 (2) -> wreck | 75396810770/target_brig/3 rope x2 (2) -> wreck
+X | 1.50 s of second crate | RETRIEVING | active false
+stowed | hold 3/5 | total units 12
+  75396810770/target_brig/1 wood x4 (3) -> player_corvette | 75396810770/target_brig/2 cloth x6 (2) -> wreck | 75396810770/target_brig/3 rope x2 (2) -> wreck
+PASS P09 | HOLDING only | one timed crate | port fired | X canceled second

@@ -6,6 +6,7 @@ const HullCombat := preload("res://combat/hull_combat.gd")
 const HullMeter := preload("res://combat/hull_meter.gd")
 const Sinking := preload("res://combat/sinking.gd")
 const Salvage := preload("res://combat/salvage.gd")
+const Looting := preload("res://combat/looting.gd")
 const PLAYER_ID := &"player_corvette"
 const TARGET_ID := &"target_brig"
 const CORVETTE_INDEX := 2
@@ -23,6 +24,7 @@ var player_hull: HullCombat.Hull
 var target_hull: HullCombat.Hull
 @onready var combat: HullCombat = $HullCombat
 @onready var salvage: Salvage = $Salvage
+@onready var looting: Looting = $Looting
 @onready var target: StaticBody3D = $Target
 @onready var _tag_anchor: Marker3D = $Target/TagAnchor
 @onready var _tag: HullMeter = $CombatHUD/TargetTag
@@ -67,6 +69,7 @@ func _ready() -> void:
 	player_hull = combat.register(player, HullCombat.Source.PLAYER, player_max_health)
 	target_hull = combat.register(target, HullCombat.Source.BOT, target_max_health)
 	salvage.setup(combat, player_hull, target_hull)
+	looting.setup(salvage, player.anchor_controller)
 	_tag.hull = target_hull
 	_tag.caption = "BRİK"
 	$CombatHUD/PlayerHull.hull = player_hull
@@ -101,6 +104,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_W: issue_order(PLAYER_ID, Order.OPEN_SAILS)
 		KEY_S: issue_order(PLAYER_ID, Order.CLOSE_SAILS)
 		KEY_X: issue_order(PLAYER_ID, Order.ANCHOR)
+		KEY_Q: looting.cycle(-1)
+		KEY_E: looting.cycle(1)
+		KEY_F: looting.start()
 		KEY_BACKSPACE: get_tree().reload_current_scene.call_deferred()
 		_: return
 	get_viewport().set_input_as_handled()

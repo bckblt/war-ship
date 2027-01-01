@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P09 · Demirdeyken F ile ganimet topla](#p09)**
+**Aktif part [P10 · İskele menüsü ve geçici sefer envanteri kur](#p10)**
 
-Tamamlanan 8/84 · Sonraki P10 · İkinci aşama ilk ganimetle dönüş.
+Tamamlanan 9/84 · Sonraki P11 · İkinci aşama ilk ganimetle dönüş.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -279,7 +279,15 @@ P08’deki enkazı yağmalamak için gemiyi savunmasız bırakma kararını kur.
 **Bitiş testi**  
 Yelken açıkken veya çapa inerken toplama başlamaz. Tutunca başlar. Ayrılınca yalnız aktarılan sandıklar kalır.
 
-Açık
+1 Ocak 2027 · combat/CombatTest.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+Enkaza olan mesafe 26 m veya daha azken Q / E ile sandık seçiliyor. Toplama için yelkenler tamamen kapalı ve çapa HOLDING durumunda olmalı. F tek sandık için 3 saniyelik aktarım başlatıyor. Yaklaşan başka enkaz hedefi değiştirmiyor. Menzil ve süre Looting düğümünde ayarlanabilir.
+
+İki koşuda da açık yelkende ve çapa inerken F reddedildi. Çapa tutunca 4 odun aktarıldı. Aktarım sırasında iskele bordası 12 gülle ateşledi. Bez aktarımı başladıktan 1,5 saniye sonra X işlemi durdurdu. Gemi 3/5 doluydu. Enkazda 6 bez ve 2 halat kaldı. Son adımda kapasite veya sahiplik değişince sandık alınmadı. Ek Gerstner koşusunda gemi 24,58 m’den 27,37 m’ye sürüklendi ve menzilden çıkınca aktarım kesildi. P03–P08 testleri geçti.
+
+Kanıtlar validation/p09/README.md, looting.gd, fft.txt, gerstner.txt, drift.txt ve dört ekran görüntüsünde.
+
+Yapıldı
 
 ### P10
 
@@ -1439,3 +1447,4 @@ Açık
 | 1 Ocak 2027 | [P06](#p06) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 ve sabit Brik | [İki bağımsız dolum ve 12 + 12 + 5 güllelik salvolar geçti](validation/p06/README.md). Çift tık ve boş stokta ek atış yok. Yeniden başlatmada gecikmiş FFT yanıtı düzeltildi. | P07 · Gövde hasarı ve batış. |
 | 1 Ocak 2027 | [P07](#p07) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 ve sabit Brik | [Seyirden sonra iki salvoyla Brik batırıldı](validation/p07/README.md). İki denizde de 160 → 40 → 0, tek batış ve yeniden hedefleme engeli doğrulandı. | P08 · Batıkta sandık ve sınırlı ambar. |
 | 1 Ocak 2027 | [P08](#p08) | [CombatTest.tscn](combat/CombatTest.tscn) · Brik enkazı | [İki denizde tek enkaz ve üç sandık doğrulandı](validation/p08/README.md). Odun ve bez ambarı doldurdu. Halat suda kaldı. | P09 · Demirde F ile ganimet. |
+| 1 Ocak 2027 | [P09](#p09) | [CombatTest.tscn](combat/CombatTest.tscn) · Demirde ganimet | [İki denizde aktarım ve ateş doğrulandı](validation/p09/README.md). X ikinci sandığı durdurdu. Odun gemide, bez ve halat enkazda kaldı. | P10 · İskele menüsü ve geçici sefer envanteri. |
