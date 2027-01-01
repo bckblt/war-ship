@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+default | muzzle local (-4.684875, 4.387722, -1.290913) | velocity (31.8835, 2.720735, -0.200805)
+default | shot 377655134312 | HULL | player_corvette -> target_brig | (309.6991, 39.32873, -58.2318) | frames 64 | contacts 1 | removed true
+near | muzzle local (4.684814, 4.387722, -1.290913) | velocity (-31.52048, -4.852641, -2.628935)
+near | shot 630621997168 | HULL | player_corvette -> target_brig | (255.1294, 39.43188, -62.25061) | frames 22 | contacts 1 | removed true
+short | muzzle local (-4.684906, 4.387718, -1.290916) | velocity (12.72598, 12.72792, -0.222553)
+live water Y 36.97143 | contact Y 36.97141
+short | shot 808846362732 | WATER | player_corvette ->  | (312.9392, 36.97141, -66.2673) | frames 178 | contacts 1 | removed true
+shortfall to target center 13.968 m
+thin | shot 1248744966253 | HULL | player_corvette -> test_plate | (276.8812, 40.29922, -143.5335) | frames 1 | contacts 1 | removed true
+water first | shot 1255489407089 | WATER | player_corvette ->  | (275.8892, 38.29969, -143.5335) | frames 1 | contacts 1 | removed true
+hull first | shot 1265153083505 | HULL | player_corvette -> test_plate | (273.8812, 38.96924, -143.5335) | frames 1 | contacts 1 | removed true
+crest | shot 1275420739699 | WATER | player_corvette ->  | (274.8907, 40.29913, -143.5335) | frames 1 | contacts 1 | removed true
+inside shooter | shot 1285520623731 | HULL | player_corvette -> target_brig | (287.775, 38.53603, -80.09081) | frames 9 | contacts 1 | removed true
+timeout | shot 1304260774012 | EXPIRED | frames 5 | contacts 0 | removed true
+PASS P05 | 8 unique contacts | no shots left

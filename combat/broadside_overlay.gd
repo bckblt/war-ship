@@ -15,11 +15,11 @@ var _remaining := 0.0
 
 
 func _ready() -> void:
-	aim.fire_requested.connect(_on_request)
+	$"../../Cannon".fired.connect(_on_fired)
 
 
-func _on_request(_ship: StringName, board: Aim.Broadside, _point: Vector3) -> void:
-	_confirmed = board
+func _on_fired(_shot: Node3D) -> void:
+	_confirmed = aim.side
 	_remaining = 0.6
 
 
@@ -45,7 +45,7 @@ func _message() -> String:
 	if aim.state == Aim.State.OUT_OF_RANGE:
 		action = "Menzil dışında"
 	elif _remaining > 0.0 and aim.side == _confirmed:
-		action = "Atış istendi"
+		action = "Atış yapıldı"
 	return "%s   ·   %.1f / %d m      |      %s" % [
 		_name_for(aim.side), aim.distance_m, aim.range_m(aim.side), action]
 

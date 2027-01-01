@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+default | muzzle local (-4.684845, 4.387726, -1.290905) | velocity (31.88348, 2.700885, -0.385995)
+default | shot 116014450773 | HULL | player_corvette -> target_brig | (309.6989, 39.33325, -58.20866) | frames 64 | contacts 1 | removed true
+near | muzzle local (4.684845, 4.387722, -1.290909) | velocity (-31.55291, -4.838987, -2.235631)
+near | shot 127339071575 | HULL | player_corvette -> target_brig | (255.1646, 39.42068, -62.22674) | frames 22 | contacts 1 | removed true
+short | muzzle local (-4.684875, 4.387724, -1.290905) | velocity (12.72535, 12.72792, -0.256041)
+live water Y 37.92465 | contact Y 37.92464
+short | shot 135660570704 | WATER | player_corvette ->  | (311.5899, 37.92464, -66.1933) | frames 171 | contacts 1 | removed true
+shortfall to target center 15.257 m
+thin | shot 154014845011 | HULL | player_corvette -> test_plate | (276.8228, 40.29922, -143.193) | frames 1 | contacts 1 | removed true
+water first | shot 154434275417 | WATER | player_corvette ->  | (275.8308, 38.29969, -143.193) | frames 1 | contacts 1 | removed true
+hull first | shot 155004700761 | HULL | player_corvette -> test_plate | (273.8228, 38.96924, -143.193) | frames 1 | contacts 1 | removed true
+crest | shot 155575126091 | WATER | player_corvette ->  | (274.8323, 40.29913, -143.193) | frames 1 | contacts 1 | removed true
+inside shooter | shot 156162328651 | HULL | player_corvette -> target_brig | (287.665, 40.38253, -80.03087) | frames 9 | contacts 1 | removed true
+timeout | shot 157118629986 | EXPIRED | frames 5 | contacts 0 | removed true
+PASS P05 | 8 unique contacts | no shots left

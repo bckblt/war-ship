@@ -52,6 +52,7 @@ func _ready() -> void:
 	player.rudder_controller.set_physics_process(false)
 	$NavigationHUD.set_card_mouse_filter(Control.MOUSE_FILTER_STOP)
 	$BroadsideAim.setup(player, $Ocean)
+	$Cannon.setup(player, $BroadsideAim)
 
 
 func issue_order(ship_id: StringName, order: Order, steer := 0.0) -> bool:

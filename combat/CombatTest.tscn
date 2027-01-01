@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://assets/ships/tier2_brig/water_mask.tscn" id="5_mask"]
 [ext_resource type="Script" path="res://combat/broadside_aim.gd" id="6_aim"]
 [ext_resource type="Script" path="res://combat/broadside_overlay.gd" id="7_overlay"]
+[ext_resource type="Script" path="res://combat/cannon.gd" id="8_cannon"]
+[ext_resource type="Script" path="res://combat/shot_feedback.gd" id="9_feedback"]
 
 [sub_resource type="StyleBoxFlat" id="Style_aim"]
 content_margin_left = 18.0
@@ -66,6 +68,9 @@ position = Vector3(0, 38, 0)
 process_priority = 2
 script = ExtResource("6_aim")
 
+[node name="Cannon" type="Node3D" parent="."]
+script = ExtResource("8_cannon")
+
 [node name="CombatHUD" type="CanvasLayer" parent="."]
 layer = 5
 
@@ -92,6 +97,17 @@ mouse_filter = 0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("Style_aim")
 horizontal_alignment = 1
+
+[node name="ShotFeedback" type="Control" parent="CombatHUD"]
+visible = false
+process_priority = 4
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_feedback")
 
 [node name="Controls" type="RichTextLabel" parent="CombatHUD"]
 anchors_preset = 5

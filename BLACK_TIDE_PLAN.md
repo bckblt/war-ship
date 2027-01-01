@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P05 · Tek demir gülleyi balistik yörüngede gönder](#p05)**
+**Aktif part [P06 · Bağımsız borda dolumu ve salvo ekle](#p06)**
 
-Tamamlanan 4/84 · Sonraki P06 · İlk hedef P07’de bir gemiyi borda ateşiyle batırmak.
+Tamamlanan 5/84 · Sonraki P07 · İlk hedef P07’de bir gemiyi borda ateşiyle batırmak.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -185,7 +185,15 @@ P04’te doğrulanan ateş isteğini tek bir demir gülleye dönüştür. Hedefi
 **Bitiş testi**  
 Gövdeye ilk temas ile suya düşüş ayrı olay üretir. Aynı gülle ikinci kez vurmaz.
 
-Açık
+1 Ocak 2027 · combat/CombatTest.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+Her geçerli tıklamada seçili bordadaki altıncı namludan tek gülle çıkıyor. Varsayılan hız 32 m/s, yerçekimi 9,81 m/s² ve ömür 6 s. Gülle kendi gemisini hariç tutuyor. Su veya gövdeyle ilk temasın konumu ve kimlikleri bir kez bildiriliyor. Uçuş izi ve temas işareti eklendi.
+
+İki deniz testinde de sancakta 42 m ve iskelede 20 m isabetleri geçti. 56 m’de hız yalnızca deneme için 18 m/s’ye indirildi. Gülle Brik’in merkezine Gerstner’de 13,968 m, FFT’de 15,257 m kala suya düştü. 2 cm’lik plaka, aynı adımda önce su ve önce gövde, dalga tepesi, atıcının içinden çıkış ve süre aşımı geçti. Her çalıştırmada dokuz gülle, sekiz benzersiz temas, bir temassız süre aşımı ve sahnede sıfır gülle kaydedildi. P04 nişan testi de geçti.
+
+Kanıtlar validation/p05/README.md, ballistics.gd, fft.txt, gerstner.txt ve dört ekran görüntüsünde.
+
+Yapıldı
 
 ### P06
 
@@ -1403,3 +1411,4 @@ Açık
 | 31 Aralık 2026 | [P02](#p02) | main.tscn · F3 ve F1 | [Korvet eğrisi ayarlandı](validation/p02/README.md). 10 ve 15 sn’de 4,999429 ve 5,999802 kn. İkinci kademe, rüzgâr kesme ve F1 karşılaştırması geçti. | P03 · Korvet ve sabit hedefle savaş sahnesi. |
 | 31 Aralık 2026 | [P03](#p03) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 ve sabit Brik | [İki konumda seyir, çapa ve yeniden başlatma geçti](validation/p03/README.md). Brik’in yer değiştirmesi 0,000 m. Ana sahnede gemi seçimi çalıştı. | P04 · Borda seçimi ve nişan yayı. |
 | 31 Aralık 2026 | [P04](#p04) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 | [İki bordada nişan ve ateş isteği doğrulandı](validation/p04/README.md). Kamera 180°, gemi 36° döndü. Pruva, kıç, menzil dışı ve menüde istek oluşmadı. | P05 · Tek demir gülle ve ilk temas. |
+| 1 Ocak 2027 | [P05](#p05) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 ve sabit Brik | [İki deniz sisteminde dokuzar gülle denendi](validation/p05/README.md). Her birinde sekiz tekil temas, bir süre aşımı ve sahnede sıfır gülle. | P06 · Bağımsız borda dolumu ve salvo. |
