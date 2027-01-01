@@ -32,6 +32,8 @@ func _draw() -> void:
 		return
 	var tint := Color("#79f0d4") if distance < 0 else GOLD
 	var title := caption
+	if not hull.intent.is_empty() and not hull.heavy_damage():
+		title += "  ·  " + hull.intent
 	if distance >= 0:
 		title += "  ·  %d m" % distance
 	if hull.heavy_damage():

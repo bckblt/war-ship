@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+ 0.20 empty | route | range 48.00 | course (0.0, 0.0) | speed 0.00 | target A 44.73 m | retries 0
+ 0.25 bow | flee | range 48.00 | course (-0.82, 0.57) | speed 0.00 | target A 44.73 m | retries 0
+ 6.28 slow turn | flee | range 46.96 | course (-0.59, 0.81) | speed 0.55 | target A 43.39 m | retries 1
+ 7.28 stern | flee | range 55.48 | course (-0.13, -0.99) | speed 0.65 | target A 42.80 m | retries 1
+ 8.28 stern | flee | range 52.58 | course (-0.13, -0.99) | speed 0.76 | target A 42.12 m | retries 1
+ 9.28 stern | flee | range 65.66 | course (-0.13, -0.99) | speed 0.87 | target A 41.36 m | retries 1
+10.28 stern | flee | range 72.78 | course (-0.13, -0.99) | speed 0.97 | target A 40.50 m | retries 1
+14.35 clear | route | range 105.80 | course (-0.13, -0.99) | speed 1.42 | target A 35.59 m | retries 1
+14.35 hit | flee | range 105.80 | course (0.0, 0.0) | speed 1.42 | target A 35.59 m | retries 0
+wind velocity direction (-1.0, 0.0)
+14.38 headwind | flee | range 44.98 | course (0.5, -0.87) | speed 1.42 | target A 35.54 m | retries 0
+18.38 wind | flee | range 43.28 | course (0.5, -0.87) | speed 1.75 | target A 29.39 m | retries 0
+22.38 wind | flee | range 42.73 | course (0.5, -0.87) | speed 1.99 | target A 22.08 m | retries 0
+26.38 wind | flee | range 43.85 | course (0.5, -0.87) | speed 2.19 | target A 14.24 m | retries 0
+30.38 wind | flee | range 47.21 | course (0.5, -0.87) | speed 2.28 | target A 6.66 m | retries 0
+34.38 wind | flee | range 52.52 | course (0.5, -0.87) | speed 2.36 | target A 6.63 m | retries 0
+20 s evasion displacement 40.33 m
+38.40 rejoin | route | range 110.77 | course (-0.94, -0.34) | speed 2.28 | target B 53.07 m | retries 0
+42.40 return | route | range 112.75 | course (-0.94, -0.34) | speed 2.45 | target B 43.77 m | retries 0
+46.40 return | route | range 116.94 | course (-0.94, -0.34) | speed 2.49 | target B 34.77 m | retries 0
+50.40 return | route | range 121.44 | course (-0.94, -0.34) | speed 2.47 | target B 26.10 m | retries 0
+54.40 return | route | range 125.34 | course (-0.94, -0.34) | speed 2.22 | target B 18.40 m | retries 0
+58.40 return | route | range 128.61 | course (-0.94, -0.34) | speed 2.00 | target B 12.70 m | retries 0
+62.40 return | route | range 131.20 | course (-0.94, -0.34) | speed 1.80 | target B 10.24 m | retries 0
+PASS P16 | bow, stern, damage, wind, cooldown, rejoined B

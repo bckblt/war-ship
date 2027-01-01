@@ -12,6 +12,7 @@ class Hull:
 	var health: int
 	var cargo: Dictionary = {}
 	var first_attacker_id: StringName
+	var intent := ""
 
 	func afloat() -> bool:
 		return health > 0

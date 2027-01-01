@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P16 · Tüccara tehdit algısı ve kaçış ekle](#p16)**
+**Aktif part [P17 · Devriyenin yaklaşma ve borda kararını kur](#p17)**
 
-Tamamlanan 15/84 · Sonraki P17 · Üçüncü aşama karşılık veren düşmanlar.
+Tamamlanan 16/84 · Sonraki P18 · Üçüncü aşama karşılık veren düşmanlar.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -442,7 +442,15 @@ P15 tüccarı tehlikeyi fark ettiğinde yükünü korumak için rotasını terk 
 **Bitiş testi**  
 Yaklaşınca rotadan ayrılır, güvenli mesafede geri döner. Rüzgâra karşı takılı kalmaz.
 
-Açık
+1 Ocak 2027 · voyage/Harbor.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+Tüccar, cephanesi olan Korvet 54 m içine girince veya hasar alınca kaçıyor. 78 m ve ötesinde dört saniye güvende kalınca ilerideki rota noktasına dönüyor. İlerleyemediğinde farklı bir açı deniyor.
+
+Önden ve arkadan yaklaşma, cephanesiz gemi ve uzaktan isabet sınandı. Rüzgâra karşı sıkışınca çapraz seyirde 20 saniyede FFT’de 40,33 m, Gerstner’de 40,10 m yer değiştirdi. A’yı geride bırakıp B’ye ulaştı. P15 tekrar geçti.
+
+Kanıtlar validation/p16/README.md, escape.gd, gerstner.txt, fft.txt ve stern.jpg, wind.jpg dosyalarında.
+
+Yapıldı
 
 ### P17
 
@@ -1502,3 +1510,4 @@ Açık
 | 1 Ocak 2027 | [P13](#p13) | [Harbor.tscn](voyage/Harbor.tscn) · Acil kaçış | [Zincir kesme](validation/p13/README.md) iki dalga modelinde geçti. Bez korundu, yarım yağma durdu ve çapasız tek çıkış alındı. | P14 · İlk sefer sonucunu limana işle. |
 | 1 Ocak 2027 | [P14](#p14) | [Harbor.tscn](voyage/Harbor.tscn) · Tek sefer hesabı | [Üç profilde](validation/p14/README.md) 4 odun getirildi, çapasız dönüldü ve eşzamanlı batışta depo korundu. Ödül tekrarlanmadı. | P15 · Tüccar gemisine rota ve yelken emirleri ver. |
 | 1 Ocak 2027 | [P15](#p15) | [Harbor.tscn](voyage/Harbor.tscn) · Tüccar seyri | [İki yönde iki nokta](validation/p15/README.md) 61,25–61,93 saniyede geçildi. Tuşlar Korvet’te kaldı. P03–P14 geçti. | P16 · Tüccara tehdit algısı ve kaçış ekle. |
+| 1 Ocak 2027 | [P16](#p16) | [Harbor.tscn](voyage/Harbor.tscn) · Tüccarın kaçışı | [Önden ve arkadan takip](validation/p16/README.md), isabet, yan rüzgârla kaçış ve B’ye dönüş geçti. | P17 · Devriyenin yaklaşma ve borda kararını kur. |
