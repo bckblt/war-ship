@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P07 · Gövde hasarı ve batışı bağla](#p07)**
+**Aktif part [P08 · Batıkta sandık ve sınırlı ambar oluştur](#p08)**
 
-Tamamlanan 6/84 · Sonraki P08 · İlk hedef P07’de bir gemiyi borda ateşiyle batırmak.
+Tamamlanan 7/84 · Sonraki P09 · İlk borda savaşı tamamlandı. İkinci aşama ilk ganimetle dönüş.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -231,7 +231,15 @@ P03’teki hedefi P06’daki salvolarla batırılabilir hale getir. Oyuncu gemis
 **Bitiş testi**  
 Seyirden borda açısına girip hedefi batır. Sıfır gövdede tek batış oluşur ve batık tekrar hedeflenemez.
 
-Açık
+1 Ocak 2027 · combat/CombatTest.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+Korvet 240, Brik 160 dayanıklılıkla başlıyor. Geçerli gövde isabeti başına 10 puan düşüyor. Kalan dayanıklılık %30 ve altındayken ağır hasar uyarısı çıkıyor. Kaynak türü, saldırgan ve ilk saldırgan kaydediliyor. Sıfırda tek batış olayı sefer ve gemi kimliğini, dünya konumunu, yük kopyasını ve son darbeyi taşıyor. Gövde 5,5 saniyede suya gömülüp sahneden kaldırılıyor.
+
+Sancak ekseninden 32,74° açıyla başlayan Brik’e ilk tıklama gülle harcamadı. Korvet Gerstner’de 14,23 m, FFT’de 13,77 m yol alınca atış açısı kazandı. İki koşuda da 12 + 12 gülle ateşlendi. Brik 160 → 40 → 0 dayanıklılıkla bir kez battı. 16 gövde ve 8 su teması oluştu. Fizik ışını batış sırasında ve sonrasında hedef bulmadı.
+
+Tekrarlı isabet, tam kalan hasar, aynı adımda iki ölümcül darbe, Korvet’e 999 puanlık kontrollü bot hasarı, yük kopyası ve yeniden başlatma denemeleri geçti. P03–P06 ekransız testleri de geçti. Kanıtlar validation/p07/README.md, sinking.gd, fft.txt, gerstner.txt ve dört ekran görüntüsünde.
+
+Yapıldı
 
 ## 2 · P08–P14 · İlk ganimetle dönüş
 
@@ -1421,3 +1429,4 @@ Açık
 | 31 Aralık 2026 | [P04](#p04) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 | [İki bordada nişan ve ateş isteği doğrulandı](validation/p04/README.md). Kamera 180°, gemi 36° döndü. Pruva, kıç, menzil dışı ve menüde istek oluşmadı. | P05 · Tek demir gülle ve ilk temas. |
 | 1 Ocak 2027 | [P05](#p05) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 ve sabit Brik | [İki deniz sisteminde dokuzar gülle denendi](validation/p05/README.md). Her birinde sekiz tekil temas, bir süre aşımı ve sahnede sıfır gülle. | P06 · Bağımsız borda dolumu ve salvo. |
 | 1 Ocak 2027 | [P06](#p06) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 ve sabit Brik | [İki bağımsız dolum ve 12 + 12 + 5 güllelik salvolar geçti](validation/p06/README.md). Çift tık ve boş stokta ek atış yok. Yeniden başlatmada gecikmiş FFT yanıtı düzeltildi. | P07 · Gövde hasarı ve batış. |
+| 1 Ocak 2027 | [P07](#p07) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 ve sabit Brik | [Seyirden sonra iki salvoyla Brik batırıldı](validation/p07/README.md). İki denizde de 160 → 40 → 0, tek batış ve yeniden hedefleme engeli doğrulandı. | P08 · Batıkta sandık ve sınırlı ambar. |

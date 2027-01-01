@@ -10,6 +10,8 @@
 [ext_resource type="Script" path="res://combat/cannon.gd" id="8_cannon"]
 [ext_resource type="Script" path="res://combat/shot_feedback.gd" id="9_feedback"]
 [ext_resource type="Script" path="res://combat/salvo_hud.gd" id="10_salvo"]
+[ext_resource type="Script" path="res://combat/hull_combat.gd" id="11_damage"]
+[ext_resource type="Script" path="res://combat/hull_meter.gd" id="12_meter"]
 
 [sub_resource type="StyleBoxFlat" id="Style_aim"]
 content_margin_left = 18.0
@@ -72,6 +74,9 @@ script = ExtResource("6_aim")
 [node name="Cannon" type="Node3D" parent="."]
 script = ExtResource("8_cannon")
 
+[node name="HullCombat" type="Node" parent="."]
+script = ExtResource("11_damage")
+
 [node name="CombatHUD" type="CanvasLayer" parent="."]
 layer = 5
 
@@ -126,11 +131,38 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 0
 
-[node name="TargetTag" type="Label" parent="CombatHUD"]
+[node name="TargetTag" type="Panel" parent="CombatHUD"]
+offset_right = 310.0
+offset_bottom = 52.0
+theme_override_styles/panel = SubResource("Style_target")
+script = ExtResource("12_meter")
+
+[node name="PlayerHull" type="Panel" parent="CombatHUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -155.0
+offset_top = -212.0
+offset_right = 155.0
+offset_bottom = -160.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Style_aim")
+script = ExtResource("12_meter")
+
+[node name="Outcome" type="Label" parent="CombatHUD"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 132.0
+grow_horizontal = 2
 mouse_filter = 0
-theme_override_colors/font_color = Color(1, 0.9, 0.84, 1)
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("Style_target")
+theme_override_colors/font_color = Color(1, 0.83, 0.51, 1)
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("Style_helm")
 horizontal_alignment = 1
 
 [node name="SalvoHUD" type="Panel" parent="CombatHUD"]

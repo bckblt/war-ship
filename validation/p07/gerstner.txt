@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rules | 20 -> 10 -> 0 | invalid + duplicate rejected | same tick lethal hits 2 | losses 1 | first player_corvette | final second_captain
+under sail | bearing from beam 32.74 -> 15.95 deg | travel 14.23 m | 10.48 s
+first salvo | HP [160, 150, 140, 130, 120, 110, 100, 90, 80, 70, 60, 50, 40] | ammo 60
+second bearing -13.29 deg | ammo 60
+second salvo | HP [160, 150, 140, 130, 120, 110, 100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 0] | salvos [12, 12] | ammo 48
+Brig | loss count 1 | hull 16 | water 8 | removed true | targetable false
+player | 240 - 999 -> 0 | losses 1 | removed true | ammo 72
+PASS P07 | one loss per ship | no targetable wreck | restart clean

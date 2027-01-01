@@ -64,16 +64,14 @@ func battery(side: Aim.Broadside) -> Battery:
 
 func salvo_size(side: Aim.Broadside) -> int:
 	var bank := battery(side)
-	if bank == null or not bank.is_ready():
+	if not is_instance_valid(_player) or not _player.has_meta(&"combat_id") or bank == null or not bank.is_ready():
 		return 0
 	return clampi(ammunition, 0, bank.guns.size())
 
 
 func _fire(ship_id: StringName, side: Aim.Broadside, aim_point: Vector3) -> void:
-	if not is_instance_valid(_player) or ship_id != _player.get_meta(&"combat_id"):
-		return
 	var count := salvo_size(side)
-	if count == 0:
+	if count == 0 or ship_id != _player.get_meta(&"combat_id"):
 		return
 	# Commit the entire order before the first shot can notify any listeners.
 	var bank := battery(side)
