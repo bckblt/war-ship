@@ -1,11 +1,16 @@
 extends Node
 
+signal exit_requested(raid_id: int, captain_id: StringName, route: StringName)
+
+const FenerPort := preload("res://voyage/fener_port.gd")
+const PORT := preload("res://voyage/FenerPort.tscn")
 const Manifest := preload("res://voyage/manifest.gd")
 const Dock := preload("res://voyage/dock.gd")
 const Battle := preload("res://combat/combat_test.gd")
 @export var encounter: PackedScene = preload("res://combat/CombatTest.tscn")
 var manifest := Manifest.new()
 var battle: Battle
+var port: FenerPort
 var launching := false
 @onready var dock: Dock = $Menu/Dock
 
@@ -33,6 +38,10 @@ func _open_sea() -> void:
 		add_child(world)
 		if manifest.embark(world):
 			battle = world
+			port = PORT.instantiate()
+			battle.add_child(port)
+			port.exit_requested.connect(exit_requested.emit)
+			port.setup(battle, manifest.raid_id)
 			$Menu.queue_free()
 			launching = false
 			return

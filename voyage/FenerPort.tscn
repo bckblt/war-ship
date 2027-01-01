@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://voyage/fener_port.gd" id="1_gate"]
+[ext_resource type="Script" path="res://voyage/coast.gd" id="2_coast"]
+[ext_resource type="Script" path="res://voyage/port_hud.gd" id="3_hud"]
+
+[sub_resource type="CylinderShape3D" id="Bay"]
+height = 40.0
+radius = 30.0
+
+[sub_resource type="CylinderShape3D" id="Trade"]
+height = 40.0
+radius = 16.0
+
+[node name="FenerPort" type="Node3D"]
+process_physics_priority = 50
+script = ExtResource("1_gate")
+
+[node name="Bay" type="Area3D" parent="."]
+collision_layer = 0
+monitorable = false
+
+[node name="Boundary" type="CollisionShape3D" parent="Bay"]
+shape = SubResource("Bay")
+
+[node name="TradePier" type="Area3D" parent="."]
+position = Vector3(85, 0, 0)
+collision_layer = 0
+monitorable = false
+
+[node name="Boundary" type="CollisionShape3D" parent="TradePier"]
+shape = SubResource("Trade")
+
+[node name="Coast" type="Node3D" parent="."]
+script = ExtResource("2_coast")
+
+[node name="Guidance" type="CanvasLayer" parent="."]
+layer = 6
+
+[node name="PortHUD" type="Control" parent="Guidance"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -364.0
+offset_right = -24.0
+offset_top = 86.0
+offset_bottom = 218.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("3_hud")

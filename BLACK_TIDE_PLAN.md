@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P11 · Fener Limanı çıkışını ekle](#p11)**
+**Aktif part [P12 · Açık deniz kaçışını ekle](#p12)**
 
-Tamamlanan 10/84 · Sonraki P12 · İkinci aşama ilk ganimetle dönüş.
+Tamamlanan 11/84 · Sonraki P13 · İkinci aşama ilk ganimetle dönüş.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -325,7 +325,15 @@ Ganimeti güvene almanın ilk yolu olarak Fener Limanı’nı kur. P10’dan den
 **Bitiş testi**  
 İşaret yanar. Koyda 30 saniye demirde kalınca başarı oluşur. Erken ayrılınca sayaç sıfırlanır.
 
-Açık
+1 Ocak 2027 · voyage/Harbor.tscn ve voyage/FenerPort.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+İskele başlangıcının 78 m kuzeyinde 30 m yarıçaplı Fener Limanı kuruldu. Turkuaz şamandıralı koy ve sarı ticaret alanı ayrı. Yaşayan Korvet koyda HOLDING durumuna girince dünyadaki fener ve kaptanın sayacı açılıyor. Başarı Harbor.exit_requested üzerinden sefer kimliği, kaptan kimliği ve fener rotasıyla bir kez bildiriliyor. Depoya aktarım P14’e bırakıldı.
+
+İki denizde de 29. saniyede X işareti söndürdü ve süre sıfırlandı. Ticaret iskelesi, etkin ticaret, çapa tutarken dışarı çıkma ve batış çıkış vermedi. Yeniden giriş sıfırdan başladı. 29,983 saniyede istek yoktu, 30,000 saniyede tek istek geldi. Ambar ve güvenli depo aynı kaldı. Ayrıca iki denizde de iskeleden itibaren gemi konumu değiştirilmeden normal seyirle çıkış tamamlandı. P03–P10 kontrolleri geçti.
+
+Kanıtlar validation/p11/README.md, lighthouse.gd, fft.txt, gerstner.txt, direct-fft.txt, direct-gerstner.txt ve dört ekran görüntüsünde.
+
+Yapıldı
 
 ### P12
 
@@ -1457,3 +1465,4 @@ Açık
 | 1 Ocak 2027 | [P08](#p08) | [CombatTest.tscn](combat/CombatTest.tscn) · Brik enkazı | [İki denizde tek enkaz ve üç sandık doğrulandı](validation/p08/README.md). Odun ve bez ambarı doldurdu. Halat suda kaldı. | P09 · Demirde F ile ganimet. |
 | 1 Ocak 2027 | [P09](#p09) | [CombatTest.tscn](combat/CombatTest.tscn) · Demirde ganimet | [İki denizde aktarım ve ateş doğrulandı](validation/p09/README.md). X ikinci sandığı durdurdu. Odun gemide, bez ve halat enkazda kaldı. | P10 · İskele menüsü ve geçici sefer envanteri. |
 | 1 Ocak 2027 | [P10](#p10) | [Harbor.tscn](voyage/Harbor.tscn) · İskele | [Çift tıklama tek sefer açtı](validation/p10/README.md). İptal ve başarısız yükleme depoyu korudu. | P11 · Fener Limanı çıkışını ekle. |
+| 1 Ocak 2027 | [P11](#p11) | [Harbor.tscn](voyage/Harbor.tscn) · Fener Limanı | [29. saniyede iptal, 30 saniyede tek istek](validation/p11/README.md). İki denizde de tam rota geçti. | P12 · Açık deniz kaçışını ekle. |

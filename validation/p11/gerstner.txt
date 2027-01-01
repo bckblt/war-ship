@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+departure | 78.00 m | STOWED | 0.000 s | beacon false | requests 0
+S | 29.97 m | STOWED | 0.000 s | beacon false | requests 0
+sails furled | 19.82 m | STOWED | 0.000 s | beacon false | requests 0
+descending | 10.10 m | DESCENDING | 0.000 s | beacon false | requests 0
+start | 6.59 m | HOLDING | 0.017 s | beacon true | requests 0
+W to start | 30.68 s
+active | 6.68 m | HOLDING | 15.017 s | beacon true | requests 0
+before X | 19.02 m | HOLDING | 29.000 s | beacon true | requests 0
+X | 19.02 m | RETRIEVING | 0.000 s | beacon false | requests 0
+trade pier | 85.00 m | STOWED | 0.000 s | beacon false | requests 0
+trade moored | 85.03 m | HOLDING | 0.000 s | beacon false | requests 0
+start | 0.00 m | HOLDING | 0.017 s | beacon true | requests 0
+trading | 0.03 m | HOLDING | 0.000 s | beacon false | requests 0
+still trading | 0.03 m | HOLDING | 0.000 s | beacon false | requests 0
+start | 0.03 m | HOLDING | 0.017 s | beacon true | requests 0
+outside while holding | 32.00 m | HOLDING | 0.000 s | beacon false | requests 0
+start | 0.00 m | HOLDING | 0.017 s | beacon true | requests 0
+last incomplete tick | 0.11 m | HOLDING | 29.983 s | beacon true | requests 0
+request [89774885248, &"player_corvette", &"fener"]
+30.000 s | 0.11 m | HOLDING | 0.000 s | beacon false | requests 1
+after request | stock { &"iron": 60, &"salt": 7, &"tea": 4 } | hold 1 | requests 1
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+start | 0.03 m | HOLDING | 0.017 s | beacon true | requests 1
+before lethal damage | 0.05 m | HOLDING | 1.017 s | beacon true | requests 1
+sunk | 0.05 m | HOLDING | 0.000 s | beacon false | requests 1
+PASS P11 | 29 s abort | trade, drift and sinking reset | 30 s once | no settlement

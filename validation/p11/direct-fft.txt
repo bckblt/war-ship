@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+departure | 78.00 m | STOWED | 0.000 s | beacon false | requests 0
+S | 29.95 m | STOWED | 0.000 s | beacon false | requests 0
+sails furled | 19.88 m | STOWED | 0.000 s | beacon false | requests 0
+descending | 10.42 m | DESCENDING | 0.000 s | beacon false | requests 0
+start | 7.47 m | HOLDING | 0.017 s | beacon true | requests 0
+W to start | 30.68 s
+last incomplete tick | 17.71 m | HOLDING | 29.983 s | beacon true | requests 0
+request [100847847718, &"player_corvette", &"fener"]
+30.000 s | 17.73 m | HOLDING | 0.000 s | beacon false | requests 1
+after request | stock { &"iron": 60, &"salt": 7, &"tea": 4 } | hold 1 | requests 1
+PASS P11 | sailed from dock to extraction without repositioning
