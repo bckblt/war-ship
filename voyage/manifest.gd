@@ -13,11 +13,15 @@ var draft := {&"iron": 36, &"salt": 1, &"tea": 0}
 var mode := Mode.PVE
 var raid_id := 0
 var anchor_owned := true
+var ship_owned := true
+var guns := 24
+var before: Dictionary
+var loaded: Dictionary
 var capacity := Battle.Salvage.DEFAULT_CAPACITY
 
 
 func repair_anchor() -> bool:
-	if raid_id != 0 or anchor_owned:
+	if raid_id != 0 or anchor_owned or not ship_owned:
 		return false
 	anchor_owned = true
 	return true
@@ -32,6 +36,7 @@ func adjust(kind: StringName, direction: int) -> void:
 	if raid_id != 0 or not STEP.has(kind):
 		return
 	var maximum: int = mini(stock[kind], MAGAZINE) if kind == &"iron" else stock[kind]
+	maximum -= maximum % STEP[kind]
 	draft[kind] = clampi(draft[kind] + direction * STEP[kind], 0, maximum)
 
 
@@ -45,6 +50,8 @@ func used() -> int:
 func problem() -> String:
 	if raid_id != 0:
 		return "Sefer zaten başladı."
+	if not ship_owned:
+		return "Gemini kaybettin. Depodaki malzemelerin güvende."
 	if mode != Mode.PVE:
 		return "Bu demoda yalnız PvE açık."
 	if draft.size() != STEP.size():
@@ -78,6 +85,8 @@ func embark(battle: Battle) -> bool:
 		anchor.start_without_anchor()
 	anchor.state_changed.connect(_anchor_changed)
 	raid_id = battle.combat.get_instance_id()
+	before = stock.duplicate()
+	loaded = draft.duplicate()
 	for kind in SPACE:
 		for index in draft[kind]:
 			var id := "%d/%s/%s/%d" % [raid_id, hold.captain.ship_id, kind, index]
@@ -92,3 +101,25 @@ func embark(battle: Battle) -> bool:
 func _anchor_changed(state: int) -> void:
 	if state == AnchorController.State.LOST:
 		anchor_owned = false
+
+
+# Harbor calls this once, after the last impact of the physics step.
+func settle(battle: Battle) -> void:
+	var cannon := battle.get_node("Cannon")
+	ship_owned = battle.player_hull.afloat()
+	if ship_owned:
+		stock.iron += cannon.ammunition
+		for crate in battle.player_hull.cargo.values():
+			stock[crate.kind] = stock.get(crate.kind, 0) + crate.units
+		battle.player_hull.cargo.clear()
+	else:
+		# Salvage has already moved the cargo to the captain's wreck.
+		anchor_owned = false
+		guns = 0
+	cannon.ammunition = 0
+
+
+func return_to_dock() -> void:
+	raid_id = 0
+	before.clear()
+	loaded.clear()

@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+losses 1 | wrecks 1 | key 92828338574/target_brig
+start | 0.05 m | HOLDING | 0.017 s | beacon true | requests 0
+request [92828338574, &"player_corvette", &"fener"]
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+start | 0.03 m | HOLDING | 0.017 s | beacon true | requests 0
+request [13104867969757, &"player_corvette", &"open_sea"]
+anchor restored at dock only
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+start | 0.03 m | HOLDING | 0.017 s | beacon true | requests 0
+exit then lethal hits at physics tick 7009
+fener | iron/salt/tea/wood 96/8/4/0 -> 72/8/4/4 | ship/anchor/guns 1/1/24 -> 1/1/24 | exits 1
+open_sea | iron/salt/tea/wood 96/8/4/0 -> 96/8/4/0 | ship/anchor/guns 1/1/24 -> 1/0/24 | exits 1
+sunk | iron/salt/tea/wood 96/8/4/0 -> 60/7/4/0 | ship/anchor/guns 1/1/24 -> 0/0/0 | exits 0
+PASS P14 | 3 profiles | 2 returns | sink wins same tick | no duplication

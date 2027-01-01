@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P14 · İlk sefer sonucunu limana işle](#p14)**
+**Aktif part [P15 · Tüccar gemisine rota ve yelken emirleri ver](#p15)**
 
-Tamamlanan 13/84 · Sonraki P15 · İkinci aşama ilk ganimetle dönüş.
+Tamamlanan 14/84 · Sonraki P16 · Üçüncü aşama karşılık veren düşmanlar.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -394,7 +394,15 @@ P07–P13 arasındaki parçaları ilk tam sefere bağla. Oyuncu limanda hazırla
 **Bitiş testi**  
 İlk denemede hedefi batır, yağmala ve limana dön. İkincide zinciri kesip açık denizden dön. Üçüncüde bat ve yükü kaybet. Hiçbir ödül çoğalmaz.
 
-Açık
+1 Ocak 2027 · voyage/Harbor.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+Hazırlık, denizde ve sonuçlandı durumları bağlandı. Sefer ve kaptan kimliğine göre tek sonuç işleniyor. Rapor sefer öncesini, yüklenenleri, dönüşü ve net değişimi gösteriyor. Kapatınca aynı oturumdaki depoyla iskeleye dönülüyor.
+
+Üç ayrı profilde başlangıç deposu 96 gülle, 8 tuz, 4 çay ve 0 odun. Fener dönüşünde iki salvo ve yağmadan sonra 72/8/4/4, Korvet, çapa ve 24 top kaldı. Açık deniz dönüşünde 96/8/4/0, Korvet ve 24 top kaldı. Çapa iskelede yenilendi. Çıkış adımındaki batışta 60/7/4/0 korundu, Korvet, çapa, toplar ve yük kaybedildi. Tekrarlanan sinyaller kazancı artırmadı. P10–P13 yeniden geçti.
+
+Kanıtlar validation/p14/README.md, settlement.gd, gerstner.txt, fft.txt, fener.jpg, open_sea.jpg ve sunk.jpg dosyalarında.
+
+Yapıldı
 
 ## 3 · P15–P21 · Karşılık veren düşmanlar
 
@@ -1484,3 +1492,4 @@ Açık
 | 1 Ocak 2027 | [P11](#p11) | [Harbor.tscn](voyage/Harbor.tscn) · Fener Limanı | [29. saniyede iptal, 30 saniyede tek istek](validation/p11/README.md). İki denizde de tam rota geçti. | P12 · Açık deniz kaçışını ekle. |
 | 1 Ocak 2027 | [P12](#p12) | [Harbor.tscn](voyage/Harbor.tscn) · Açık deniz | [İki rüzgârda 19. saniyede sıfırlama ve 20 saniyede tek çıkış doğrulandı](validation/p12/README.md). İskeleden iki seyir de geçti. | P13 · Çapa zincirini kesme seçeneği ver. |
 | 1 Ocak 2027 | [P13](#p13) | [Harbor.tscn](voyage/Harbor.tscn) · Acil kaçış | [Zincir kesme](validation/p13/README.md) iki dalga modelinde geçti. Bez korundu, yarım yağma durdu ve çapasız tek çıkış alındı. | P14 · İlk sefer sonucunu limana işle. |
+| 1 Ocak 2027 | [P14](#p14) | [Harbor.tscn](voyage/Harbor.tscn) · Tek sefer hesabı | [Üç profilde](validation/p14/README.md) 4 odun getirildi, çapasız dönüldü ve eşzamanlı batışta depo korundu. Ödül tekrarlanmadı. | P15 · Tüccar gemisine rota ve yelken emirleri ver. |

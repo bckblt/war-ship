@@ -107,7 +107,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_Q: looting.cycle(-1)
 		KEY_E: looting.cycle(1)
 		KEY_F: looting.start()
-		KEY_BACKSPACE: get_tree().reload_current_scene.call_deferred()
+		KEY_BACKSPACE:
+			if get_tree().current_scene == self:
+				get_tree().reload_current_scene.call_deferred()
 		_: return
 	get_viewport().set_input_as_handled()
 
@@ -179,7 +181,9 @@ func _stop_player() -> void:
 
 func _on_submerged(ship_id: StringName) -> void:
 	if ship_id == PLAYER_ID:
-		_outcome.text = "KORVET BATTI    ·    Backspace ile yeniden başlat"
+		_outcome.text = "KORVET BATTI"
+		if get_tree().current_scene == self:
+			_outcome.text += "    ·    Backspace ile yeniden başlat"
 	elif player_hull.afloat():
 		_outcome.text = "BRİK BATTI"
 		await get_tree().create_timer(3.0).timeout

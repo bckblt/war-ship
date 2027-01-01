@@ -1,13 +1,6 @@
-extends Control
+extends "res://voyage/panel.gd"
 
 const Manifest := preload("res://voyage/manifest.gd")
-const GOLD := Color("#f5c679")
-const MINT := Color("#83e1cd")
-const INK := Color("#081c27")
-const WHITE := Color("#f4f3e9")
-const MUTED := Color("#a0bdc6")
-const EDGE := Color("#284550")
-const ALERT := Color("#ff9978")
 const ITEMS := {&"iron": "Demir gülle", &"salt": "Tuz", &"tea": "Çay"}
 const TIPS := {&"iron": "12’li takım", &"salt": "Sandık başına 1 yer", &"tea": "Sandık başına 2 yer"}
 
@@ -27,11 +20,18 @@ func setup(manifest: Manifest) -> void:
 		_button(kind + "_less", "−", Rect2(1510, y, 54, 54), _change.bind(kind, -1))
 		_button(kind + "_more", "+", Rect2(1696, y, 54, 54), _change.bind(kind, 1))
 		row += 1
-	if not plan.anchor_owned:
+	if not plan.ship_owned:
+		$Preview.hide()
+		_button("Restart", "Yeni deneme profili", Rect2(322, 460, 420, 76), _restart)
+	elif not plan.anchor_owned:
 		_button("Repair", "Çapayı yenile", Rect2(718, 893, 258, 64), _repair)
 	_button("Cancel", "İptal", Rect2(1094, 860, 210, 76), _cancel)
 	_button("Launch", "Denize açıl    →", Rect2(1324, 860, 426, 76), depart.emit, true)
 	refresh()
+
+
+func _restart() -> void:
+	get_tree().reload_current_scene.call_deferred()
 
 
 func _change(kind: StringName, step: int) -> void:
@@ -54,48 +54,20 @@ func refresh(note := "") -> void:
 	message = note
 	for kind in ITEMS:
 		get_node(kind + "_less").disabled = plan.draft[kind] == 0
-		get_node(kind + "_more").disabled = plan.draft[kind] >= plan.stock[kind] or (
+		get_node(kind + "_more").disabled = not plan.ship_owned or plan.draft[kind] + Manifest.STEP[kind] > plan.stock[kind] or (
 			kind == &"iron" and plan.draft.iron >= Manifest.MAGAZINE)
 	$Launch.disabled = not plan.problem().is_empty()
 	queue_redraw()
-
-
-func _button(id: String, caption: String, area: Rect2, action: Callable, primary := false) -> void:
-	var b := Button.new()
-	b.name = id
-	b.position = area.position
-	b.size = area.size
-	b.text = caption
-	b.mouse_default_cursor_shape = CURSOR_POINTING_HAND
-	b.add_theme_font_size_override("font_size", 24 if area.size.x > 60 else 30)
-	for state in ["normal", "hover", "pressed", "disabled"]:
-		var style := StyleBoxFlat.new()
-		style.set_corner_radius_all(6)
-		style.bg_color = GOLD if primary else Color("#203f4c")
-		if state == "hover":
-			style.bg_color = style.bg_color.lightened(0.22)
-		elif state == "pressed":
-			style.bg_color = style.bg_color.darkened(0.22)
-		elif state == "disabled":
-			style.bg_color = Color("#18313b")
-		b.add_theme_stylebox_override(state, style)
-		var color := INK if primary else WHITE
-		var key := "font_color" if state == "normal" else "font_%s_color" % state
-		b.add_theme_color_override(key, Color("#64828b") if state == "disabled" else color)
-	b.pressed.connect(action)
-	add_child(b)
-
-
-func _text(x: float, y: float, caption: String, px: int, color: Color, width := -1.0) -> void:
-	var align := HORIZONTAL_ALIGNMENT_CENTER if width > 0 else HORIZONTAL_ALIGNMENT_LEFT
-	draw_string(get_theme_default_font(), Vector2(x, y), caption, align, width, px, color)
 
 
 func _draw() -> void:
 	if plan == null:
 		return
 	_chart()
-	if not plan.anchor_owned:
+	if not plan.ship_owned:
+		_text(182, 410, "Korvet battı", 44, ALERT, 700)
+		_text(182, 586, "Yeni profil, deneme deposunu sıfırlar.", 22, WHITE, 700)
+	elif not plan.anchor_owned:
 		_text(718, 867, "ÇAPA KAYIP", 18, ALERT)
 	_text(106, 100, "BLACK  TIDE", 38, GOLD)
 	_text(1044, 94, "SEFER MODU", 18, MUTED)
@@ -104,9 +76,12 @@ func _draw() -> void:
 	_text(1262, 93, "PvE    /    Botlar", 22, MINT)
 	_text(1510, 93, "PvPvE    /    Kilitli", 22, MUTED)
 	draw_line(Vector2(106, 141), Vector2(1814, 141), EDGE, 2)
-	_text(106, 861, "SEÇİLİ GEMİ     /     F3", 18, GOLD)
-	_text(104, 927, "Korvet", 58, WHITE)
-	_text(108, 975, "24 top     ·     240 gövde     ·     3 direk", 23, MUTED)
+	if plan.ship_owned:
+		_text(106, 861, "SEÇİLİ GEMİ     /     F3", 18, GOLD)
+		_text(104, 927, "Korvet", 58, WHITE)
+		_text(108, 975, "%d top     ·     240 gövde     ·     3 direk" % plan.guns, 23, MUTED)
+	_text(108, 1030, "Depo     /     Odun  %d      Bez  %d      Halat  %d" % [
+		plan.stock.get(&"wood", 0), plan.stock.get(&"cloth", 0), plan.stock.get(&"rope", 0)], 22, MINT)
 	draw_rect(Rect2(1044, 185, 756, 805), Color("#102934"))
 	draw_rect(Rect2(1044, 185, 756, 3), GOLD)
 	_text(1094, 254, "İskele", 44, WHITE)

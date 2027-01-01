@@ -1,72 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://voyage/harbor.gd" id="1_harbor"]
-[ext_resource type="Script" path="res://voyage/dock.gd" id="2_dock"]
-[ext_resource type="PackedScene" path="res://assets/ships/tier3_corvette/tier3_corvette.glb" id="3_ship"]
-
-[sub_resource type="Environment" id="Environment_preview"]
-ambient_light_source = 3
-ambient_light_color = Color(0.64, 0.78, 0.93, 1)
-ambient_light_energy = 0.85
-tonemap_mode = 2
+[ext_resource type="PackedScene" path="res://voyage/Menu.tscn" id="2_menu"]
 
 [node name="Harbor" type="Node"]
 script = ExtResource("1_harbor")
 
-[node name="Menu" type="CanvasLayer" parent="."]
-layer = 20
-
-[node name="Sea" type="ColorRect" parent="Menu"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.021, 0.067, 0.095, 1)
-
-[node name="Dock" type="Control" parent="Menu"]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -960.0
-offset_top = -540.0
-offset_right = 960.0
-offset_bottom = 540.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("2_dock")
-
-[node name="Preview" type="SubViewportContainer" parent="Menu/Dock"]
-offset_left = 44.0
-offset_top = 119.0
-offset_right = 1024.0
-offset_bottom = 869.0
-mouse_filter = 2
-
-[node name="Stage" type="SubViewport" parent="Menu/Dock/Preview"]
-own_world_3d = true
-transparent_bg = true
-handle_input_locally = false
-msaa_3d = 2
-size = Vector2i(980, 750)
-render_target_update_mode = 1
-
-[node name="Camera" type="Camera3D" parent="Menu/Dock/Preview/Stage"]
-environment = SubResource("Environment_preview")
-projection = 1
-size = 54.0
-
-[node name="Sun" type="DirectionalLight3D" parent="Menu/Dock/Preview/Stage"]
-rotation_degrees = Vector3(-47, -60, 0)
-light_color = Color(1, 0.85, 0.65, 1)
-light_energy = 2.0
-shadow_enabled = true
-
-[node name="Rim" type="DirectionalLight3D" parent="Menu/Dock/Preview/Stage"]
-rotation_degrees = Vector3(-21, 130, 0)
-light_color = Color(0.46, 0.88, 1, 1)
-light_energy = 1.7
-
-[node name="Corvette" parent="Menu/Dock/Preview/Stage" instance=ExtResource("3_ship")]
+[node name="Menu" parent="." instance=ExtResource("2_menu")]

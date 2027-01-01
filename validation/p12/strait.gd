@@ -28,7 +28,7 @@ func _run() -> void:
 		await _boundary_checks()
 	if failures.is_empty():
 		await _complete_leg()
-	await _finish("P12 | 20 s outward | one open_sea request | warehouse unchanged")
+	await _finish("P12 | 20 s outward | one open_sea request | one settlement")
 
 
 func _log(label: String) -> void:
@@ -131,4 +131,4 @@ func _complete_leg() -> void:
 	_snapshot("p12-exit")
 	await _frames(90)
 	port.exit_requested.emit(plan.raid_id, Combat.PLAYER_ID, Port.ROUTE)
-	_check(requests.size() == 1 and plan.stock == baseline and scene.player_hull.cargo == onboard, "Duplicate or settlement")
+	_check(requests.size() == 1 and plan.stock == initial and scene.player_hull.cargo.is_empty(), "Duplicate or settlement")

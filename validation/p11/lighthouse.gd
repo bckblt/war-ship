@@ -24,7 +24,7 @@ func _run() -> void:
 			await _complete()
 		if failures.is_empty():
 			await _sink_in_bay()
-	await _finish("P11 | 29 s abort | trade, drift and sinking reset | 30 s once | no settlement")
+	await _finish("P11 | 29 s abort | trade, drift and sinking reset | 30 s once | one settlement")
 
 
 func _begin() -> void:
@@ -155,7 +155,7 @@ func _finish_timer() -> void:
 	await _frames(100)
 	_tap(KEY_X)
 	await _frames(4)
-	_check(requests.size() == 1 and plan.stock == baseline and onboard == scene.player_hull.cargo, "Settlement or replay")
+	_check(requests.size() == 1 and plan.stock == initial and scene.player_hull.cargo.is_empty(), "Settlement or replay")
 	print("after request | stock ", plan.stock, " | hold ", salvage.used(), " | requests ", requests.size())
 
 
