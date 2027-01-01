@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P10 · İskele menüsü ve geçici sefer envanteri kur](#p10)**
+**Aktif part [P11 · Fener Limanı çıkışını ekle](#p11)**
 
-Tamamlanan 9/84 · Sonraki P11 · İkinci aşama ilk ganimetle dönüş.
+Tamamlanan 10/84 · Sonraki P12 · İkinci aşama ilk ganimetle dönüş.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -302,7 +302,15 @@ P08 ambarını liman hazırlığına bağla. Oyuncu kalkıştan önce hangi gemi
 **Bitiş testi**  
 Limandan seçilen yük bir kez gemiye geçer. Depo ile seferdeki eşyalar ayrıdır.
 
-Açık
+1 Ocak 2027 · voyage/Harbor.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+F5 ile Korvet ve güvenli depo açılıyor. Taslaktaki tuz ve çay P08 ambarına, 12’lik gülle takımları cephaneliğe gidiyor. Miktarlar savaş sahnesi hazırken tekrar denetleniyor. Sefer kimliği P07 batışı ve P08 sandıklarıyla ortak. Demo yalnız PvE’ye izin veriyor. Profil bellekte tutuluyor.
+
+İki koşuda da iptal, 6/5 yük, geçersiz stok, kilitli mod ve başarısız açılış depoyu değiştirmedi. Çift tıklamada tek sefer açıldı. 96 gülle, 8 tuz ve 4 çaydan gemiye 36 gülle, 1 tuz ve 1 çay geçti. Ambar 3/5 doldu. Menüden atış sızmadı. İlk gerçek salvo sonrası gemide 24 gülle, depoda hâlâ 60 gülle, 7 tuz ve 3 çay vardı. P03–P09 testleri geçti.
+
+Kanıtlar validation/p10/README.md, departure.gd, fft.txt, gerstner.txt, dock.jpg, overload.jpg ve sea.jpg dosyalarında.
+
+Yapıldı
 
 ### P11
 
@@ -1448,3 +1456,4 @@ Açık
 | 1 Ocak 2027 | [P07](#p07) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 ve sabit Brik | [Seyirden sonra iki salvoyla Brik batırıldı](validation/p07/README.md). İki denizde de 160 → 40 → 0, tek batış ve yeniden hedefleme engeli doğrulandı. | P08 · Batıkta sandık ve sınırlı ambar. |
 | 1 Ocak 2027 | [P08](#p08) | [CombatTest.tscn](combat/CombatTest.tscn) · Brik enkazı | [İki denizde tek enkaz ve üç sandık doğrulandı](validation/p08/README.md). Odun ve bez ambarı doldurdu. Halat suda kaldı. | P09 · Demirde F ile ganimet. |
 | 1 Ocak 2027 | [P09](#p09) | [CombatTest.tscn](combat/CombatTest.tscn) · Demirde ganimet | [İki denizde aktarım ve ateş doğrulandı](validation/p09/README.md). X ikinci sandığı durdurdu. Odun gemide, bez ve halat enkazda kaldı. | P10 · İskele menüsü ve geçici sefer envanteri. |
+| 1 Ocak 2027 | [P10](#p10) | [Harbor.tscn](voyage/Harbor.tscn) · İskele | [Çift tıklama tek sefer açtı](validation/p10/README.md). İptal ve başarısız yükleme depoyu korudu. | P11 · Fener Limanı çıkışını ekle. |

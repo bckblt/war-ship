@@ -3,9 +3,10 @@ extends Node3D
 
 const Combat := preload("res://combat/hull_combat.gd")
 const Wreck := preload("res://combat/wreck.gd")
-const NAMES := {&"wood": "Odun", &"cloth": "Bez", &"rope": "Halat"}
+const NAMES := {&"wood": "Odun", &"cloth": "Bez", &"rope": "Halat", &"salt": "Tuz", &"tea": "Çay"}
 
-@export_range(1, 1000, 1) var capacity := 5
+const DEFAULT_CAPACITY := 5
+@export_range(1, 1000, 1) var capacity := DEFAULT_CAPACITY
 var wrecks: Dictionary[String, Wreck] = {}
 var captain: Combat.Hull
 var _battle: Combat

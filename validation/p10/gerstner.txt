@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+cancel | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 0, &"salt": 0, &"tea": 0 } | raid 0
+overload | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 0, &"salt": 0, &"tea": 3 } | raid 0
+load failure | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 1 } | raid 0
+double click | stock { &"iron": 60, &"salt": 7, &"tea": 3 } | draft { &"iron": 0, &"salt": 0, &"tea": 0 } | raid 89942657420
+encounters 1 | rounds 36 | hold 3/5 | { "89942657420/player_corvette/salt/0": { "kind": &"salt", "units": 1, "space": 1 }, "89942657420/player_corvette/tea/0": { "kind": &"tea", "units": 1, "space": 2 } }
+after firing | rounds 24 | stock { &"iron": 60, &"salt": 7, &"tea": 3 }
+PASS P10 | cancel, overload, locked mode, invalid stock, failed open, double click, one raid

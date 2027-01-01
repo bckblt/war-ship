@@ -2,7 +2,7 @@ extends Node3D
 ## A non-colliding piece of the deck. Follow the sea at a fixed horizontal position.
 
 const WOOD := preload("res://assets/ships/tier2_brig/tier2_brig_Tex_Mat_DeckPlanks_Diff.png")
-const COLORS := {&"wood": Color("#efad51"), &"cloth": Color("#58c8b8"), &"rope": Color("#f0e0b4")}
+const COLORS := {&"wood": Color("#efad51"), &"cloth": Color("#58c8b8"), &"rope": Color("#f0e0b4"), &"salt": Color("#d3ebfc"), &"tea": Color("#92cb77")}
 var key: String
 var crates: Dictionary = {}
 var _models: Dictionary[String, Node3D] = {}
