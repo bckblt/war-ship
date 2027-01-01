@@ -26,10 +26,16 @@ class Salvo:
 
 @onready var _cannon: Cannon = $"../../Cannon"
 var _markers: Array[Salvo] = []
+var launchers: Array[Cannon] = []
 
 
 func _ready() -> void:
-	_cannon.salvo_fired.connect(_track_salvo)
+	watch(_cannon)
+
+
+func watch(launcher: Cannon) -> void:
+	launchers.append(launcher)
+	launcher.salvo_fired.connect(_track_salvo)
 
 
 func _track_salvo(_side: int, shots: Array[Shot]) -> void:
@@ -55,7 +61,9 @@ func _process(delta: float) -> void:
 		_markers[i].remaining -= delta
 		if _markers[i].remaining <= 0.0:
 			_markers.remove_at(i)
-	visible = not _markers.is_empty() or _cannon.get_child_count() > 0
+	visible = not _markers.is_empty()
+	for launcher in launchers:
+		visible = visible or launcher.get_child_count() > 0
 	if visible:
 		queue_redraw()
 
@@ -64,9 +72,10 @@ func _draw() -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return
-	for shot: Shot in _cannon.get_children():
-		if not shot.is_queued_for_deletion():
-			_draw_shot(camera, shot)
+	for launcher in launchers:
+		for shot: Shot in launcher.get_children():
+			if not shot.is_queued_for_deletion():
+				_draw_shot(camera, shot)
 	for group in _markers:
 		_draw_contacts(camera, group)
 

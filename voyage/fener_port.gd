@@ -19,6 +19,8 @@ var requested := false
 var trading := false:
 	set(value):
 		trading = value
+		if battle != null:
+			battle.player_hull.shore_action = value
 		if value:
 			_reset()
 

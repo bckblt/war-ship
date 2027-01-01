@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P17 · Devriyenin yaklaşma ve borda kararını kur](#p17)**
+**Aktif part [P18 · Zincirli gülle ve yelken hasarı ekle](#p18)**
 
-Tamamlanan 16/84 · Sonraki P18 · Üçüncü aşama karşılık veren düşmanlar.
+Tamamlanan 17/84 · Sonraki P19 · Üçüncü aşama karşılık veren düşmanlar.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -465,7 +465,15 @@ Ticaret rotasını koruyan bir devriye üret. P15’in seyir komutları ile P04�
 **Bitiş testi**  
 Devriye iskele veya sancağını çevirir, yalnız menzil ve açı uygunsa ateş eder.
 
-Açık
+1 Ocak 2027 · voyage/Harbor.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+Doğu ticaret hattını koruyan F3 devriyesi eklendi. Oyuncunun dümen, atış açısı, gerçek namlu, balistik, cephane ve dolum kuralları kullanıldı. Devriye bölgeden ayrılan hedefi bıraktı, ağır hasarda geri çekildi.
+
+Önden gelen Korvet’e yaklaşık 39° döndükten sonra 26–27 m’de ateş etti. Yan denemede 74 m’de, dost gemi ve engel arkasında ateş edilmedi. İskele, sancak ve tekrar iskele atışlarında 72 gülle 36’ya indi. Aynı taraf 8 saniye bekledi. Aktif ticarette bot hasarı 1 can bıraktı. 100 saniyelik nöbet ve yeniden takip watch.gd ve watch.txt ile doğrulandı.
+
+Kanıtlar validation/p17/README.md, patrol.gd, gerstner.txt, fft.txt ve turn.jpg, friend.jpg dosyalarında.
+
+Yapıldı
 
 ### P18
 
@@ -1511,3 +1519,4 @@ Açık
 | 1 Ocak 2027 | [P14](#p14) | [Harbor.tscn](voyage/Harbor.tscn) · Tek sefer hesabı | [Üç profilde](validation/p14/README.md) 4 odun getirildi, çapasız dönüldü ve eşzamanlı batışta depo korundu. Ödül tekrarlanmadı. | P15 · Tüccar gemisine rota ve yelken emirleri ver. |
 | 1 Ocak 2027 | [P15](#p15) | [Harbor.tscn](voyage/Harbor.tscn) · Tüccar seyri | [İki yönde iki nokta](validation/p15/README.md) 61,25–61,93 saniyede geçildi. Tuşlar Korvet’te kaldı. P03–P14 geçti. | P16 · Tüccara tehdit algısı ve kaçış ekle. |
 | 1 Ocak 2027 | [P16](#p16) | [Harbor.tscn](voyage/Harbor.tscn) · Tüccarın kaçışı | [Önden ve arkadan takip](validation/p16/README.md), isabet, yan rüzgârla kaçış ve B’ye dönüş geçti. | P17 · Devriyenin yaklaşma ve borda kararını kur. |
+| 1 Ocak 2027 | [P17](#p17) | [Harbor.tscn](voyage/Harbor.tscn) · Devriye ve borda atışı | [İki borda ve devriye](validation/p17/README.md) denemelerinde açı, menzil, dost engeli, dolum, dönüş ve kıyı koruması geçti. | P18 · Zincirli gülle ve yelken hasarı ekle. |

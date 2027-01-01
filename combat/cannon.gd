@@ -39,7 +39,7 @@ var _ocean: OceanWater
 var _provider: WeatherController
 
 
-func setup(player: BaseShip, aim: Aim) -> void:
+func setup(player: BaseShip, aim: Aim = null) -> void:
 	_player = player
 	_ocean = player.ocean
 	_provider = player.ocean_provider
@@ -47,7 +47,8 @@ func setup(player: BaseShip, aim: Aim) -> void:
 	for number in GUN_ORDER:
 		port.guns.append(guns.get_node("Cannon_Port_%d" % number))
 		starboard.guns.append(guns.get_node("Cannon_Starboard_%d" % number))
-	aim.fire_requested.connect(_fire)
+	if aim != null:
+		aim.fire_requested.connect(fire)
 
 
 func _physics_process(delta: float) -> void:
@@ -69,7 +70,7 @@ func salvo_size(side: Aim.Broadside) -> int:
 	return clampi(ammunition, 0, bank.guns.size())
 
 
-func _fire(ship_id: StringName, side: Aim.Broadside, aim_point: Vector3) -> void:
+func fire(ship_id: StringName, side: Aim.Broadside, aim_point: Vector3) -> void:
 	var count := salvo_size(side)
 	if count == 0 or ship_id != _player.get_meta(&"combat_id"):
 		return
@@ -78,12 +79,10 @@ func _fire(ship_id: StringName, side: Aim.Broadside, aim_point: Vector3) -> void
 	ammunition -= count
 	bank.remaining = reload_seconds
 
-	var muzzles := PackedVector3Array()
+	var muzzles := _muzzles(bank, count)
 	var center := Vector3.ZERO
-	for i in count:
-		var position_world := bank.guns[i].global_transform * MUZZLE
-		muzzles.append(position_world)
-		center += position_world
+	for point in muzzles:
+		center += point
 	center /= count
 
 	# Aim the middle of the pattern at the cursor, keeping the barrels parallel in XZ.
@@ -93,6 +92,44 @@ func _fire(ship_id: StringName, side: Aim.Broadside, aim_point: Vector3) -> void
 		offset.y = aim_point.y - muzzle.y
 		shots.append(_launch(muzzle, offset))
 	salvo_fired.emit(side, shots)
+
+
+func _muzzles(bank: Battery, count: int) -> PackedVector3Array:
+	var points := PackedVector3Array()
+	for i in count:
+		points.append(bank.guns[i].global_transform * MUZZLE)
+	return points
+
+
+# Check each parallel shot, including the outer guns, before committing a bot salvo.
+func clear_battery(side: Aim.Broadside, target: PhysicsBody3D, point: Vector3) -> bool:
+	var count := salvo_size(side)
+	if count == 0:
+		return false
+	var points := _muzzles(battery(side), count)
+	var center := Vector3.ZERO
+	for muzzle in points:
+		center += muzzle
+	var offset := point - center / count
+	var space := get_world_3d().direct_space_state
+	var ray := PhysicsRayQueryParameters3D.new()
+	ray.exclude = [_player.get_rid()]
+	ray.hit_from_inside = true
+	for muzzle in points:
+		offset.y = point.y - muzzle.y
+		var v := _initial_velocity(offset)
+		var flight := Vector2(offset.x, offset.z).length() / maxf(0.01, Vector2(v.x, v.z).length())
+		ray.from = muzzle
+		for i in range(1, 9):
+			var t := flight * i / 8.0
+			ray.to = muzzle + v * t + Vector3.DOWN * (0.5 * gravity * t * t)
+			var hit := space.intersect_ray(ray)
+			if not hit.is_empty():
+				if hit.collider != target:
+					return false
+				break
+			ray.from = ray.to
+	return true
 
 
 func _launch(muzzle: Vector3, offset: Vector3) -> Shot:

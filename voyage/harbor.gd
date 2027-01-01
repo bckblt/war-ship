@@ -7,6 +7,7 @@ const SUNK := &"sunk"
 const MENU := preload("res://voyage/Menu.tscn")
 const Results := preload("res://voyage/results.gd")
 const Merchant := preload("res://voyage/merchant.gd")
+const Patrol := preload("res://voyage/patrol.gd")
 const ChainCut := preload("res://voyage/chain_cut.gd")
 const FenerPort := preload("res://voyage/fener_port.gd")
 const Strait := preload("res://voyage/strait.gd")
@@ -17,6 +18,7 @@ const Battle := preload("res://combat/combat_test.gd")
 @export var encounter: PackedScene = preload("res://combat/CombatTest.tscn")
 @export var reverse_merchant_route := false
 var merchant: Merchant
+var patrol: Patrol
 var manifest := Manifest.new()
 var battle: Battle
 var chain_cut: ChainCut
@@ -79,6 +81,10 @@ func _open_sea() -> void:
 			merchant.name = "MerchantPilot"
 			battle.add_child(merchant)
 			merchant.setup(battle, reverse_merchant_route)
+			patrol = Patrol.new()
+			patrol.name = "PatrolPilot"
+			battle.add_child(patrol)
+			patrol.setup(battle)
 			$Menu.queue_free()
 			launching = false
 			return
@@ -140,6 +146,7 @@ func _close_results() -> void:
 	result_layer = null
 	battle = null
 	merchant = null
+	patrol = null
 	chain_cut = null
 	port = null
 	strait = null

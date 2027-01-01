@@ -134,6 +134,10 @@ func track_bot(hull: HullCombat.Hull, title: String) -> void:
 
 func _process(_delta: float) -> void:
 	var camera := get_viewport().get_camera_3d()
+	var reserved: Array[Rect2] = [$CombatHUD/Controls.get_global_rect(), $CombatHUD/CargoHUD.get_global_rect()]
+	var guidance := get_node_or_null("FenerPort/Guidance/PortHUD") as Control
+	if guidance != null and guidance.visible:
+		reserved.append(Rect2(guidance.global_position, Vector2(guidance.size.x, 290)))
 	for tag: HullMeter in _tags.values():
 		var body := tag.hull.body
 		tag.visible = player_hull.afloat() and tag.hull.afloat() and is_instance_valid(body) and (
@@ -147,19 +151,27 @@ func _process(_delta: float) -> void:
 		# Keep room at the bottom for the captain's health, cannons and navigation.
 		var margin := Vector2(12, 12)
 		var bounds := Vector2(get_viewport().get_visible_rect().size.x, $CombatHUD/PlayerHull.position.y)
-		if origin.y < margin.y or Rect2(origin, tag.size).intersects($CombatHUD/Controls.get_global_rect()):
-			var below := body.global_position - camera.global_basis.y * 18.0
-			origin.y = camera.unproject_position(below).y
-		origin = origin.clamp(margin, bounds - tag.size - margin)
-		if tag != _tag and _tag.visible:
-			var occupied := _tag.get_global_rect().grow(8.0)
-			if occupied.intersects(Rect2(origin, tag.size)):
-				var left := occupied.position.x - tag.size.x
-				var right := occupied.end.x
-				origin.x = right if absf(right - origin.x) < absf(left - origin.x) else left
-				if origin.x < margin.x or origin.x + tag.size.x > bounds.x - margin.x:
-					origin.y = occupied.position.y - tag.size.y if occupied.position.y > 130.0 else occupied.end.y
-		tag.position = origin.clamp(margin, bounds - tag.size - margin).round()
+		var below := camera.unproject_position(body.global_position - camera.global_basis.y * 18.0)
+		var maximum := bounds - tag.size - margin
+		var anchor := origin.clamp(margin, maximum)
+		var positions := [anchor, Vector2(anchor.x, below.y)]
+		for area in reserved:
+			if area.intersects(Rect2(anchor, tag.size)):
+				positions.append(Vector2(area.end.x + 8, anchor.y))
+				positions.append(Vector2(area.position.x - tag.size.x - 8, anchor.y))
+		# Prefer the nearest unobstructed position, leaving the other ships readable.
+		var best := INF
+		for point: Vector2 in positions:
+			var candidate := point.clamp(margin, maximum).round()
+			var rect := Rect2(candidate, tag.size)
+			var score := anchor.distance_squared_to(candidate)
+			for area in reserved:
+				if rect.intersects(area):
+					score += 1000000.0
+			if score < best:
+				best = score
+				tag.position = candidate
+		reserved.append(tag.get_global_rect().grow(8.0))
 
 
 func _on_sunk(loss: HullCombat.Loss) -> void:

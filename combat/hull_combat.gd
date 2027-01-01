@@ -13,6 +13,7 @@ class Hull:
 	var cargo: Dictionary = {}
 	var first_attacker_id: StringName
 	var intent := ""
+	var shore_action := false
 
 	func afloat() -> bool:
 		return health > 0
@@ -79,6 +80,8 @@ func apply_impact(hit: Shot.Impact) -> bool:
 	damage.source = attacker.source
 	damage.position = hit.position
 	damage.amount = mini(iron_damage, victim.health)
+	if victim.shore_action and attacker.source == Source.BOT:
+		damage.amount = mini(damage.amount, victim.health - 1)
 	victim.health -= damage.amount
 	damage.remaining = victim.health
 	damage_by_shot[hit.shot_id] = damage

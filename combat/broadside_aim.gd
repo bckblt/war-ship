@@ -130,14 +130,23 @@ func _update_solution() -> void:
 	aim_point = hit
 	var offset := aim_point - origin
 	distance_m = offset.length()
-	if distance_m < INNER_RADIUS_M:
-		state = State.TOO_CLOSE
-		return
-	var across := offset.dot(starboard)
+	state = classify(bow, offset)
+	if state in [State.READY, State.OUT_OF_RANGE]:
+		side = board_for(bow, offset)
+
+
+# Both the mouse solution and AI use this ship-relative horizontal arc.
+func board_for(bow: Vector3, offset: Vector3) -> Broadside:
+	return Broadside.STARBOARD if offset.dot(bow.cross(ShipAxes.UP)) > 0.0 else Broadside.PORT
+
+
+func classify(bow: Vector3, offset: Vector3) -> State:
+	var distance := offset.length()
+	if distance < INNER_RADIUS_M:
+		return State.TOO_CLOSE
+	var across := offset.dot(bow.cross(ShipAxes.UP))
 	var along := offset.dot(bow)
-	var candidate := Broadside.STARBOARD if across > 0.0 else Broadside.PORT
+	var candidate := board_for(bow, offset)
 	if atan2(absf(along), absf(across)) > half_angle_rad(candidate) + 0.00001:
-		state = State.BOW if along >= 0.0 else State.STERN
-		return
-	side = candidate
-	state = State.READY if distance_m <= range_m(side) + 0.001 else State.OUT_OF_RANGE
+		return State.BOW if along >= 0.0 else State.STERN
+	return State.READY if distance <= range_m(candidate) + 0.001 else State.OUT_OF_RANGE

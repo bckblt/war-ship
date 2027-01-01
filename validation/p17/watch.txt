@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+10 s | 23.39 m from center | GUARD | STOWED
+20 s | 8.23 m from center | GUARD | STOWED
+30 s | 40.79 m from center | GUARD | RELEASING
+40 s | 69.81 m from center | GUARD | HOLDING
+50 s | 61.03 m from center | GUARD | HOLDING
+60 s | 52.83 m from center | GUARD | HOLDING
+70 s | 46.96 m from center | GUARD | HOLDING
+80 s | 43.31 m from center | GUARD | HOLDING
+90 s | 41.64 m from center | GUARD | HOLDING
+100 s | 40.58 m from center | GUARD | HOLDING
+resumed | APPROACH | range 73.50 | zone 39.20 | shots 0 | ammo 72 | HP 240
+PASS P17 | held station and resumed pursuit

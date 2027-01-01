@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+bow | APPROACH | range 81.91 | zone 46.53 | shots 0 | ammo 72 | HP 240
+close bow | ALIGN | range 59.92 | zone 46.53 | shots 0 | ammo 72 | HP 240
+fire 24.83 s | STARBOARD | bearing 65.09 | 26.79 m | 12 balls | reload 8.00 | stock 60
+turned | SALVO | range 26.79 | zone 46.53 | shots 1 | ammo 60 | HP 240
+turn 39.42 deg
+left zone | GUARD | range 112.15 | zone 108.12 | shots 1 | ammo 60 | HP 160
+return route mark 43.58 -> 37.52 m
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+out of range | APPROACH | range 74.00 | zone 76.94 | shots 0 | ammo 72 | HP 240
+friendly | BLOCKED | range 48.01 | zone 55.32 | shots 0 | ammo 72 | HP 240
+solid | BLOCKED | range 48.02 | zone 55.32 | shots 0 | ammo 72 | HP 240
+fire 1.02 s | PORT | bearing -89.97 | 48.02 m | 12 balls | reload 8.00 | stock 60
+fire 2.78 s | STARBOARD | bearing 90.00 | 48.00 m | 12 balls | reload 8.00 | stock 48
+two banks | RELOAD | range 48.01 | zone 64.65 | shots 2 | ammo 48 | HP 120
+fire 9.02 s | PORT | bearing -101.18 | 44.61 m | 12 balls | reload 8.00 | stock 36
+shore | ALIGN | range 45.26 | zone 51.71 | shots 3 | ammo 36 | HP 1
+heavy | RETREAT | range 48.71 | zone 55.66 | shots 3 | ammo 36 | HP 1
+PASS P17 | turn, zone, two batteries, blockers, reload, shore, retreat
