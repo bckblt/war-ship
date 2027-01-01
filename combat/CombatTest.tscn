@@ -12,6 +12,8 @@
 [ext_resource type="Script" path="res://combat/salvo_hud.gd" id="10_salvo"]
 [ext_resource type="Script" path="res://combat/hull_combat.gd" id="11_damage"]
 [ext_resource type="Script" path="res://combat/hull_meter.gd" id="12_meter"]
+[ext_resource type="Script" path="res://combat/salvage.gd" id="13_salvage"]
+[ext_resource type="Script" path="res://combat/cargo_hud.gd" id="14_cargo"]
 
 [sub_resource type="StyleBoxFlat" id="Style_aim"]
 content_margin_left = 18.0
@@ -76,6 +78,9 @@ script = ExtResource("8_cannon")
 
 [node name="HullCombat" type="Node" parent="."]
 script = ExtResource("11_damage")
+
+[node name="Salvage" type="Node3D" parent="."]
+script = ExtResource("13_salvage")
 
 [node name="CombatHUD" type="CanvasLayer" parent="."]
 layer = 5
@@ -180,3 +185,12 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("Style_aim")
 script = ExtResource("10_salvo")
+
+[node name="CargoHUD" type="Panel" parent="CombatHUD"]
+process_priority = 5
+offset_left = 24.0
+offset_top = 86.0
+offset_right = 310.0
+offset_bottom = 194.0
+theme_override_styles/panel = SubResource("Style_aim")
+script = ExtResource("14_cargo")

@@ -118,6 +118,8 @@ func _ray_hits_brig(position: Vector3) -> bool:
 
 
 func _sail_and_sink() -> void:
+	# The P07 empty-hold fixture predates the P08 sample cargo.
+	scene.target_hull.cargo.clear()
 	# Place the fixed Brig ahead of the starboard arc only once, before opening sails.
 	scene.target.global_position += Vector3.FORWARD * 27.0
 	var start := scene.target.global_position
@@ -202,7 +204,8 @@ func _player_loss() -> void:
 	await _frames(12)
 	losses.clear()
 	scene.combat.sunk.connect(func(loss): losses.append(loss))
-	scene.player_hull.cargo = {&"test_crate": {"units": 3}}
+	var original := {"test_crate": {"kind": &"cloth", "units": 3, "space": 2}}
+	scene.player_hull.cargo = original
 	var pos := _screen(Vector3.RIGHT * 30)
 	_move(pos)
 	_button(pos, RIGHT, true)
@@ -212,7 +215,7 @@ func _player_loss() -> void:
 	scene.combat.iron_damage = 999
 	cannon.impacted.emit(hit)
 	cannon.impacted.emit(_impact(92, BRIG, PLAYER))
-	scene.player_hull.cargo[&"test_crate"].units = 0
+	original["test_crate"].units = 0
 	_check(losses.size() == 1 and scene.player_hull.health == 0, "Player overkill")
 	if losses.size() == 1:
 		var loss := losses[0]

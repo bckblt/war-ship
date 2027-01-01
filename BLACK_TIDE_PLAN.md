@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P08 · Batıkta sandık ve sınırlı ambar oluştur](#p08)**
+**Aktif part [P09 · Demirdeyken F ile ganimet topla](#p09)**
 
-Tamamlanan 7/84 · Sonraki P09 · İlk borda savaşı tamamlandı. İkinci aşama ilk ganimetle dönüş.
+Tamamlanan 8/84 · Sonraki P10 · İkinci aşama ilk ganimetle dönüş.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -256,7 +256,15 @@ P07’deki batışı ödül fırsatına çevir. Savaş deneme sahnesinde suda ka
 **Bitiş testi**  
 Tek batış tek enkaz verir. Dolu ambara sığmayan sandık suda kalır.
 
-Açık
+1 Ocak 2027 · combat/CombatTest.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+Sefer ve gemi kimliğine göre tek enkaz üretiliyor. Batış bitince kırık güverte, üç sandık ve mesafe görünüyor. Ambar 5 birim. Sandık başına kimlik, tür, miktar ve alan tutuluyor. Odun 4 adet ve 3 yer, bez 6 adet ve 2 yer, halat 2 adet ve 2 yer kaplıyor.
+
+İki koşuda da Brik iki salvoda battı. Aynı olay tekrar gelince tek enkaz kaldı. Boş ambara odun aktarıldı. Bir yer boşken bez sığmadı. Kapasite 5’e dönünce bez tam sığdı ve halatın tamamı enkazda kaldı. Her adımda 12 birim yük ve sandık başına tek sahip doğrulandı. 90 karede su yüzeyiyle en büyük yükseklik farkı 0,000002 m oldu. P03–P07 testleri geçti.
+
+Kanıtlar validation/p08/README.md, cargo.gd, fft.txt, gerstner.txt, wreck.jpg ve full.jpg dosyalarında.
+
+Yapıldı
 
 ### P09
 
@@ -1430,3 +1438,4 @@ Açık
 | 1 Ocak 2027 | [P05](#p05) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 ve sabit Brik | [İki deniz sisteminde dokuzar gülle denendi](validation/p05/README.md). Her birinde sekiz tekil temas, bir süre aşımı ve sahnede sıfır gülle. | P06 · Bağımsız borda dolumu ve salvo. |
 | 1 Ocak 2027 | [P06](#p06) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 ve sabit Brik | [İki bağımsız dolum ve 12 + 12 + 5 güllelik salvolar geçti](validation/p06/README.md). Çift tık ve boş stokta ek atış yok. Yeniden başlatmada gecikmiş FFT yanıtı düzeltildi. | P07 · Gövde hasarı ve batış. |
 | 1 Ocak 2027 | [P07](#p07) | [CombatTest.tscn](combat/CombatTest.tscn) · F3 ve sabit Brik | [Seyirden sonra iki salvoyla Brik batırıldı](validation/p07/README.md). İki denizde de 160 → 40 → 0, tek batış ve yeniden hedefleme engeli doğrulandı. | P08 · Batıkta sandık ve sınırlı ambar. |
+| 1 Ocak 2027 | [P08](#p08) | [CombatTest.tscn](combat/CombatTest.tscn) · Brik enkazı | [İki denizde tek enkaz ve üç sandık doğrulandı](validation/p08/README.md). Odun ve bez ambarı doldurdu. Halat suda kaldı. | P09 · Demirde F ile ganimet. |

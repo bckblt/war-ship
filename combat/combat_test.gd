@@ -5,6 +5,7 @@ const StagedSails := preload("res://ocean_v2/sailing/staged_sail_controller.gd")
 const HullCombat := preload("res://combat/hull_combat.gd")
 const HullMeter := preload("res://combat/hull_meter.gd")
 const Sinking := preload("res://combat/sinking.gd")
+const Salvage := preload("res://combat/salvage.gd")
 const PLAYER_ID := &"player_corvette"
 const TARGET_ID := &"target_brig"
 const CORVETTE_INDEX := 2
@@ -21,6 +22,7 @@ var player: BaseShip
 var player_hull: HullCombat.Hull
 var target_hull: HullCombat.Hull
 @onready var combat: HullCombat = $HullCombat
+@onready var salvage: Salvage = $Salvage
 @onready var target: StaticBody3D = $Target
 @onready var _tag_anchor: Marker3D = $Target/TagAnchor
 @onready var _tag: HullMeter = $CombatHUD/TargetTag
@@ -64,6 +66,7 @@ func _ready() -> void:
 	$Cannon.setup(player, $BroadsideAim)
 	player_hull = combat.register(player, HullCombat.Source.PLAYER, player_max_health)
 	target_hull = combat.register(target, HullCombat.Source.BOT, target_max_health)
+	salvage.setup(combat, player_hull, target_hull)
 	_tag.hull = target_hull
 	_tag.caption = "BRİK"
 	$CombatHUD/PlayerHull.hull = player_hull
@@ -132,6 +135,11 @@ func _process(_delta: float) -> void:
 
 
 func _on_sunk(loss: HullCombat.Loss) -> void:
+	if salvage.wrecks.has(salvage.key_for(loss)):
+		return
+	var wreck := salvage.from_loss(loss)
+	if wreck == null:
+		return
 	_tag.hide()
 	if loss.ship_id == PLAYER_ID:
 		_stop_player()
@@ -141,6 +149,7 @@ func _on_sunk(loss: HullCombat.Loss) -> void:
 	_outcome.show()
 	var sinking := Sinking.new()
 	add_child(sinking)
+	sinking.finished.connect(wreck.show)
 	sinking.finished.connect(_on_submerged.bind(loss.ship_id))
 	sinking.begin(combat.hulls[loss.ship_id].body, loss.final_hit.position, $Ocean.global_position.y)
 
