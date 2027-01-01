@@ -1,5 +1,6 @@
 extends Control
 
+const ChainCut := preload("res://voyage/chain_cut.gd")
 const Strait := preload("res://voyage/strait.gd")
 const BLUE := Color("#92ccff")
 const Port := preload("res://voyage/fener_port.gd")
@@ -8,6 +9,7 @@ const GOLD := Color("#ffd382")
 const TEAL := Color("#79f0d4")
 const TEXT := Color("#e1ebed")
 const INK := Color("#091c26ed")
+var chain_cut: ChainCut
 var strait: Strait
 @onready var port: Port = $"../.."
 
@@ -21,6 +23,8 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if port.battle == null or not port.battle.player_hull.afloat():
 		return
+	if chain_cut != null and chain_cut.available() and not port.requested and not strait.requested:
+		_draw_warning()
 	if strait != null and (strait.inside or strait.requested):
 		_draw_strait()
 		return
@@ -56,7 +60,7 @@ func _draw() -> void:
 		detail = "Fener Limanı    ·    " + location
 		location = ""
 		tint = GOLD
-	elif anchor == null:
+	elif anchor == null or anchor.state == State.LOST:
 		hint = "Çapa yok    ·    Açık denize yönel"
 		detail = "Mavi işaretleri takip et"
 	elif port.inside:
@@ -73,6 +77,22 @@ func _draw() -> void:
 		else:
 			hint = "Çapanın tutmasını bekle"
 	_card(heading, location, hint, detail, tint, filled)
+
+
+func _draw_warning() -> void:
+	var danger := Color("#ff9e78")
+	var y := 148 if strait.inside else 236
+	var height := 125 if chain_cut.holding else 52
+	draw_rect(Rect2(0, y, size.x, height), INK)
+	draw_rect(Rect2(0, y, 4, height), danger)
+	if not chain_cut.holding:
+		_line(y + 32, "C    Zinciri kes    ·    2 sn basılı tut", danger)
+		return
+	_line(y + 27, "ZİNCİRİ KES    ·    ÇAPA KAYBOLUR", danger)
+	_line(y + 55, "Açık deniz    ·    270° batıya 20 sn", BLUE)
+	_line(y + 82, "Vazgeçmek için C’yi bırak", TEXT)
+	draw_rect(Rect2(18, y + 100, size.x - 36, 7), Color("#324752"))
+	draw_rect(Rect2(18, y + 100, (size.x - 36) * chain_cut.elapsed / ChainCut.HOLD_SECONDS, 7), danger)
 
 
 func _draw_strait() -> void:

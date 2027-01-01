@@ -4,7 +4,7 @@ extends Node
 const Salvage := preload("res://combat/salvage.gd")
 const Wreck := preload("res://combat/wreck.gd")
 const State := AnchorController.State
-enum Block { NONE, SUNK, UNAVAILABLE, DISTANCE, SAILS, ANCHOR, DROPPING, RETRIEVING, SPACE }
+enum Block { NONE, SUNK, UNAVAILABLE, DISTANCE, SAILS, ANCHOR, DROPPING, RETRIEVING, SPACE, LOST }
 
 @export_range(1.0, 100.0, 0.5, "suffix:m") var range_m := 26.0
 @export_range(0.1, 30.0, 0.1, "suffix:s") var transfer_seconds := 3.0
@@ -75,6 +75,8 @@ func blocker() -> Block:
 		return Block.UNAVAILABLE
 	if distance_to(focus) > range_m:
 		return Block.DISTANCE
+	if _anchor.state == State.LOST:
+		return Block.LOST
 	if not _anchor.sails_furled():
 		return Block.SAILS
 	if _anchor.state != State.HOLDING:

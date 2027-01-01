@@ -1,10 +1,10 @@
 class_name AnchorController
 extends Node
 ## Shared anchor state machine and chain restraint. X toggles. Deploying needs fully closed sails; sails stay locked
-## until the anchor is fully retrieved. The anchor sits at a fixed world point; a chain of limited length pulls on the
+## until retrieval or loss. The anchor sits at a fixed world point; a chain of limited length pulls on the
 ## hawse through apply_force only (no position or velocity changes), so swinging and wave motion stay physical.
 
-enum State { STOWED, RELEASING, DESCENDING, HOLDING, RETRIEVING }
+enum State { STOWED, RELEASING, DESCENDING, HOLDING, RETRIEVING, LOST }
 
 signal state_changed(state: int)
 
@@ -33,7 +33,7 @@ func setup(ship: RigidBody3D, p_config: ShipPhysicsConfig, sails: SailController
 
 
 func sails_locked() -> bool:
-	return state != State.STOWED
+	return state != State.STOWED and state != State.LOST
 
 
 func hawse_world() -> Vector3:
@@ -68,6 +68,23 @@ func toggle() -> bool:
 		_enter(State.RETRIEVING)
 		return true
 	return false
+
+
+func start_without_anchor() -> void:
+	if state == State.STOWED:
+		_enter(State.LOST)
+
+
+func cut_chain() -> bool:
+	if state != State.HOLDING:
+		return false
+	# Drop the restraint without writing to the rigid body or its velocities.
+	chain_length = 0.0
+	hold_weight = 0.0
+	tension = 0.0
+	last_force = Vector3.ZERO
+	_enter(State.LOST)
+	return true
 
 
 func _enter(s: State) -> void:

@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+start | 0.03 m | HOLDING | 0.017 s | beacon true | requests 0
+released at 1 s | X then W | RETRIEVING | stage 0
+losses 1 | wrecks 1 | key 91737819524/target_brig
+start | 0.02 m | HOLDING | 0.017 s | beacon true | requests 0
+cut | translation 0.000000 m | speed change 0.000000 m/s | force (0.0, 0.0, 0.0)
+cut after 2 s | 0.10 m | LOST | 0.000 s | beacon false | requests 0
+cut then W | stage 1 | hold 3 | cloth aboard | rope on wreck | X/F rejected
+request [91737819524, &"player_corvette", &"open_sea"]
+20 s | requests 1 | anchor owned false
+PASS P13 | 2 s cut | no impulse | one crate retained | open sea only

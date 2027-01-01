@@ -27,6 +27,8 @@ func setup(manifest: Manifest) -> void:
 		_button(kind + "_less", "−", Rect2(1510, y, 54, 54), _change.bind(kind, -1))
 		_button(kind + "_more", "+", Rect2(1696, y, 54, 54), _change.bind(kind, 1))
 		row += 1
+	if not plan.anchor_owned:
+		_button("Repair", "Çapayı yenile", Rect2(718, 893, 258, 64), _repair)
 	_button("Cancel", "İptal", Rect2(1094, 860, 210, 76), _cancel)
 	_button("Launch", "Denize açıl    →", Rect2(1324, 860, 426, 76), depart.emit, true)
 	refresh()
@@ -35,6 +37,12 @@ func setup(manifest: Manifest) -> void:
 func _change(kind: StringName, step: int) -> void:
 	plan.adjust(kind, step)
 	refresh()
+
+
+func _repair() -> void:
+	if plan.repair_anchor():
+		$Repair.hide()
+		refresh("Yeni çapa takıldı.")
 
 
 func _cancel() -> void:
@@ -87,6 +95,8 @@ func _draw() -> void:
 	if plan == null:
 		return
 	_chart()
+	if not plan.anchor_owned:
+		_text(718, 867, "ÇAPA KAYIP", 18, ALERT)
 	_text(106, 100, "BLACK  TIDE", 38, GOLD)
 	_text(1044, 94, "SEFER MODU", 18, MUTED)
 	draw_rect(Rect2(1212, 57, 244, 57), Color("#153f43"))

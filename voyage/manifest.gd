@@ -12,7 +12,15 @@ var stock := {&"iron": 96, &"salt": 8, &"tea": 4}
 var draft := {&"iron": 36, &"salt": 1, &"tea": 0}
 var mode := Mode.PVE
 var raid_id := 0
+var anchor_owned := true
 var capacity := Battle.Salvage.DEFAULT_CAPACITY
+
+
+func repair_anchor() -> bool:
+	if raid_id != 0 or anchor_owned:
+		return false
+	anchor_owned = true
+	return true
 
 
 func cancel() -> void:
@@ -65,6 +73,10 @@ func embark(battle: Battle) -> bool:
 	if hold.capacity != capacity:
 		return false
 	# Use the same raid ID as the P07 loss event and P08 crates.
+	var anchor := battle.player.anchor_controller
+	if not anchor_owned:
+		anchor.start_without_anchor()
+	anchor.state_changed.connect(_anchor_changed)
 	raid_id = battle.combat.get_instance_id()
 	for kind in SPACE:
 		for index in draft[kind]:
@@ -75,3 +87,8 @@ func embark(battle: Battle) -> bool:
 		stock[kind] -= draft[kind]
 	draft = EMPTY.duplicate()
 	return true
+
+
+func _anchor_changed(state: int) -> void:
+	if state == AnchorController.State.LOST:
+		anchor_owned = false

@@ -5,6 +5,7 @@ const Looting := preload("res://combat/looting.gd")
 const Wreck := preload("res://combat/wreck.gd")
 const Block := Looting.Block
 const HINTS := {
+	Block.LOST: "Çapa yok    ·    Yük alınamaz",
 	Block.SUNK: "Gemi battı",
 	Block.UNAVAILABLE: "Sandık alınamıyor",
 	Block.DISTANCE: "Enkaza yaklaş",

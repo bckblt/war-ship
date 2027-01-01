@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P13 · Çapa zincirini kesme seçeneği ver](#p13)**
+**Aktif part [P14 · İlk sefer sonucunu limana işle](#p14)**
 
-Tamamlanan 12/84 · Sonraki P14 · İkinci aşama ilk ganimetle dönüş.
+Tamamlanan 13/84 · Sonraki P15 · İkinci aşama ilk ganimetle dönüş.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -371,7 +371,15 @@ Demirli kaptana yaklaşan düşmandan acilen kaçmak için zinciri feda etme se�
 **Bitiş testi**  
 Basılı tutunca yelken kilidi kalkar. Aynı seferde yeniden demir atılamaz. Uyarı açık deniz çıkışını gösterir.
 
-Açık
+1 Ocak 2027 · voyage/Harbor.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+Demirliyken C tuşuna iki saniye basınca çapa kaybolur. Uyarı batıdaki açık deniz koridorunu gösterir. Kesme demir kuvvetini, yarım yağmayı ve liman sayacını sıfırlar. Çapa yalnız limanda yenilenebilir.
+
+İki koşuda da bir saniyede bırakmak demiri korudu. Normal X sırasında W kilitli kaldı. Kesme anındaki konum ve hız farkları sıfırdı. Bez gemide, halat enkazda kaldı. X, F ve denizde onarım reddedildi. W hemen yelken açtı. Koridorda 20 saniye sonunda tek çıkış isteği alındı.
+
+Kanıtlar validation/p13/README.md, chain.gd, gerstner.txt, fft.txt, warning.jpg ve lost.jpg dosyalarında.
+
+Yapıldı
 
 ### P14
 
@@ -1475,3 +1483,4 @@ Açık
 | 1 Ocak 2027 | [P10](#p10) | [Harbor.tscn](voyage/Harbor.tscn) · İskele | [Çift tıklama tek sefer açtı](validation/p10/README.md). İptal ve başarısız yükleme depoyu korudu. | P11 · Fener Limanı çıkışını ekle. |
 | 1 Ocak 2027 | [P11](#p11) | [Harbor.tscn](voyage/Harbor.tscn) · Fener Limanı | [29. saniyede iptal, 30 saniyede tek istek](validation/p11/README.md). İki denizde de tam rota geçti. | P12 · Açık deniz kaçışını ekle. |
 | 1 Ocak 2027 | [P12](#p12) | [Harbor.tscn](voyage/Harbor.tscn) · Açık deniz | [İki rüzgârda 19. saniyede sıfırlama ve 20 saniyede tek çıkış doğrulandı](validation/p12/README.md). İskeleden iki seyir de geçti. | P13 · Çapa zincirini kesme seçeneği ver. |
+| 1 Ocak 2027 | [P13](#p13) | [Harbor.tscn](voyage/Harbor.tscn) · Acil kaçış | [Zincir kesme](validation/p13/README.md) iki dalga modelinde geçti. Bez korundu, yarım yağma durdu ve çapasız tek çıkış alındı. | P14 · İlk sefer sonucunu limana işle. |

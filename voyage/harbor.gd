@@ -2,6 +2,7 @@ extends Node
 
 signal exit_requested(raid_id: int, captain_id: StringName, route: StringName)
 
+const ChainCut := preload("res://voyage/chain_cut.gd")
 const FenerPort := preload("res://voyage/fener_port.gd")
 const Strait := preload("res://voyage/strait.gd")
 const PORT := preload("res://voyage/FenerPort.tscn")
@@ -11,6 +12,7 @@ const Battle := preload("res://combat/combat_test.gd")
 @export var encounter: PackedScene = preload("res://combat/CombatTest.tscn")
 var manifest := Manifest.new()
 var battle: Battle
+var chain_cut: ChainCut
 var port: FenerPort
 var strait: Strait
 var exit_route: StringName
@@ -53,6 +55,9 @@ func _open_sea() -> void:
 			strait.setup(battle, manifest.raid_id, port.global_position + Vector3.LEFT * 90.0)
 			port.coast.mark_strait(strait)
 			port.get_node("Guidance/PortHUD").strait = strait
+			chain_cut = ChainCut.new()
+			battle.add_child(chain_cut)
+			port.get_node("Guidance/PortHUD").chain_cut = chain_cut
 			$Menu.queue_free()
 			launching = false
 			return
@@ -69,6 +74,8 @@ func _request_exit(raid: int, captain: StringName, route: StringName) -> void:
 	if not battle.player_hull.afloat():
 		return
 	exit_route = route
+	chain_cut.cancel()
+	chain_cut.process_mode = Node.PROCESS_MODE_DISABLED
 	port.set_physics_process(false)
 	strait.set_physics_process(false)
 	exit_requested.emit(raid, captain, route)

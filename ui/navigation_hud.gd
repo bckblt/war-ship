@@ -5,7 +5,7 @@ const Instrument = preload("res://ui/sailing_instrument.gd")
 const StagedSailController := preload("res://ocean_v2/sailing/staged_sail_controller.gd")
 const MS_TO_KNOTS := 1.0 / 0.514444
 const CARDINALS := ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
-const ANCHOR_STATES := ["Stowed", "Releasing", "Descending", "Holding", "Retrieving"]
+const ANCHOR_STATES := ["Stowed", "Releasing", "Descending", "Holding", "Retrieving", "Lost"]
 
 @export var ship_path := NodePath("../ShipBody")
 @export var ocean_path := NodePath("../Ocean")
@@ -181,7 +181,7 @@ func _sail_changed(_key := 0) -> void:
 	_sail_bar.value = _sails.progress
 
 func _anchor_changed(state: int) -> void:
-	_anchor_state.text = "Anchor [X] · " + ANCHOR_STATES[state]
+	_anchor_state.text = "Çapa kayıp" if state == AnchorController.State.LOST else "Anchor [X] · " + ANCHOR_STATES[state]
 	_anchor_bar.visible = state in [AnchorController.State.RELEASING, AnchorController.State.DESCENDING, AnchorController.State.RETRIEVING]
 	_update_anchor_progress()
 	if _sail_state != null:
