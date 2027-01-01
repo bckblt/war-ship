@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+initial | stock { &"iron": 96, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"salt": 1, &"tea": 0 } | raid 0
+wind from 90 deg | (-10.0, 0.000001) | 10.00 m/s
+stationary, no anchor | along 110.00 m | cross 0.00 m | outward 0.00 m/s | error 0.0 deg | 0.000 s | requests 0
+reverse | along 102.68 m | cross -0.02 m | outward -4.83 m/s | error 179.9 deg | 0.000 s | requests 0
+19 s | along 123.41 m | cross -0.19 m | outward 5.33 m/s | error 0.2 deg | 19.000 s | requests 0
+outside | along 123.41 m | cross 34.21 m | outward 0.09 m/s | error 88.6 deg | 0.000 s | requests 0
+re-enter | along 1.00 m | cross 0.00 m | outward 8.23 m/s | error 0.0 deg | 0.017 s | requests 0
+midway | along 71.99 m | cross -0.28 m | outward 6.25 m/s | error 0.0 deg | 10.000 s | requests 0
+last incomplete | along 129.21 m | cross -0.47 m | outward 5.32 m/s | error -0.4 deg | 19.983 s | requests 0
+request [90798295426, &"player_corvette", &"open_sea"]
+finish | along 129.30 m | cross -0.47 m | outward 5.32 m/s | error -0.4 deg | 20.000 s | requests 1
+distance from first sample 128.30 m | room 130.70 m
+PASS P12 | 20 s outward | one open_sea request | warehouse unchanged

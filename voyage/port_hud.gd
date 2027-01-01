@@ -1,11 +1,14 @@
 extends Control
 
+const Strait := preload("res://voyage/strait.gd")
+const BLUE := Color("#92ccff")
 const Port := preload("res://voyage/fener_port.gd")
 const State := AnchorController.State
 const GOLD := Color("#ffd382")
 const TEAL := Color("#79f0d4")
 const TEXT := Color("#e1ebed")
 const INK := Color("#091c26ed")
+var strait: Strait
 @onready var port: Port = $"../.."
 
 
@@ -18,6 +21,20 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if port.battle == null or not port.battle.player_hull.afloat():
 		return
+	if strait != null and (strait.inside or strait.requested):
+		_draw_strait()
+		return
+	if strait != null and not port.requested:
+		var offset := strait.global_position - port.battle.player.global_position
+		var gate := Vector2(offset.x, offset.z)
+		var course := posmod(roundi(rad_to_deg(atan2(gate.x, -gate.y))), 360)
+		draw_rect(Rect2(0, 144, size.x, 80), INK)
+		_line(174, "AÇIK DENİZ", BLUE)
+		_line(174, "%03d°   ·   %d m" % [course, roundi(gate.length())], TEXT, HORIZONTAL_ALIGNMENT_RIGHT)
+		if strait.reset_notice > 0:
+			_line(202, "Geçitten çıktın    ·    Süre sıfırlandı", GOLD)
+		else:
+			_line(202, "Mavi geçit    ·    20 sn batıya seyret", TEXT)
 	var delta := port.offset_to(port.bay)
 	var bearing := posmod(roundi(rad_to_deg(atan2(delta.x, -delta.y))), 360)
 	var tint := GOLD if port.elapsed > 0 else TEAL
@@ -39,6 +56,9 @@ func _draw() -> void:
 		detail = "Fener Limanı    ·    " + location
 		location = ""
 		tint = GOLD
+	elif anchor == null:
+		hint = "Çapa yok    ·    Açık denize yönel"
+		detail = "Mavi işaretleri takip et"
 	elif port.inside:
 		location = "KOY İÇİ"
 		if port.elapsed > 0:
@@ -52,6 +72,28 @@ func _draw() -> void:
 			hint = "Çapa toplanıyor"
 		else:
 			hint = "Çapanın tutmasını bekle"
+	_card(heading, location, hint, detail, tint, filled)
+
+
+func _draw_strait() -> void:
+	if strait.requested:
+		_card("ÇIKIŞ BAŞARILI", "", "Açık deniz    ·    20 sn", "Çıkış isteği gönderildi", BLUE, 1.0)
+		return
+	var remaining := ceilf((Strait.DURATION - strait.elapsed) * 10.0) / 10.0
+	var hint := "Batı    ·    270°    ·    %.1f m/s" % strait.speed
+	var tint := BLUE
+	if strait.speed < Strait.MIN_SPEED:
+		hint = "Ters yön    ·    Sayaç durdu" if strait.speed <= -Strait.MIN_SPEED else "Batıya hızlan    ·    Sayaç durdu"
+		tint = GOLD
+	var correction := roundi(strait.course_error)
+	var detail := "Batıya doğru seyret    ·    270°"
+	if correction != 0:
+		var turn := "Sancağa" if correction > 0 else "İskeleye"
+		detail = "%s %d°    ·    Hedef 270°" % [turn, absi(correction)]
+	_card("AÇIK DENİZ", "%.1f sn kaldı" % remaining, hint, detail, tint, strait.elapsed / Strait.DURATION)
+
+
+func _card(heading: String, location: String, hint: String, detail: String, tint: Color, filled: float) -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), INK)
 	_line(30, heading, tint)
 	_line(30, location, TEXT, HORIZONTAL_ALIGNMENT_RIGHT)

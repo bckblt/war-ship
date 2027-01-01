@@ -3,6 +3,7 @@ extends Node
 signal exit_requested(raid_id: int, captain_id: StringName, route: StringName)
 
 const FenerPort := preload("res://voyage/fener_port.gd")
+const Strait := preload("res://voyage/strait.gd")
 const PORT := preload("res://voyage/FenerPort.tscn")
 const Manifest := preload("res://voyage/manifest.gd")
 const Dock := preload("res://voyage/dock.gd")
@@ -11,6 +12,8 @@ const Battle := preload("res://combat/combat_test.gd")
 var manifest := Manifest.new()
 var battle: Battle
 var port: FenerPort
+var strait: Strait
+var exit_route: StringName
 var launching := false
 @onready var dock: Dock = $Menu/Dock
 
@@ -40,8 +43,16 @@ func _open_sea() -> void:
 			battle = world
 			port = PORT.instantiate()
 			battle.add_child(port)
-			port.exit_requested.connect(exit_requested.emit)
+			port.exit_requested.connect(_request_exit)
 			port.setup(battle, manifest.raid_id)
+			strait = Strait.new()
+			strait.name = "Strait"
+			strait.process_physics_priority = 50
+			battle.add_child(strait)
+			strait.exit_requested.connect(_request_exit)
+			strait.setup(battle, manifest.raid_id, port.global_position + Vector3.LEFT * 90.0)
+			port.coast.mark_strait(strait)
+			port.get_node("Guidance/PortHUD").strait = strait
 			$Menu.queue_free()
 			launching = false
 			return
@@ -49,3 +60,15 @@ func _open_sea() -> void:
 		world.free()
 	launching = false
 	dock.refresh("Sefer açılamadı. Yükün depoda kaldı.")
+
+
+func _request_exit(raid: int, captain: StringName, route: StringName) -> void:
+	# Both routes share a single outcome for the current captain.
+	if not exit_route.is_empty() or raid != manifest.raid_id or captain != battle.player_hull.ship_id:
+		return
+	if not battle.player_hull.afloat():
+		return
+	exit_route = route
+	port.set_physics_process(false)
+	strait.set_physics_process(false)
+	exit_requested.emit(raid, captain, route)

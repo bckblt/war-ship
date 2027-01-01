@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P12 · Açık deniz kaçışını ekle](#p12)**
+**Aktif part [P13 · Çapa zincirini kesme seçeneği ver](#p13)**
 
-Tamamlanan 11/84 · Sonraki P13 · İkinci aşama ilk ganimetle dönüş.
+Tamamlanan 12/84 · Sonraki P14 · İkinci aşama ilk ganimetle dönüş.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -348,7 +348,15 @@ P11’e alternatif olarak çapasız geminin de kaçabildiği açık deniz korido
 **Bitiş testi**  
 İşaretli rotada 20 saniye doğru seyirle çıkılır. Ters yön ve koridordan ayrılma ilerletmez. Çapa aranmaz.
 
-Açık
+1 Ocak 2027 · voyage/Harbor.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+Fener koyunun 90 m batısına 260 × 68 m boyutlarında bir boğaz eklendi. Korvet dönüşünü açmak için fener adası koyun doğusuna taşındı. Mavi bayraklar girişi, şamandıralar sınırları, oklar batı yönünü gösteriyor. Panelde yön düzeltmesi, batı bileşeni ve kalan süre var. En az 0,5 m/s batı yönlü hız süre kazandırıyor. Çapa aranmıyor. İki rota tek Harbor.exit_requested sinyalini kullanıyor.
+
+Çapa bağlantısı olmadan 090° yönünden 10 m/s ve 065° yönünden 24 m/s rüzgârda sınandı. Duruş ve ters seyir ilerletmedi. 19. saniyede yan sınırı aşmak sayacı sıfırladı. Tekrar girişten sonra 19,983 saniyede sıfır, 20,000 saniyede tek çıkış isteği vardı. Fırtınada bitişte boğazın sonuna en az 52,10 m kalmıştı. İskeleden normal kontrollerle yapılan iki ayrı koşuda da başarı doğrulandı. Depo ve ambar değişmedi. P03–P11 testleri geçti.
+
+Kanıtlar validation/p12/README.md, strait.gd, fft.txt, gerstner.txt, iki fırtına kaydı, iki iskeleden seyir kaydı ve altı ekran görüntüsünde.
+
+Yapıldı
 
 ### P13
 
@@ -1466,3 +1474,4 @@ Açık
 | 1 Ocak 2027 | [P09](#p09) | [CombatTest.tscn](combat/CombatTest.tscn) · Demirde ganimet | [İki denizde aktarım ve ateş doğrulandı](validation/p09/README.md). X ikinci sandığı durdurdu. Odun gemide, bez ve halat enkazda kaldı. | P10 · İskele menüsü ve geçici sefer envanteri. |
 | 1 Ocak 2027 | [P10](#p10) | [Harbor.tscn](voyage/Harbor.tscn) · İskele | [Çift tıklama tek sefer açtı](validation/p10/README.md). İptal ve başarısız yükleme depoyu korudu. | P11 · Fener Limanı çıkışını ekle. |
 | 1 Ocak 2027 | [P11](#p11) | [Harbor.tscn](voyage/Harbor.tscn) · Fener Limanı | [29. saniyede iptal, 30 saniyede tek istek](validation/p11/README.md). İki denizde de tam rota geçti. | P12 · Açık deniz kaçışını ekle. |
+| 1 Ocak 2027 | [P12](#p12) | [Harbor.tscn](voyage/Harbor.tscn) · Açık deniz | [İki rüzgârda 19. saniyede sıfırlama ve 20 saniyede tek çıkış doğrulandı](validation/p12/README.md). İskeleden iki seyir de geçti. | P13 · Çapa zincirini kesme seçeneği ver. |

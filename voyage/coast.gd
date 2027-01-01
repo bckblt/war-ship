@@ -1,6 +1,9 @@
 extends Node3D
-## The lamp and both buoy rings are world geometry, visible from any camera.
+## World-space shorelines, traffic marks and wave-following buoys.
 
+const Strait := preload("res://voyage/strait.gd")
+const BLUE := Color("#77baff")
+const TOWER := Vector3(43, 3.3, 0)
 const GOLD := Color("#ffbc52")
 const MINT := Color("#5ce6d7")
 const IRON := Color("#263944")
@@ -12,6 +15,7 @@ var beacon: Node3D
 var _beam: Node3D
 var _phase := 0.0
 var _height: Callable
+var _arrows: Array[Node3D] = []
 var _rings: Array[Dictionary] = []
 var _materials := {}
 var _rng := RandomNumberGenerator.new()
@@ -20,10 +24,11 @@ var _rng := RandomNumberGenerator.new()
 func build(bay: Area3D, trade: Area3D, height: Callable) -> void:
 	_height = height
 	_rng.seed = 41011
-	_shore(Vector3(-48, 0, -5), Vector2(15, 36))
+	# Keep the western approach clear for the Corvette's port turn.
+	_shore(Vector3(47, 0, -4), Vector2(14, 31))
 	_shore(Vector3(-24, 0, -52), Vector2(43, 14))
 	_shore(Vector3(41, 0, -48), Vector2(32, 11))
-	_tower(Vector3(-43, 3.3, 0))
+	_tower(TOWER)
 	_pier(trade.position)
 	_boundary(bay, MINT, 16)
 	_boundary(trade, GOLD, 8)
@@ -40,7 +45,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if beacon.visible:
 		_phase += delta
-		_beam.rotation.y = sin(_phase * 1.15) * 0.86
+		_beam.rotation.y = PI + sin(_phase * 1.15) * 0.86
 	if Engine.get_physics_frames() % 4 == 0:
 		_waves()
 
@@ -123,7 +128,7 @@ func _shore(center: Vector3, size: Vector2) -> void:
 			rock.rotation.z = _rng.randf_range(-0.6, 0.6)
 		if i % 2 == 1:
 			var p := center + first * _rng.randf_range(0.31, 0.54)
-			if Vector2(p.x + 43, p.z).length() < 5.0:
+			if Vector2(p.x - TOWER.x, p.z - TOWER.z).length() < 5.0:
 				continue
 			var h := _rng.randf_range(3.2, 6.0)
 			_round(self, p + Vector3.UP * 4, 0.25, 0.3, 1.7, WOOD)
@@ -201,18 +206,68 @@ func _boundary(zone: Area3D, color: Color, count: int) -> void:
 	var floats: Array[Node3D] = []
 	var radius: float = zone.get_node("Boundary").shape.radius
 	for i in count:
-		var buoy := Node3D.new()
-		buoy.position = zone.position + Vector3.RIGHT.rotated(Vector3.UP, TAU * i / count) * radius
-		add_child(buoy)
-		_round(buoy, Vector3.ZERO, 0.72, 1.05, 1.25, IRON)
-		_round(buoy, Vector3.UP, 0.4, 0.58, 1.0, color, true)
-		floats.append(buoy)
+		var pos := zone.position + Vector3.RIGHT.rotated(Vector3.UP, TAU * i / count) * radius
+		floats.append(_buoy(pos, color))
+	_ring(floats, color)
+
+
+func mark_strait(lane: Strait) -> void:
+	var entry := to_local(lane.global_position)
+	var floats: Array[Node3D] = []
+	const SEGMENTS := 13
+	for side in [-1, 1]:
+		# Trace a single loop, reversing the order on the opposite shore.
+		var edge: Vector3 = Vector3.BACK * side * Strait.HALF_WIDTH
+		for i in SEGMENTS + 1:
+			var section: int = i if side == -1 else SEGMENTS - i
+			var p := entry + edge + Vector3.LEFT * section * Strait.LENGTH / SEGMENTS
+			var post := _buoy(p, BLUE)
+			if section == 0:
+				_round(post, Vector3.UP * 3.5, 0.22, 0.3, 6, IRON)
+				_round(post, Vector3.UP * 6.7, 0.55, 0.55, 0.9, IVORY, true)
+				var flag := BoxMesh.new()
+				flag.size = Vector3(4.0, 2.3, 0.16)
+				_part(post, flag, Vector3(-2, 5, 0), Color("#197ee6"), true)
+			floats.append(post)
+		for j in range(1, 4):
+			var end: Vector3 = entry + edge + Vector3.LEFT * (Strait.LENGTH if side == -1 else 0.0)
+			floats.append(_buoy(end - edge * (j * 0.5), BLUE))
+		for j in 3:
+			var bank := entry + Vector3.LEFT * ((j + 0.5) * Strait.LENGTH / 3.0)
+			bank.z += side * (Strait.HALF_WIDTH + 23.0)
+			_shore(bank, Vector2(48, 13 + j * 2))
+	_ring(floats, BLUE)
+	for i in SEGMENTS:
+		var arrow := Node3D.new()
+		arrow.position = entry + Vector3.LEFT * ((i + 0.5) * Strait.LENGTH / SEGMENTS)
+		add_child(arrow)
+		for side in [-1, 1]:
+			var arm := BoxMesh.new()
+			arm.size = Vector3(6.5, 0.2, 1.1)
+			_part(arrow, arm, Vector3(0, 0, side * 2.2), BLUE, true).rotation.y = -side * PI / 4.0
+		_arrows.append(arrow)
+	_waves()
+
+
+func _buoy(p: Vector3, color: Color) -> Node3D:
+	var buoy := Node3D.new()
+	buoy.position = p
+	add_child(buoy)
+	_round(buoy, Vector3.ZERO, 0.72, 1.05, 1.25, IRON)
+	_round(buoy, Vector3.UP, 0.4, 0.58, 1.0, color, true)
+	return buoy
+
+
+func _ring(floats: Array[Node3D], color: Color) -> void:
 	var lines := ImmediateMesh.new()
 	_part(self, lines, Vector3.ZERO, color, true)
 	_rings.append({"buoys": floats, "line": lines})
 
 
 func _waves() -> void:
+	for arrow in _arrows:
+		var where := arrow.global_position
+		arrow.position.y = _height.call(Vector2(where.x, where.z)) - global_position.y + 0.65
 	for ring in _rings:
 		var buoys: Array[Node3D] = ring.buoys
 		var line: ImmediateMesh = ring.line

@@ -28,7 +28,8 @@ func setup(scene: Combat, raid: int) -> void:
 	raid_id = raid
 	global_position = scene.player.global_position + Vector3.FORWARD * 78.0
 	global_position.y = scene.player.ocean.global_position.y
-	scene.player.anchor_controller.state_changed.connect(_anchor_changed)
+	if scene.player.anchor_controller != null:
+		scene.player.anchor_controller.state_changed.connect(_anchor_changed)
 	scene.combat.sunk.connect(_on_loss)
 	coast.build(bay, trade, scene.salvage._height)
 
@@ -65,7 +66,8 @@ func _physics_process(delta: float) -> void:
 		return
 	inside = _within(bay)
 	at_trade = _within(trade)
-	if not inside or at_trade or trading or battle.player.anchor_controller.state != AnchorController.State.HOLDING:
+	var anchor := battle.player.anchor_controller
+	if not inside or at_trade or trading or anchor == null or anchor.state != AnchorController.State.HOLDING:
 		_reset()
 		return
 	coast.light(true)

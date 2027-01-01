@@ -88,7 +88,7 @@ func issue_order(ship_id: StringName, order: Order, steer := 0.0) -> bool:
 			sails.step_stage(1 if order == Order.OPEN_SAILS else -1)
 			return before != sails.target_stage
 		Order.ANCHOR:
-			return player.anchor_controller.toggle()
+			return player.anchor_controller != null and player.anchor_controller.toggle()
 		Order.STEER:
 			player.rudder_controller.steer = clampf(steer, -1.0, 1.0)
 			return true
