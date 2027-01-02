@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Max step 0.002514 kn | gain vs hold 0.189645 kn
+P02 OK | user://p20-p02.csv
+a5991dc22257c521e88f9b443b34ba42d6207806a5a2471de820b78cd314869e  validation/p02/after.csv
+P02 CSV matches byte for byte
+PASS P03
+PASS P04 | total valid requests 10
+PASS P05 | 8 unique contacts | no shots left
+PASS P06 | independent reloads | stock 29 -> 0 | restart 72
+PASS P07 | one loss per ship | no targetable wreck | restart clean
+PASS P08 | unique wreck | whole crates | one owner each
+PASS P09 | HOLDING only | one timed crate | port fired | X canceled second
+PASS P10 | cancel, overload, locked mode, invalid stock, failed open, double click, one raid
+PASS P11 | 29 s abort | trade, drift and sinking reset | 30 s once | one settlement
+PASS P12 | 20 s outward | one open_sea request | one settlement
+PASS P13 | 2 s cut | no impulse | one crate retained | open sea only
+PASS P14 | 3 profiles | 2 returns | sink wins same tick | no duplication
+PASS P15 | merchant owns helm | two marks both ways | player W S A D X isolated
+PASS P16 | bow, stern, damage, wind, cooldown, rejoined B
+PASS P17 | held station and resumed pursuit
+PASS P17 | turn, zone, two batteries, blockers, reload, shore, retreat
+PASS P18 | distinct stock | rig only | F1 F3 | launch, assist, recovery
+PASS P19 | 3 lockers | immutable salvos | bounded fire | G | sink | attribution | shore | expiry
+P20 headless run with local scene and sails matches staged build byte for byte

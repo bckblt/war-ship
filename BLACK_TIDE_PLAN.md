@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P20 · Denizde sınırlı onarımı bağla](#p20)**
+**Aktif part [P21 · Avcı korsanı ekleyip kaçış dene](#p21)**
 
-Tamamlanan 19/84 · Sonraki P21 · Üçüncü aşama karşılık veren düşmanlar.
+Tamamlanan 20/84 · Sonraki P22 · Üçüncü aşama karşılık veren düşmanlar.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -534,7 +534,15 @@ Denizde kalmak isteyen kaptana sınırlı onarım ver. Yelken onarımı P18’in
 **Bitiş testi**  
 R ile malzeme harcanır. Yelken itişi geri gelir. Gövde denizde tam yenilenemez ve malzemesiz işlem başlamaz.
 
-Açık
+2 Ocak 2027 · voyage/Harbor.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+İskelede Onarım sekmesinden odun, bez ve halat yükleniyor. R tek işlem başlatıyor. Yelken 4 saniyede 1 bez ve 1 halatla 60 yüzde puanı kazanıyor. Gövde 5 saniyede 1 odun ve 1 halatla azami canın %25’i kadar iyileşiyor. Denizdeki ayarlanabilir sınır %70. Kritik gövde öncelikli. Devriye açık yelkene zincir atabiliyor.
+
+FFT’de Korvet’in 10. saniyedeki hızı %40 yelkenle 2,615 knot, onarımdan sonra ve sağlamken 5,017 knot ölçüldü. Gerstner’da aynı değerler 2,525 ve 4,920 knot oldu. Seri R tek takım harcadı. Gövde 36’dan 96 cana çıkarken yangın sürdü. İkinci onarım %60 sınırında 144/240’ta durdu. Sınırı düşürmek can azaltmadı. Eksik malzeme, batış ve erken dönüşte yarım işlemden harcama ya da iyileşme çıkmadı. Enkazdan kalan 5 bez ve 1 halat limana döndü. P02–P19 kontrolleri geçti.
+
+Kanıtlar validation/p20/README.md, repair.gd, gerstner.txt, fft.txt, regression.txt, dock.jpg, sails.jpg, hull.jpg, short.jpg ve report.jpg dosyalarında.
+
+Yapıldı
 
 ### P21
 
@@ -1538,3 +1546,4 @@ Açık
 | 1 Ocak 2027 | [P17](#p17) | [Harbor.tscn](voyage/Harbor.tscn) · Devriye ve borda atışı | [İki borda ve devriye](validation/p17/README.md) denemelerinde açı, menzil, dost engeli, dolum, dönüş ve kıyı koruması geçti. | P18 · Zincirli gülle ve yelken hasarı ekle. |
 | 2 Ocak 2027 | [P18](#p18) | [Harbor.tscn](voyage/Harbor.tscn) · Zincirli gülle ve yelken hasarı | [Yelken testi](validation/p18/README.md) · FFT’de 15. saniyede sağlam 6,06 kn, hasarlı 3,67 kn, onarılmış 6,06 kn. P02–P17 tekrar geçti. | P19 · Yangın güllesi ve söndürme emri ekle. |
 | 2 Ocak 2027 | [P19](#p19) | [Harbor.tscn](voyage/Harbor.tscn) · Yangın güllesi ve söndürme | [İki eşzamanlı yangın](validation/p19/README.md) · Üç stoktan 12’şer gülle harcandı. G sonrası Korvet 228 canda kaldı. Brik tek enkaz bıraktı. P02–P18 tekrar geçti. | P20 · Denizde sınırlı onarımı bağla. |
+| 2 Ocak 2027 | [P20](#p20) | [Harbor.tscn](voyage/Harbor.tscn) · Denizde sınırlı onarım | [Onarım testi](validation/p20/README.md) · FFT’de hız 2,615 knottan 5,017 knota döndü. Gövde ayarlanan sınırda durdu. Yarım işlem malzeme harcamadı. P02–P19 tekrar geçti. | P21 · Avcı korsanı ekleyip kaçış dene. |

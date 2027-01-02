@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+initial | stock { &"iron": 96, &"chain": 36, &"fire": 24, &"salt": 8, &"tea": 4, &"wood": 4, &"cloth": 4, &"rope": 4 } | draft { &"iron": 36, &"chain": 12, &"fire": 12, &"salt": 1, &"tea": 0, &"wood": 0, &"cloth": 0, &"rope": 0 } | raid 0
+healthy at frame 239 | HP 240/240 cap 168 | sails 1.00 | wood cloth rope (0, 1, 1) | slots 3 | NONE 0.000 s | burning false
+healthy at frame 240 | HP 240/240 cap 168 | sails 1.00 | wood cloth rope (0, 1, 1) | slots 3 | NONE 0.000 s | burning false
+healthy | 3 s | 1.163 kn | 144324.4 N | 303790.6 N s
+healthy | 10 s | 4.920 kn | 90079.7 N | 1347343.3 N s
+initial | stock { &"iron": 96, &"chain": 36, &"fire": 24, &"salt": 8, &"tea": 4, &"wood": 4, &"cloth": 4, &"rope": 4 } | draft { &"iron": 36, &"chain": 12, &"fire": 12, &"salt": 1, &"tea": 0, &"wood": 0, &"cloth": 0, &"rope": 0 } | raid 0
+torn at frame 239 | HP 240/240 cap 168 | sails 0.40 | wood cloth rope (0, 1, 1) | slots 3 | NONE 0.000 s | burning false
+torn at frame 240 | HP 240/240 cap 168 | sails 0.40 | wood cloth rope (0, 1, 1) | slots 3 | NONE 0.000 s | burning false
+torn | 3 s | 0.488 kn | 62560.0 N | 127360.2 N s
+torn | 10 s | 2.525 kn | 60205.3 N | 679281.4 N s
+initial | stock { &"iron": 96, &"chain": 36, &"fire": 24, &"salt": 8, &"tea": 4, &"wood": 4, &"cloth": 4, &"rope": 4 } | draft { &"iron": 36, &"chain": 12, &"fire": 12, &"salt": 1, &"tea": 0, &"wood": 0, &"cloth": 0, &"rope": 0 } | raid 0
+repaired at frame 239 | HP 240/240 cap 168 | sails 0.40 | wood cloth rope (0, 1, 1) | slots 3 | SAILS 3.983 s | burning false
+repaired at frame 240 | HP 240/240 cap 168 | sails 1.00 | wood cloth rope (0, 0, 0) | slots 1 | NONE 0.000 s | burning false
+repaired | 3 s | 1.163 kn | 144324.4 N | 303790.6 N s
+repaired | 10 s | 4.920 kn | 90079.7 N | 1347343.3 N s
+initial | stock { &"iron": 96, &"chain": 36, &"fire": 24, &"salt": 8, &"tea": 4, &"wood": 4, &"cloth": 4, &"rope": 4 } | draft { &"iron": 36, &"chain": 12, &"fire": 12, &"salt": 1, &"tea": 0, &"wood": 0, &"cloth": 0, &"rope": 0 } | raid 0
+hull frame 299 | HP 36/240 cap 168 | sails 1.00 | wood cloth rope (2, 0, 2) | slots 5 | HULL 4.983 s | burning true
+hull frame 300 | HP 96/240 cap 168 | sails 1.00 | wood cloth rope (1, 0, 1) | slots 3 | NONE 0.000 s | burning true
+custom cap | HP 144/240 cap 144 | sails 1.00 | wood cloth rope (0, 0, 0) | slots 1 | NONE 0.000 s | burning false
+no supplies | HP 144/240 cap 168 | sails 1.00 | wood cloth rope (0, 0, 0) | slots 1 | NONE 0.000 s | burning false
+initial | stock { &"iron": 96, &"chain": 36, &"fire": 24, &"salt": 8, &"tea": 4, &"wood": 4, &"cloth": 4, &"rope": 4 } | draft { &"iron": 36, &"chain": 12, &"fire": 12, &"salt": 1, &"tea": 0, &"wood": 0, &"cloth": 0, &"rope": 0 } | raid 0
+rope removed before commit | HP 60/240 cap 168 | sails 0.50 | wood cloth rope (1, 1, 0) | slots 3 | NONE 0.000 s | burning false
+sunk during work | HP 0 | unspent crates in one wreck 4
+initial | stock { &"iron": 96, &"chain": 36, &"fire": 24, &"salt": 8, &"tea": 4, &"wood": 4, &"cloth": 4, &"rope": 4 } | draft { &"iron": 36, &"chain": 12, &"fire": 12, &"salt": 1, &"tea": 0, &"wood": 0, &"cloth": 0, &"rope": 0 } | raid 0
+exit at frame 239 | full stock returned | sails 0.50
+initial | stock { &"iron": 96, &"chain": 36, &"fire": 24, &"salt": 8, &"tea": 4, &"wood": 4, &"cloth": 4, &"rope": 4 } | draft { &"iron": 36, &"chain": 12, &"fire": 12, &"salt": 1, &"tea": 0, &"wood": 0, &"cloth": 0, &"rope": 0 } | raid 0
+patrol chain | HP 240/240 cap 168 | sails 0.40 | wood cloth rope (0, 6, 2) | slots 5 | NONE 0.000 s | burning false
+salvaged units | HP 240/240 cap 168 | sails 1.00 | wood cloth rope (0, 5, 1) | slots 5 | NONE 0.000 s | burning false
+hold cleared | warehouse cloth 9 rope 5
+PASS P20 | sail thrust and speed | cap | fire | shortages | single job | sink | exit | patrol

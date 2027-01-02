@@ -2,6 +2,8 @@ extends Panel
 
 const Salvage := preload("res://combat/salvage.gd")
 const Looting := preload("res://combat/looting.gd")
+const Repairs := preload("res://combat/repairs.gd")
+const Part := Repairs.Part
 const Wreck := preload("res://combat/wreck.gd")
 const Block := Looting.Block
 const HINTS := {
@@ -23,6 +25,7 @@ const INK := Color("#091c26ed")
 
 @onready var looting: Looting = $"../../Looting"
 @onready var salvage: Salvage = $"../../Salvage"
+@onready var repairs: Repairs = $"../../Repairs"
 
 
 func _process(_delta: float) -> void:
@@ -48,14 +51,52 @@ func _draw() -> void:
 	if cargo.is_empty():
 		_line(y, "Ambar boş", MUTED)
 		y += 25
+	var totals: Dictionary[StringName, Vector2i] = {}
 	for crate in cargo.values():
-		_line(y, "%s  ×  %d" % [Salvage.NAMES[crate.kind], crate.units], TEXT)
-		_line(y, "%d yer" % crate.space, MUTED, true)
+		totals[crate.kind] = totals.get(crate.kind, Vector2i.ZERO) + Vector2i(crate.units, crate.space)
+	for kind in totals:
+		_line(y, "%s  ×  %d" % [Salvage.NAMES[kind], totals[kind].x], TEXT)
+		_line(y, "%d yer" % totals[kind].y, MUTED, true)
 		y += 25
-	size.y = _draw_selection(y)
+	size.y = _draw_selection(_draw_repairs(y))
 	for wreck in salvage.wrecks.values():
 		if is_instance_valid(wreck) and wreck.visible and not wreck.crates.is_empty():
 			_marker(wreck)
+
+
+func _draw_repairs(y: float) -> float:
+	var working := repairs.active != Part.NONE
+	var part := repairs.active if working else repairs.next_part()
+	if part == Part.NONE and repairs.notice.is_empty():
+		return y
+	var width := size.x - 32
+	draw_line(Vector2(16, y - 6), Vector2(16 + width, y - 6), Color("#435a64"))
+	y += 19
+	if part != Part.NONE:
+		var hull := part == Part.HULL
+		var material := repairs.material(part)
+		var count := repairs.amount(material)
+		var ropes := repairs.amount(&"rope")
+		var color := TEAL if count > 0 and ropes > 0 else GOLD
+		var prefix := "ONARIM" if working else "[R] ONAR"
+		_line(y, prefix + ("  ·  GÖVDE" if hull else "  ·  YELKEN"), color)
+		var seconds := repairs.duration(part)
+		_line(y, "%.1f sn" % (seconds - repairs.elapsed), TEXT, true)
+		y += 26
+		_line(y, "%s   %d / 1" % [Salvage.NAMES[material], count], TEXT if count else GOLD)
+		_line(y, "Halat   %d / 1" % ropes, TEXT if ropes else GOLD, true)
+		y += 25
+		if hull:
+			_line(y, "Denizde sınır   %d / %d" % [repairs.ceiling_hp(), repairs.captain.maximum], MUTED)
+			y += 25
+		if working:
+			draw_rect(Rect2(16, y - 9, width, 6), Color("#324752"))
+			draw_rect(Rect2(16, y - 9, width * repairs.elapsed / seconds, 6), TEAL)
+			y += 15
+	if not repairs.notice.is_empty():
+		_line(y, repairs.notice, TEXT)
+		y += 25
+	return y
 
 
 func _draw_selection(y: float) -> float:

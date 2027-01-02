@@ -5,12 +5,12 @@ const Battle := preload("res://combat/combat_test.gd")
 enum Mode { PVE, PVPVE }
 const MAGAZINE := 72
 const ROUNDS := [&"iron", &"chain", &"fire"]
-const SPACE := {&"salt": 1, &"tea": 2}
-const STEP := {&"iron": 12, &"chain": 12, &"fire": 12, &"salt": 1, &"tea": 1}
-const EMPTY := {&"iron": 0, &"chain": 0, &"fire": 0, &"salt": 0, &"tea": 0}
+const SPACE := {&"salt": 1, &"tea": 2, &"wood": 1, &"cloth": 1, &"rope": 1}
+const STEP := {&"iron": 12, &"chain": 12, &"fire": 12, &"salt": 1, &"tea": 1, &"wood": 1, &"cloth": 1, &"rope": 1}
+const EMPTY := {&"iron": 0, &"chain": 0, &"fire": 0, &"salt": 0, &"tea": 0, &"wood": 0, &"cloth": 0, &"rope": 0}
 
-var stock := {&"iron": 96, &"chain": 36, &"fire": 24, &"salt": 8, &"tea": 4}
-var draft := {&"iron": 36, &"chain": 12, &"fire": 12, &"salt": 1, &"tea": 0}
+var stock := {&"iron": 96, &"chain": 36, &"fire": 24, &"salt": 8, &"tea": 4, &"wood": 4, &"cloth": 4, &"rope": 4}
+var draft := {&"iron": 36, &"chain": 12, &"fire": 12, &"salt": 1, &"tea": 0, &"wood": 0, &"cloth": 0, &"rope": 0}
 var mode := Mode.PVE
 var raid_id := 0
 var anchor_owned := true

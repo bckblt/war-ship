@@ -26,21 +26,27 @@ var age := 0.0
 var _gravity: float
 var _lifetime: float
 var _surface_height: Callable
-var _ray := PhysicsRayQueryParameters3D.new()
+var _ray: PhysicsRayQueryParameters3D
+
+
+static func flight_ray(shooter: CollisionObject3D, load_type: Ammo) -> PhysicsRayQueryParameters3D:
+	var ray := PhysicsRayQueryParameters3D.new()
+	var exclusions: Array[RID] = [shooter.get_rid()]
+	if load_type == Ammo.CHAIN:
+		ray.collide_with_areas = true
+		var own_rig := shooter.get_node_or_null("RigTarget") as Area3D
+		if own_rig != null:
+			exclusions.append(own_rig.get_rid())
+	ray.exclude = exclusions
+	ray.hit_from_inside = true
+	return ray
 
 
 func launch(shooter: CollisionObject3D, muzzle: Vector3, initial_velocity: Vector3,
 		gravity: float, lifetime: float, surface_height: Callable, load_type := Ammo.IRON) -> void:
 	shooter_id = shooter.get_meta(&"combat_id")
 	ammo = load_type
-	var exclusions: Array[RID] = [shooter.get_rid()]
-	if ammo == Ammo.CHAIN:
-		_ray.collide_with_areas = true
-		var own_rig := shooter.get_node_or_null("RigTarget") as Area3D
-		if own_rig != null:
-			exclusions.append(own_rig.get_rid())
-	_ray.exclude = exclusions
-	_ray.hit_from_inside = true
+	_ray = flight_ray(shooter, ammo)
 	start = muzzle
 	global_position = start
 	velocity = initial_velocity

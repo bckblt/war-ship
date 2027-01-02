@@ -8,11 +8,12 @@ const DeckFire := preload("res://combat/deck_fire.gd")
 const Sinking := preload("res://combat/sinking.gd")
 const Salvage := preload("res://combat/salvage.gd")
 const Looting := preload("res://combat/looting.gd")
+const Repairs := preload("res://combat/repairs.gd")
 const PLAYER_ID := &"player_corvette"
 const TARGET_ID := &"target_brig"
 const CORVETTE_INDEX := 2
 
-enum Order { OPEN_SAILS, CLOSE_SAILS, ANCHOR, STEER, EXTINGUISH }
+enum Order { OPEN_SAILS, CLOSE_SAILS, ANCHOR, STEER, EXTINGUISH, REPAIR }
 
 @export_enum("İskele:-1", "Sancak:1") var target_side := 1
 ## Horizontal distance between hull origins at spawn.
@@ -26,6 +27,7 @@ var target_hull: HullCombat.Hull
 @onready var combat: HullCombat = $HullCombat
 @onready var salvage: Salvage = $Salvage
 @onready var looting: Looting = $Looting
+@onready var repairs: Repairs = $Repairs
 @onready var target: StaticBody3D = $Target
 var _tags: Dictionary[StringName, HullMeter] = {}
 @onready var _tag: HullMeter = $CombatHUD/TargetTag
@@ -69,12 +71,14 @@ func _ready() -> void:
 	target_hull = combat.register(target, HullCombat.Source.BOT, target_max_health)
 	salvage.setup(combat, player_hull, target_hull)
 	looting.setup(salvage, player.anchor_controller)
+	repairs.setup(player_hull)
 	_tag.hull = target_hull
 	_tag.caption = "BRİK"
 	_tags[TARGET_ID] = _tag
 	$CombatHUD/PlayerHull.hull = player_hull
 	$CombatHUD/PlayerHull.caption = "KORVET"
 	$CombatHUD/Controls.text += "       [color=#7dd6c8]1 / 2 / 3[/color]  Demir / Zincir / Yangın       [color=#ffb280]G[/color]  Söndür"
+	$CombatHUD/Controls.text += "       [color=#7dd6c8]R[/color]  Onar"
 	$Cannon.impacted.connect(combat.apply_impact)
 	combat.fire_changed.connect(_on_fire_changed)
 	combat.sunk.connect(_on_sunk)
@@ -98,6 +102,8 @@ func issue_order(ship_id: StringName, order: Order, steer := 0.0) -> bool:
 	if ship_id != PLAYER_ID or not player_hull.afloat():
 		return false
 	match order:
+		Order.REPAIR:
+			return repairs.start()
 		Order.EXTINGUISH:
 			return combat.extinguish(player_hull)
 		Order.OPEN_SAILS, Order.CLOSE_SAILS:
@@ -123,6 +129,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_2: $Cannon.selected = HullCombat.Shot.Ammo.CHAIN
 		KEY_3: $Cannon.selected = HullCombat.Shot.Ammo.FIRE
 		KEY_G: issue_order(PLAYER_ID, Order.EXTINGUISH)
+		KEY_R: issue_order(PLAYER_ID, Order.REPAIR)
 		KEY_W: issue_order(PLAYER_ID, Order.OPEN_SAILS)
 		KEY_S: issue_order(PLAYER_ID, Order.CLOSE_SAILS)
 		KEY_X: issue_order(PLAYER_ID, Order.ANCHOR)
@@ -224,6 +231,7 @@ func _on_sunk(loss: HullCombat.Loss) -> void:
 
 
 func _stop_player() -> void:
+	repairs.close()
 	$BroadsideAim.cancel()
 	$BroadsideAim.process_mode = Node.PROCESS_MODE_DISABLED
 	$NavigationHUD.set_ship(null)

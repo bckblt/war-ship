@@ -2,11 +2,17 @@ extends "res://voyage/panel.gd"
 
 const Manifest := preload("res://voyage/manifest.gd")
 const ITEMS := {&"iron": "Demir gülle", &"chain": "Zincirli gülle", &"fire": "Yangın güllesi", &"salt": "Tuz", &"tea": "Çay"}
-const TIPS := {&"iron": "12’li takım", &"chain": "Yelken hasarı", &"fire": "Aralıklı hasar", &"salt": "Sandık başına 1 yer", &"tea": "Sandık başına 2 yer"}
+const SUPPLIES := {&"wood": "Odun", &"cloth": "Bez", &"rope": "Halat"}
+const TIPS := {
+	&"iron": "12’li takım", &"chain": "Yelken hasarı", &"fire": "Aralıklı hasar",
+	&"salt": "Sandık başına 1 yer", &"tea": "Sandık başına 2 yer",
+	&"wood": "Gövde  ·  1 yer", &"cloth": "Yelken  ·  1 yer", &"rope": "Her onarımda 1 yer",
+}
 
 signal depart
 var plan: Manifest
 var message := ""
+var supplies := false
 
 
 func setup(manifest: Manifest) -> void:
@@ -14,12 +20,15 @@ func setup(manifest: Manifest) -> void:
 	var camera: Camera3D = $Preview/Stage/Camera
 	camera.position = Vector3(-65, 38, -38)
 	camera.look_at(Vector3(-1, 13, 1.5))
-	var row := 0
-	for kind in ITEMS:
-		var y := 324 + row * 64
-		_button(kind + "_less", "−", Rect2(1510, y, 54, 54), _change.bind(kind, -1))
-		_button(kind + "_more", "+", Rect2(1696, y, 54, 54), _change.bind(kind, 1))
-		row += 1
+	_button("CargoTab", "Sefer yükü", Rect2(1308, 209, 196, 52), _switch.bind(false))
+	_button("RepairTab", "Onarım", Rect2(1518, 209, 232, 52), _switch.bind(true))
+	for tab in [ITEMS, SUPPLIES]:
+		var row := 0
+		for kind in tab:
+			var y := 324 + row * 64
+			_button(kind + "_less", "−", Rect2(1510, y, 54, 54), _change.bind(kind, -1))
+			_button(kind + "_more", "+", Rect2(1696, y, 54, 54), _change.bind(kind, 1))
+			row += 1
 	if not plan.ship_owned:
 		$Preview.hide()
 		_button("Restart", "Yeni deneme profili", Rect2(322, 460, 420, 76), _restart)
@@ -32,6 +41,11 @@ func setup(manifest: Manifest) -> void:
 
 func _restart() -> void:
 	get_tree().reload_current_scene.call_deferred()
+
+
+func _switch(show_supplies: bool) -> void:
+	supplies = show_supplies
+	refresh()
 
 
 func _change(kind: StringName, step: int) -> void:
@@ -52,7 +66,13 @@ func _cancel() -> void:
 
 func refresh(note := "") -> void:
 	message = note
-	for kind in ITEMS:
+	for tab: Button in [$CargoTab, $RepairTab]:
+		tab.disabled = (tab == $RepairTab) == supplies
+		tab.add_theme_color_override("font_disabled_color", MINT)
+	$RepairTab.text = "Onarım  ·  %d" % (plan.draft.wood + plan.draft.cloth + plan.draft.rope)
+	for kind in Manifest.STEP:
+		get_node(kind + "_less").visible = SUPPLIES.has(kind) == supplies
+		get_node(kind + "_more").visible = SUPPLIES.has(kind) == supplies
 		get_node(kind + "_less").disabled = plan.draft[kind] == 0
 		get_node(kind + "_more").disabled = not plan.ship_owned or plan.draft[kind] + Manifest.STEP[kind] > plan.stock[kind] or (
 			kind in Manifest.ROUNDS and plan.rounds() >= Manifest.MAGAZINE)
@@ -89,14 +109,22 @@ func _draw() -> void:
 	_text(1365, 301, "STOK", 18, MUTED, 116)
 	_text(1510, 301, "GEMİYE AYRILAN", 18, GOLD, 240)
 	var y := 351
-	for kind in ITEMS:
+	var list := SUPPLIES if supplies else ITEMS
+	for kind in list:
 		draw_line(Vector2(1094, y - 32), Vector2(1750, y - 32), EDGE, 1)
 		_icon(kind, Vector2(1120, y))
-		_text(1169, y - 1, ITEMS[kind], 22, WHITE)
+		_text(1169, y - 1, list[kind], 22, WHITE)
 		_text(1169, y + 21, TIPS[kind], 16, MUTED)
 		_text(1365, y + 8, str(plan.stock[kind]), 24, MUTED, 116)
 		_text(1564, y + 10, str(plan.draft[kind]), 28, GOLD if plan.draft[kind] else MUTED, 132)
 		y += 64
+	if supplies:
+		draw_line(Vector2(1094, 511), Vector2(1750, 511), EDGE, 1)
+		_text(1094, 547, "R    DENİZDE ONARIM", 18, GOLD)
+		_text(1094, 585, "Gövde     1 odun  +  1 halat", 20, WHITE)
+		_text(1094, 617, "Yelken     1 bez     +  1 halat", 20, WHITE)
+		_text(1650, 585, "%d sn" % Manifest.Battle.Repairs.HULL_SECONDS, 20, MINT, 100)
+		_text(1650, 617, "%d sn" % Manifest.Battle.Repairs.SAIL_SECONDS, 20, MINT, 100)
 	draw_line(Vector2(1094, 643), Vector2(1750, 643), EDGE, 1)
 	_gauge(1094, "Ambar", plan.used(), plan.capacity, "yer")
 	_gauge(1440, "Cephanelik", plan.rounds(), Manifest.MAGAZINE, "gülle")
@@ -136,7 +164,22 @@ func _chart() -> void:
 
 
 func _icon(kind: StringName, p: Vector2) -> void:
-	if kind == &"fire":
+	if kind == &"wood":
+		for dy in [-12, 0, 12]:
+			draw_rect(Rect2(p + Vector2(-20, dy - 4), Vector2(40, 8)), GOLD)
+			draw_circle(p + Vector2(-14, dy), 1.5, INK)
+			draw_circle(p + Vector2(14, dy), 1.5, INK)
+	elif kind == &"cloth":
+		for dy in [7, 0, -7]:
+			var sheet := Rect2(p + Vector2(-18, dy - 10), Vector2(36, 20))
+			draw_rect(sheet, Color("#90c7db"))
+			draw_rect(sheet, INK, false, 2)
+		draw_line(p + Vector2(-10, -16), p + Vector2(-10, 2), WHITE, 3)
+	elif kind == &"rope":
+		for radius in [5, 11, 17]:
+			draw_arc(p, radius, 0, TAU, 36, Color("#f0e0b4"), 3.5, true)
+		draw_line(p + Vector2(0, 17), p + Vector2(22, 17), Color("#f0e0b4"), 3.5, true)
+	elif kind == &"fire":
 		draw_circle(p + Vector2(0, 6), 12, ALERT, true, -1, true)
 		draw_colored_polygon(PackedVector2Array([p + Vector2(-12, 5), p + Vector2(-7, -11),
 			p + Vector2(-3, -5), p + Vector2(2, -20), p + Vector2(12, 5)]), ALERT)

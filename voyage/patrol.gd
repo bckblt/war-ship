@@ -42,8 +42,8 @@ func setup(world: Battle) -> void:
 	cannon = Cannon.new()
 	cannon.name = "PatrolCannon"
 	battle.add_child(cannon)
-	cannon.ammunition = 60
-	cannon.chain_ammunition = 0
+	cannon.ammunition = 48
+	cannon.chain_ammunition = 12
 	cannon.fire_ammunition = 12
 	cannon.setup(ship)
 	cannon.impacted.connect(battle.combat.apply_impact)
@@ -88,9 +88,14 @@ func _physics_process(delta: float) -> void:
 
 
 func _engage(offset: Vector2, delta: float) -> void:
-	# Open with iron, then spend one incendiary broadside before returning to iron.
-	var use_fire := cannon.fire_ammunition > 0 and cannon.ammunition < 60
-	cannon.selected = Cannon.Ammo.FIRE if use_fire else Cannon.Ammo.IRON
+	# Keep the opening iron/fire pair. Use the chain reserve against deployed sails.
+	if cannon.fire_ammunition > 0 and cannon.total_rounds() < 72:
+		cannon.selected = Cannon.Ammo.FIRE
+	elif cannon.chain_ammunition > 0 and (cannon.ammunition == 0 or (
+			cannon.fire_ammunition == 0 and not battle.player.anchor_controller.sails_furled())):
+		cannon.selected = Cannon.Ammo.CHAIN
+	else:
+		cannon.selected = Cannon.Ammo.IRON
 	var forward := Helm.bow_of(ship)
 	var bow := Vector3(forward.x, 0, forward.y)
 	var line := Vector3(offset.x, 0, offset.y)

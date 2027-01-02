@@ -43,14 +43,14 @@ func _port_run() -> void:
 	_check(salvage.used() == 4 and not wreck.crates.has(manifest.keys()[0]), "Wood not transferred")
 	_check(scene.get_node("Cannon").ammunition == 12, "Two salvos required")
 	await _frames(1618)
-	_check(plan.stock == {&"iron": 72, &"chain": 36, &"fire": 24, &"salt": 8, &"tea": 4, &"wood": 4}, "Fener totals")
+	_check(plan.stock == {&"iron": 72, &"chain": 36, &"fire": 24, &"salt": 8, &"tea": 4, &"wood": 8, &"cloth": 4, &"rope": 4}, "Fener totals")
 	await _verify(Port.ROUTE, true, true)
 	if failures.is_empty():
 		_press_button("iron_more")
 		await _embark()
 		harbor._request_exit(raid, Combat.PLAYER_ID, Port.ROUTE)
 		await _frames(3)
-		_check(plan.raid_id != raid and harbor.state == Harbor.State.AT_SEA and plan.stock.wood == 4, "Second voyage")
+		_check(plan.raid_id != raid and harbor.state == Harbor.State.AT_SEA and plan.stock.wood == 8, "Second voyage")
 		_check(harbor.port.elapsed == 0.0 and harbor.strait.elapsed == 0.0 and requests.size() == 1, "Leaked timer or event")
 
 
@@ -116,7 +116,7 @@ func _verify(route: StringName, ship: bool, chain: bool) -> void:
 	_check(is_instance_valid(harbor.result_layer), "Missing results")
 	if not is_instance_valid(harbor.result_layer):
 		return
-	rows.append("%s | iron/salt/tea/wood 96/8/4/0 -> %d/%d/%d/%d | ship/anchor/guns 1/1/24 -> %d/%d/%d | exits %d" %
+	rows.append("%s | iron/salt/tea/wood 96/8/4/4 -> %d/%d/%d/%d | ship/anchor/guns 1/1/24 -> %d/%d/%d | exits %d" %
 		[route, stock.iron, stock.salt, stock.tea, stock.get(&"wood", 0), int(ship), int(chain), plan.guns, requests.size()])
 	_snapshot("p14-" + route)
 	await _frames(3)

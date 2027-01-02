@@ -136,9 +136,9 @@ func clear_battery(side: Aim.Broadside, target: PhysicsBody3D, point: Vector3) -
 		center += muzzle
 	var offset := point - center / count
 	var space := get_world_3d().direct_space_state
-	var ray := PhysicsRayQueryParameters3D.new()
-	ray.exclude = [_player.get_rid()]
-	ray.hit_from_inside = true
+	var ray := Shot.flight_ray(_player, selected)
+	if selected == Ammo.CHAIN:
+		point.y += RIG_AIM_M
 	for muzzle in points:
 		offset.y = point.y - muzzle.y
 		var v := _initial_velocity(offset)
@@ -149,7 +149,7 @@ func clear_battery(side: Aim.Broadside, target: PhysicsBody3D, point: Vector3) -
 			ray.to = muzzle + v * t + Vector3.DOWN * (0.5 * gravity * t * t)
 			var hit := space.intersect_ray(ray)
 			if not hit.is_empty():
-				if hit.collider != target:
+				if hit.collider != target and hit.collider != target.get_node_or_null("RigTarget"):
 					return false
 				break
 			ray.from = ray.to

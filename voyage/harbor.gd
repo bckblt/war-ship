@@ -109,6 +109,7 @@ func _queue_result(raid: int, captain: StringName, route: StringName) -> void:
 		return
 	if exit_route.is_empty():
 		exit_route = route
+		battle.repairs.close()
 		# Even when the exit signal comes first, allow lethal hits in this step.
 		_resolve.call_deferred(raid, captain)
 

@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://combat/salvage.gd" id="13_salvage"]
 [ext_resource type="Script" path="res://combat/cargo_hud.gd" id="14_cargo"]
 [ext_resource type="Script" path="res://combat/looting.gd" id="15_loot"]
+[ext_resource type="Script" path="res://combat/repairs.gd" id="16_repairs"]
 
 [sub_resource type="StyleBoxFlat" id="Style_aim"]
 content_margin_left = 18.0
@@ -86,6 +87,10 @@ script = ExtResource("13_salvage")
 [node name="Looting" type="Node" parent="."]
 process_physics_priority = 5
 script = ExtResource("15_loot")
+
+[node name="Repairs" type="Node" parent="."]
+process_physics_priority = 90
+script = ExtResource("16_repairs")
 
 [node name="CombatHUD" type="CanvasLayer" parent="."]
 layer = 5
