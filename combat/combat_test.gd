@@ -4,6 +4,7 @@ extends Node3D
 const StagedSails := preload("res://ocean_v2/sailing/staged_sail_controller.gd")
 const HullCombat := preload("res://combat/hull_combat.gd")
 const HullMeter := preload("res://combat/hull_meter.gd")
+const DeckFire := preload("res://combat/deck_fire.gd")
 const Sinking := preload("res://combat/sinking.gd")
 const Salvage := preload("res://combat/salvage.gd")
 const Looting := preload("res://combat/looting.gd")
@@ -11,7 +12,7 @@ const PLAYER_ID := &"player_corvette"
 const TARGET_ID := &"target_brig"
 const CORVETTE_INDEX := 2
 
-enum Order { OPEN_SAILS, CLOSE_SAILS, ANCHOR, STEER }
+enum Order { OPEN_SAILS, CLOSE_SAILS, ANCHOR, STEER, EXTINGUISH }
 
 @export_enum("İskele:-1", "Sancak:1") var target_side := 1
 ## Horizontal distance between hull origins at spawn.
@@ -73,14 +74,32 @@ func _ready() -> void:
 	_tags[TARGET_ID] = _tag
 	$CombatHUD/PlayerHull.hull = player_hull
 	$CombatHUD/PlayerHull.caption = "KORVET"
+	$CombatHUD/Controls.text += "       [color=#7dd6c8]1 / 2 / 3[/color]  Demir / Zincir / Yangın       [color=#ffb280]G[/color]  Söndür"
 	$Cannon.impacted.connect(combat.apply_impact)
+	combat.fire_changed.connect(_on_fire_changed)
 	combat.sunk.connect(_on_sunk)
+
+
+func _on_fire_changed(hull: HullCombat.Hull) -> void:
+	if not is_instance_valid(hull.body):
+		return
+	if hull.fire != null:
+		var effect := DeckFire.new()
+		effect.name = "DeckFire"
+		hull.body.add_child(effect)
+	else:
+		var effect := hull.body.get_node_or_null("DeckFire")
+		if effect != null:
+			hull.body.remove_child(effect)
+			effect.queue_free()
 
 
 func issue_order(ship_id: StringName, order: Order, steer := 0.0) -> bool:
 	if ship_id != PLAYER_ID or not player_hull.afloat():
 		return false
 	match order:
+		Order.EXTINGUISH:
+			return combat.extinguish(player_hull)
 		Order.OPEN_SAILS, Order.CLOSE_SAILS:
 			var sails := player.sail_controller as StagedSails
 			var before := sails.target_stage
@@ -102,6 +121,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	match code:
 		KEY_1: $Cannon.selected = HullCombat.Shot.Ammo.IRON
 		KEY_2: $Cannon.selected = HullCombat.Shot.Ammo.CHAIN
+		KEY_3: $Cannon.selected = HullCombat.Shot.Ammo.FIRE
+		KEY_G: issue_order(PLAYER_ID, Order.EXTINGUISH)
 		KEY_W: issue_order(PLAYER_ID, Order.OPEN_SAILS)
 		KEY_S: issue_order(PLAYER_ID, Order.CLOSE_SAILS)
 		KEY_X: issue_order(PLAYER_ID, Order.ANCHOR)
@@ -147,6 +168,7 @@ func _process(_delta: float) -> void:
 			continue
 		# Reserve space for rig condition before placing the tag, keeping AI intent visible.
 		tag.size.x = (310.0 if tag == _tag else 350.0) + (96.0 if tag.hull.sail_condition() < 1.0 else 0.0)
+		tag.size.y = 82.0 if tag.hull.fire != null else 52.0
 		var offset := body.global_position - player.global_position
 		tag.distance = roundi(Vector2(offset.x, offset.z).length())
 		var mast := camera.unproject_position(body.get_node("TagAnchor").global_position)

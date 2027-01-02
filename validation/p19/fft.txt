@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3070 Laptop GPU
+
+initial | stock { &"iron": 96, &"chain": 36, &"fire": 24, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"chain": 12, &"fire": 12, &"salt": 1, &"tea": 0 } | raid 0
+0.000 s | salvo IRON | iron chain fire (24, 12, 24)
+1.050 s | first contact IRON | HULL
+8.083 s | salvo CHAIN | iron chain fire (24, 0, 24)
+9.217 s | first contact CHAIN | RIG
+brig HP after iron and chain 40 | lethal tick 4
+16.167 s | salvo FIRE | iron chain fire (24, 0, 12)
+17.217 s | target_brig | ignited | HP 40
+17.217 s | first contact FIRE | HULL
+brig pending 6 | first tick still due at 19.217 s
+18.283 s | player_corvette | ignited | HP 240
+19.217 s | target_brig | burn 12 | HP 28 | player_corvette PLAYER
+19.283 s | second hit | captain pending 5 | 9.00 s remaining
+20.283 s | player_corvette | burn 12 | HP 228 | target_brig BOT
+20.667 s | player_corvette | out | HP 228
+21.217 s | target_brig | burn 12 | HP 16 | player_corvette PLAYER
+23.217 s | target_brig | burn 12 | HP 4 | player_corvette PLAYER
+25.217 s | target_brig | out | HP 0
+25.217 s | target_brig | burn 4 | HP 0 | player_corvette PLAYER
+31.267 s | captain HP 228 | losses 1 | wrecks 1
+warehouse iron chain fire (84, 24, 12)
+31.500 s | trader | ignited | HP 10
+31.500 s | pvp | ignited | HP 10
+31.500 s | expiry | ignited | HP 90
+31.500 s | direct | ignited | HP 10
+32.500 s | direct | out | HP 0
+33.500 s | trader | burn 9 | HP 1 | bot BOT
+33.500 s | pvp | out | HP 0
+33.500 s | pvp | burn 10 | HP 0 | rival PLAYER
+33.500 s | expiry | burn 12 | HP 78 | bot BOT
+35.500 s | trader | out | HP 0
+35.500 s | trader | burn 1 | HP 0 | bot BOT
+35.500 s | expiry | burn 12 | HP 66 | bot BOT
+37.500 s | expiry | burn 12 | HP 54 | bot BOT
+39.500 s | expiry | burn 12 | HP 42 | bot BOT
+39.500 s | expiry | out | HP 42
+shore bot 1 HP then 0 | PvP lethal | shooter removed | normal expiry 4 ticks | direct sink 0 ticks
+PASS P19 | 3 lockers | immutable salvos | bounded fire | G | sink | attribution | shore | expiry

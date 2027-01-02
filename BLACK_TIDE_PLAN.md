@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P19 · Yangın güllesi ve söndürme emri ekle](#p19)**
+**Aktif part [P20 · Denizde sınırlı onarımı bağla](#p20)**
 
-Tamamlanan 18/84 · Sonraki P20 · Üçüncü aşama karşılık veren düşmanlar.
+Tamamlanan 19/84 · Sonraki P21 · Üçüncü aşama karşılık veren düşmanlar.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -511,7 +511,15 @@ Yapıldı
 **Bitiş testi**  
 Yangın aralıklı hasar verir, söndürme durdurur. Üç mühimmatın tüketimi ayrı izlenir.
 
-Açık
+2 Ocak 2027 · voyage/Harbor.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+3 tuşu yangın güllesini seçiyor. G kendi gemindeki yangını söndürüyor. İlk isabet dört hasar aralığı başlatıyor. Yangın 2 saniyede bir 12 gövde hasarı veriyor. Ek isabet başına bir aralık ekleniyor. Aynı anda en çok altı aralık kalabiliyor. İlk tutuşturanın kimliği ve sıradaki hasarın zamanı değişmiyor. Devriye ikinci salvosunda yangın güllesi kullanıyor.
+
+42 m’den üç salvoda demir, zincirli ve yangın stokları ayrı ayrı 12 azaldı. Uçuşta seçim değiştirmek gülleleri etkilemedi. Brik 17,217 sn’de tutuştu. İlk hasar 19,217 sn’de geldi. Korvet’te 20,667 sn’de G ile söndürülen yangın 228 candan sonra ek hasar vermedi. Brik FFT’de 25,217 sn’de, Gerstner’de 27,217 sn’de battı. İki denemede de tek kayıp ve tek enkaz oluştu. Yerel kıyı testinde botun yangını ticaret sırasında 1 can bıraktı. Diğer oyuncu kimliğiyle başlatılan yangın ölümcül oldu.
+
+Kanıtlar validation/p19/README.md, fire.gd, gerstner.txt, fft.txt, regression.txt, dock.jpg, flight.jpg, burning.jpg, out.jpg ve report.jpg dosyalarında.
+
+Yapıldı
 
 ### P20
 
@@ -1529,3 +1537,4 @@ Açık
 | 1 Ocak 2027 | [P16](#p16) | [Harbor.tscn](voyage/Harbor.tscn) · Tüccarın kaçışı | [Önden ve arkadan takip](validation/p16/README.md), isabet, yan rüzgârla kaçış ve B’ye dönüş geçti. | P17 · Devriyenin yaklaşma ve borda kararını kur. |
 | 1 Ocak 2027 | [P17](#p17) | [Harbor.tscn](voyage/Harbor.tscn) · Devriye ve borda atışı | [İki borda ve devriye](validation/p17/README.md) denemelerinde açı, menzil, dost engeli, dolum, dönüş ve kıyı koruması geçti. | P18 · Zincirli gülle ve yelken hasarı ekle. |
 | 2 Ocak 2027 | [P18](#p18) | [Harbor.tscn](voyage/Harbor.tscn) · Zincirli gülle ve yelken hasarı | [Yelken testi](validation/p18/README.md) · FFT’de 15. saniyede sağlam 6,06 kn, hasarlı 3,67 kn, onarılmış 6,06 kn. P02–P17 tekrar geçti. | P19 · Yangın güllesi ve söndürme emri ekle. |
+| 2 Ocak 2027 | [P19](#p19) | [Harbor.tscn](voyage/Harbor.tscn) · Yangın güllesi ve söndürme | [İki eşzamanlı yangın](validation/p19/README.md) · Üç stoktan 12’şer gülle harcandı. G sonrası Korvet 228 canda kaldı. Brik tek enkaz bıraktı. P02–P18 tekrar geçti. | P20 · Denizde sınırlı onarımı bağla. |

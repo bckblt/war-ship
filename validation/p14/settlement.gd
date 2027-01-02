@@ -43,7 +43,7 @@ func _port_run() -> void:
 	_check(salvage.used() == 4 and not wreck.crates.has(manifest.keys()[0]), "Wood not transferred")
 	_check(scene.get_node("Cannon").ammunition == 12, "Two salvos required")
 	await _frames(1618)
-	_check(plan.stock == {&"iron": 72, &"chain": 36, &"salt": 8, &"tea": 4, &"wood": 4}, "Fener totals")
+	_check(plan.stock == {&"iron": 72, &"chain": 36, &"fire": 24, &"salt": 8, &"tea": 4, &"wood": 4}, "Fener totals")
 	await _verify(Port.ROUTE, true, true)
 	if failures.is_empty():
 		_press_button("iron_more")
@@ -107,7 +107,7 @@ func _fatal_hit(_raid: int, _captain: StringName, _route: StringName) -> void:
 func _verify(route: StringName, ship: bool, chain: bool) -> void:
 	_check(harbor.state == Harbor.State.RESOLVED and harbor.exit_route == route, "Route")
 	_check(plan.ship_owned == ship and plan.guns == (24 if ship else 0) and plan.anchor_owned == chain, "Equipment")
-	_check(scene.player_hull.cargo.is_empty() and scene.get_node("Cannon").ammunition == 0 and scene.get_node("Cannon").chain_ammunition == 0, "Dual ownership")
+	_check(scene.player_hull.cargo.is_empty() and scene.get_node("Cannon").total_rounds() == 0, "Dual ownership")
 	var stock := plan.stock.duplicate()
 	port.exit_requested.emit(raid, Combat.PLAYER_ID, Port.ROUTE)
 	lane.exit_requested.emit(raid, Combat.PLAYER_ID, Strait.ROUTE)

@@ -42,7 +42,9 @@ func setup(world: Battle) -> void:
 	cannon = Cannon.new()
 	cannon.name = "PatrolCannon"
 	battle.add_child(cannon)
+	cannon.ammunition = 60
 	cannon.chain_ammunition = 0
+	cannon.fire_ammunition = 12
 	cannon.setup(ship)
 	cannon.impacted.connect(battle.combat.apply_impact)
 	battle.get_node("CombatHUD/ShotFeedback").watch(cannon)
@@ -53,7 +55,7 @@ func _physics_process(delta: float) -> void:
 		set_physics_process(false)
 		return
 	var here := Helm.xz(ship.global_position)
-	var retreat := hull.heavy_damage() or cannon.ammunition == 0
+	var retreat := hull.heavy_damage() or cannon.total_rounds() == 0
 	if battle.player_hull.afloat() and not retreat:
 		var enemy := Helm.xz(battle.player.global_position)
 		var limit := lose_m if tracking else sight_m
@@ -86,6 +88,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _engage(offset: Vector2, delta: float) -> void:
+	# Open with iron, then spend one incendiary broadside before returning to iron.
+	var use_fire := cannon.fire_ammunition > 0 and cannon.ammunition < 60
+	cannon.selected = Cannon.Ammo.FIRE if use_fire else Cannon.Ammo.IRON
 	var forward := Helm.bow_of(ship)
 	var bow := Vector3(forward.x, 0, forward.y)
 	var line := Vector3(offset.x, 0, offset.y)

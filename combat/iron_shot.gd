@@ -2,7 +2,7 @@ extends MeshInstance3D
 ## One analytic ballistic path in world space. Only its first contact is reported.
 
 enum Kind { HULL, WATER, OBSTACLE, RIG }
-enum Ammo { IRON, CHAIN }
+enum Ammo { IRON, CHAIN, FIRE }
 
 class Impact:
 	var shot_id: int

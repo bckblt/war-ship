@@ -43,7 +43,7 @@ func _aim_color() -> Color:
 		return INVALID
 	if _cannon.salvo_size(aim.side) > 0:
 		return ACTIVE
-	return Color("#ffd382") if _cannon.ammunition > 0 else INVALID
+	return Color("#ffd382") if _cannon.available() > 0 else INVALID
 
 
 func _message() -> String:
@@ -58,7 +58,7 @@ func _message() -> String:
 		action = "Menzil dışında"
 	elif _remaining > 0.0 and aim.side == _confirmed:
 		action = "%d top ateşlendi" % _fired_count
-	elif _cannon.ammunition == 0:
+	elif _cannon.available() == 0:
 		action = "Gülle yok"
 	elif not _cannon.battery(aim.side).is_ready():
 		action = "Borda doluyor"

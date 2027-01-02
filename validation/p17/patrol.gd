@@ -47,20 +47,21 @@ func _salvo(side: int, balls: Array) -> void:
 	var angle := rad_to_deg(Helm.bow_of(guard.ship).angle_to(_offset()))
 	var bank := gun.battery(side)
 	print("fire %.2f s | %s | bearing %.2f | %.2f m | %d balls | reload %.2f | stock %d" % [
-		(tick - began) / 60.0, SideId.find_key(side), angle, _offset().length(), balls.size(), bank.remaining, gun.ammunition])
+		(tick - began) / 60.0, SideId.find_key(side), angle, _offset().length(), balls.size(), bank.remaining, gun.total_rounds()])
 	_check(absf(angle - side * 90) <= 25.001 and _offset().length() <= 60.001 and _offset().length() >= 6, "Arc/range")
 	_check(scene.player.global_position.is_finite() and guard.tracking and not guard.hull.heavy_damage(), "Invalid target")
 	_check(tick - sent_at.get(side, -1000) >= 480 and is_equal_approx(bank.remaining, 8.0), "Reload")
 	_check(balls.size() == 12 and balls[0].shooter_id == Patrol.ID, "Wrong battery")
 	sent_at[side] = tick
+	_check(balls[0].ammo == (Shot.Ammo.FIRE if events.size() == 1 else Shot.Ammo.IRON), "Patrol ammunition order")
 	events.append(side)
-	_check(gun.ammunition == 72 - events.size() * 12, "Stock")
+	_check(gun.total_rounds() == 72 - events.size() * 12, "Stock")
 
 
 func _record(label: String) -> void:
 	print("%s | %s | range %.2f | zone %.2f | shots %d | ammo %d | HP %d" % [
 		label, Action.keys()[guard.state], _offset().length(), guard.center.distance_to(Helm.xz(scene.player.global_position)),
-		events.size(), gun.ammunition, scene.player_hull.health])
+		events.size(), gun.total_rounds(), scene.player_hull.health])
 
 
 func _front() -> void:
@@ -107,7 +108,7 @@ func _sides() -> void:
 	scene.target.global_position = guard.ship.global_position + Vector3.LEFT * 24
 	await _frames(30)
 	_record("friendly")
-	_check(guard.state == Action.BLOCKED and gun.ammunition == 72, "Friendly fire")
+	_check(guard.state == Action.BLOCKED and gun.total_rounds() == 72, "Friendly fire")
 	_snapshot("p17-friend")
 	await _frames(5)
 	var block := StaticBody3D.new()
@@ -126,7 +127,7 @@ func _sides() -> void:
 	await _frames(6)
 	_check(events == [SideId.PORT], "Port")
 	await _frames(100)
-	# Two full batteries can sink a stationary Corvette. Begin trading before the second.
+	# Start the shore action before the second, incendiary broadside.
 	port.trading = true
 	_at(Vector2.RIGHT * 48)
 	await _frames(6)
@@ -145,6 +146,8 @@ func _sides() -> void:
 	await _frames(110)
 	_record("shore")
 	_check(scene.player_hull.health == 1, "Shore protection")
+	_check(scene.player_hull.fire != null, "Patrol failed to ignite target")
+	_tap(KEY_G)
 	port.trading = false
 	guard.hull.health = 72
 	_at(Vector2.RIGHT * 48)

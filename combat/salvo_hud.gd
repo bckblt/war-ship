@@ -24,15 +24,23 @@ func _draw() -> void:
 	for x in [mid - 62, mid + 62]:
 		draw_line(Vector2(x, 10), Vector2(x, size.y - 10), TRACK, 1.0)
 	var chain := _cannon.selected == Cannon.Ammo.CHAIN
+	var fire := _cannon.selected == Cannon.Ammo.FIRE
 	var tint := Color("#92ccff") if chain else GOLD
+	if fire:
+		tint = Color("#ff915e")
 	if _cannon.available() <= 0:
 		tint = EMPTY
 	var font := get_theme_default_font()
-	draw_string(font, Vector2(mid - 61, 21), "2  ZİNCİR" if chain else "1  DEMİR", HORIZONTAL_ALIGNMENT_CENTER, 122, 13, TEXT)
+	var label: String = ["1  DEMİR", "2  ZİNCİR", "3  YANGIN"][_cannon.selected]
+	draw_string(font, Vector2(mid - 61, 21), label, HORIZONTAL_ALIGNMENT_CENTER, 122, 13, TEXT)
 	var amount := str(_cannon.available())
 	var width := font.get_string_size(amount, HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x
 	var start := mid - (width + 31.0) * 0.5
-	if chain:
+	if fire:
+		draw_circle(Vector2(start + 11, 43), 9, tint, true, -1, true)
+		draw_colored_polygon(PackedVector2Array([Vector2(start + 2, 43), Vector2(start + 14, 27), Vector2(start + 20, 43)]), tint)
+		draw_circle(Vector2(start + 11, 45), 5, GOLD, true, -1, true)
+	elif chain:
 		draw_line(Vector2(start + 5, 42), Vector2(start + 21, 42), tint, 2.5)
 		for x in [5, 21]:
 			draw_circle(Vector2(start + x, 42), 5.0, tint, true, -1.0, true)

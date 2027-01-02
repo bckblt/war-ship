@@ -4,12 +4,13 @@ extends RefCounted
 const Battle := preload("res://combat/combat_test.gd")
 enum Mode { PVE, PVPVE }
 const MAGAZINE := 72
+const ROUNDS := [&"iron", &"chain", &"fire"]
 const SPACE := {&"salt": 1, &"tea": 2}
-const STEP := {&"iron": 12, &"chain": 12, &"salt": 1, &"tea": 1}
-const EMPTY := {&"iron": 0, &"chain": 0, &"salt": 0, &"tea": 0}
+const STEP := {&"iron": 12, &"chain": 12, &"fire": 12, &"salt": 1, &"tea": 1}
+const EMPTY := {&"iron": 0, &"chain": 0, &"fire": 0, &"salt": 0, &"tea": 0}
 
-var stock := {&"iron": 96, &"chain": 36, &"salt": 8, &"tea": 4}
-var draft := {&"iron": 36, &"chain": 12, &"salt": 1, &"tea": 0}
+var stock := {&"iron": 96, &"chain": 36, &"fire": 24, &"salt": 8, &"tea": 4}
+var draft := {&"iron": 36, &"chain": 12, &"fire": 12, &"salt": 1, &"tea": 0}
 var mode := Mode.PVE
 var raid_id := 0
 var anchor_owned := true
@@ -35,9 +36,13 @@ func cancel() -> void:
 func adjust(kind: StringName, direction: int) -> void:
 	if raid_id != 0 or not STEP.has(kind):
 		return
-	var maximum: int = mini(stock[kind], MAGAZINE) if kind in [&"iron", &"chain"] else stock[kind]
+	var maximum: int = mini(stock[kind], MAGAZINE) if kind in ROUNDS else stock[kind]
 	maximum -= maximum % STEP[kind]
 	draft[kind] = clampi(draft[kind] + direction * STEP[kind], 0, maximum)
+
+
+func rounds() -> int:
+	return draft.iron + draft.chain + draft.fire
 
 
 func used() -> int:
@@ -60,7 +65,7 @@ func problem() -> String:
 		var count = draft.get(kind)
 		if typeof(count) != TYPE_INT or count < 0 or count > stock[kind] or count % STEP[kind] != 0:
 			return "Seçilen miktar geçersiz. Depoyu kontrol et."
-	if draft.iron + draft.chain > MAGAZINE:
+	if rounds() > MAGAZINE:
 		return "Cephanelik kapasitesi aşıldı."
 	if used() > capacity:
 		return "Ambar kapasitesi aşıldı. %d yer boşalt." % (used() - capacity)
@@ -93,8 +98,9 @@ func embark(battle: Battle) -> bool:
 			hold.captain.cargo[id] = {"kind": kind, "units": 1, "space": SPACE[kind]}
 	cannon.ammunition = draft.iron
 	cannon.chain_ammunition = draft.chain
-	if draft.iron == 0 and draft.chain > 0:
-		cannon.selected = Battle.HullCombat.Shot.Ammo.CHAIN
+	cannon.fire_ammunition = draft.fire
+	if draft.iron == 0 and rounds() > 0:
+		cannon.selected = Battle.HullCombat.Shot.Ammo.CHAIN if draft.chain > 0 else Battle.HullCombat.Shot.Ammo.FIRE
 	for kind in STEP:
 		stock[kind] -= draft[kind]
 	draft = EMPTY.duplicate()
@@ -113,6 +119,7 @@ func settle(battle: Battle) -> void:
 	if ship_owned:
 		stock.iron += cannon.ammunition
 		stock.chain += cannon.chain_ammunition
+		stock.fire += cannon.fire_ammunition
 		for crate in battle.player_hull.cargo.values():
 			stock[crate.kind] = stock.get(crate.kind, 0) + crate.units
 		battle.player_hull.cargo.clear()
@@ -122,6 +129,7 @@ func settle(battle: Battle) -> void:
 		guns = 0
 	cannon.ammunition = 0
 	cannon.chain_ammunition = 0
+	cannon.fire_ammunition = 0
 
 
 func return_to_dock() -> void:

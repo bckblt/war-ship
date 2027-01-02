@@ -113,7 +113,7 @@ func _danger(here: Vector2, delta: float) -> bool:
 	var away := here - Helm.xz(_battle.player.global_position)
 	var distance := away.length()
 	var gun := _battle.get_node("Cannon")
-	if distance <= danger_m and (gun.ammunition > 0 or gun.chain_ammunition > 0):
+	if distance <= danger_m and gun.total_rounds() > 0:
 		_flee()
 	if not fleeing:
 		return false

@@ -20,6 +20,7 @@ func _run() -> void:
 
 func _salvos() -> void:
 	await _open_dock()
+	_press_button("fire_less")
 	_check(plan.stock.chain == 36 and plan.draft.chain == 12, "Chain stock")
 	_press_button("chain_more")
 	_press_button("iron_more")

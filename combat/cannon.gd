@@ -30,6 +30,7 @@ const Ammo := Shot.Ammo
 const RIG_AIM_M := 15.0
 var selected := Ammo.IRON
 @export_range(0, 9999, 1) var chain_ammunition := 12
+@export_range(0, 9999, 1) var fire_ammunition := 12
 @export_range(0, 9999, 1) var ammunition := 72
 @export_range(0.1, 60.0, 0.1, "suffix:s") var reload_seconds := 8.0
 @export_range(1.0, 200.0, 0.5, "suffix:m/s") var muzzle_speed := 32.0
@@ -68,7 +69,15 @@ func battery(side: Aim.Broadside) -> Battery:
 
 
 func available() -> int:
-	return chain_ammunition if selected == Ammo.CHAIN else ammunition
+	match selected:
+		Ammo.IRON: return ammunition
+		Ammo.CHAIN: return chain_ammunition
+		Ammo.FIRE: return fire_ammunition
+	return 0
+
+
+func total_rounds() -> int:
+	return ammunition + chain_ammunition + fire_ammunition
 
 
 func salvo_size(side: Aim.Broadside) -> int:
@@ -88,6 +97,8 @@ func fire(ship_id: StringName, side: Aim.Broadside, aim_point: Vector3) -> void:
 	if ammo == Ammo.CHAIN:
 		chain_ammunition -= count
 		aim_point.y += RIG_AIM_M
+	elif ammo == Ammo.FIRE:
+		fire_ammunition -= count
 	else:
 		ammunition -= count
 	bank.remaining = reload_seconds
