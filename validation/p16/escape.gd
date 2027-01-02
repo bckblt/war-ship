@@ -36,11 +36,13 @@ func _run() -> void:
 		_button(center, MOUSE_BUTTON_WHEEL_DOWN, false)
 	var cannon := scene.get_node("Cannon")
 	cannon.ammunition = 0
+	cannon.chain_ammunition = 0
 	_approach(Helm.bow_of(boat), 48.0)
 	await _frames(12)
 	_log("empty")
 	_check(not pilot.fleeing, "No loaded guns")
 	cannon.ammunition = 36
+	cannon.chain_ammunition = 12
 	await _frames(3)
 	_log("bow")
 	_check(pilot.fleeing and pilot.escape_course.dot(-Helm.bow_of(boat)) > 0.0, "Bow threat")

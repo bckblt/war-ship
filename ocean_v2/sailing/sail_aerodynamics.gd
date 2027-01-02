@@ -5,6 +5,7 @@ const StagedSails := preload("res://ocean_v2/sailing/staged_sail_controller.gd")
 const LOW_SPEED_FADE_END_M_S := 3.0
 
 @export var apparent_wind: WindSampler
+var last_extra_drive_n := 0.0
 @onready var _ship := get_parent() as BaseShip
 
 
@@ -25,6 +26,7 @@ static func force_coefficient(sail: SailDef, trim_rad: float, unit_flow: Vector3
 
 
 func _physics_process(_delta: float) -> void:
+	last_extra_drive_n = 0.0
 	_ship.last_sail_force = Vector3.ZERO
 	_ship.last_sail_yaw_torque = 0.0
 	_ship.last_wind_speed = apparent_wind.true_wind_velocity_m_s.length()
@@ -34,7 +36,9 @@ func _physics_process(_delta: float) -> void:
 	var ship_to_world := _ship.global_basis.orthonormalized()
 	var com_offset := _ship.global_basis * _ship.center_of_mass
 	var profile := _ship.physics_config
-	var air_density := profile.air_density
+	# Pressure drives both forces. Scale it once, before the main/assist split.
+	var condition := _ship.modifiers.sail_condition() if _ship.modifiers != null else profile.sail_condition
+	var air_density := profile.air_density * condition
 	var gain := 1.0
 	var extra_drive_gain := 0.0
 	var forward := (ship_to_world * ShipAxes.FORWARD).slide(Vector3.UP).normalized()
@@ -64,6 +68,7 @@ func _physics_process(_delta: float) -> void:
 		if extra_drive_gain > 0.0 and first_group.has(sail.id):
 			var drive := maxf(world_coefficient.dot(forward), 0.0)
 			extra_drive_n += drive * area * minf(q, wind_pressure) * extra_drive_gain
+	last_extra_drive_n = extra_drive_n
 	if extra_drive_n > 0.0:
 		var extra_force := forward * extra_drive_n
 		_ship.apply_central_force(extra_force)

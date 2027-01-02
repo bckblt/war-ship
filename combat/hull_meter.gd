@@ -42,8 +42,13 @@ func _draw() -> void:
 	var font := get_theme_default_font()
 	var pos := Vector2(14, 24)
 	var width := size.x - 28.0
-	draw_string(font, pos, title, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, tint)
 	var amount := "%d / %d" % [hull.health, hull.maximum]
+	var rig := hull.sail_condition()
+	if rig < 1.0:
+		if distance < 0 and hull.heavy_damage():
+			title = caption + " · AĞIR"
+		draw_string(font, pos, "YELKEN %%%d" % roundi(rig * 100), HORIZONTAL_ALIGNMENT_RIGHT, width - 92, 14, Color("#92ccff"))
+	draw_string(font, pos, title, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, tint)
 	draw_string(font, pos, amount, HORIZONTAL_ALIGNMENT_RIGHT, width, 16, TEXT)
 	var bar := Rect2(14, 34, width, 6)
 	draw_rect(bar, Color("#324752"))

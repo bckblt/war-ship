@@ -104,10 +104,11 @@ func _check_cargo() -> void:
 	_state("double click")
 	print("encounters ", raids, " | rounds ", cannon.ammunition, " | hold ", salvage.used(), "/", salvage.capacity, " | ", scene.player_hull.cargo)
 	_check(raids == 1 and plan.draft == Manifest.EMPTY and current == plan.stock, "Repeat launch")
-	_check(plan.stock == {&"iron": 60, &"salt": 7, &"tea": 3}, "Warehouse mismatch")
+	_check(plan.stock == {&"iron": 60, &"chain": 36, &"salt": 7, &"tea": 3}, "Warehouse mismatch")
 	_check(cannon.ammunition == 36 and salvage.used() == 3 and scene.player_hull.cargo.size() == 2, "Wrong ship inventory")
 	var totals := plan.stock.duplicate()
 	totals.iron += cannon.ammunition
+	totals.chain += cannon.chain_ammunition
 	for crate in scene.player_hull.cargo.values():
 		totals[crate.kind] += crate.units
 	_check(totals == initial, "Conservation")

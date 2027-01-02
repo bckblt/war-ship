@@ -1,8 +1,8 @@
 extends "res://voyage/panel.gd"
 
 const Manifest := preload("res://voyage/manifest.gd")
-const ITEMS := {&"iron": "Demir gülle", &"salt": "Tuz", &"tea": "Çay"}
-const TIPS := {&"iron": "12’li takım", &"salt": "Sandık başına 1 yer", &"tea": "Sandık başına 2 yer"}
+const ITEMS := {&"iron": "Demir gülle", &"chain": "Zincirli gülle", &"salt": "Tuz", &"tea": "Çay"}
+const TIPS := {&"iron": "12’li takım", &"chain": "Yelken hasarı", &"salt": "Sandık başına 1 yer", &"tea": "Sandık başına 2 yer"}
 
 signal depart
 var plan: Manifest
@@ -16,7 +16,7 @@ func setup(manifest: Manifest) -> void:
 	camera.look_at(Vector3(-1, 13, 1.5))
 	var row := 0
 	for kind in ITEMS:
-		var y := 343 + row * 108
+		var y := 332 + row * 80
 		_button(kind + "_less", "−", Rect2(1510, y, 54, 54), _change.bind(kind, -1))
 		_button(kind + "_more", "+", Rect2(1696, y, 54, 54), _change.bind(kind, 1))
 		row += 1
@@ -55,7 +55,7 @@ func refresh(note := "") -> void:
 	for kind in ITEMS:
 		get_node(kind + "_less").disabled = plan.draft[kind] == 0
 		get_node(kind + "_more").disabled = not plan.ship_owned or plan.draft[kind] + Manifest.STEP[kind] > plan.stock[kind] or (
-			kind == &"iron" and plan.draft.iron >= Manifest.MAGAZINE)
+			kind in [&"iron", &"chain"] and plan.draft.iron + plan.draft.chain >= Manifest.MAGAZINE)
 	$Launch.disabled = not plan.problem().is_empty()
 	queue_redraw()
 
@@ -88,18 +88,18 @@ func _draw() -> void:
 	_text(1094, 301, "GÜVENLİ DEPO", 18, MUTED)
 	_text(1365, 301, "STOK", 18, MUTED, 116)
 	_text(1510, 301, "GEMİYE AYRILAN", 18, GOLD, 240)
-	var y := 370
+	var y := 359
 	for kind in ITEMS:
-		draw_line(Vector2(1094, y - 51), Vector2(1750, y - 51), EDGE, 1)
+		draw_line(Vector2(1094, y - 40), Vector2(1750, y - 40), EDGE, 1)
 		_icon(kind, Vector2(1120, y))
 		_text(1169, y - 2, ITEMS[kind], 24, WHITE)
 		_text(1169, y + 26, TIPS[kind], 17, MUTED)
 		_text(1365, y + 8, str(plan.stock[kind]), 24, MUTED, 116)
 		_text(1564, y + 10, str(plan.draft[kind]), 28, GOLD if plan.draft[kind] else MUTED, 132)
-		y += 108
+		y += 80
 	draw_line(Vector2(1094, 643), Vector2(1750, 643), EDGE, 1)
 	_gauge(1094, "Ambar", plan.used(), plan.capacity, "yer")
-	_gauge(1440, "Cephanelik", plan.draft.iron, Manifest.MAGAZINE, "gülle")
+	_gauge(1440, "Cephanelik", plan.draft.iron + plan.draft.chain, Manifest.MAGAZINE, "gülle")
 	var error := plan.problem()
 	var hint := message if message else "Bu seferde Korvet ve seçtiğin yük risk altında."
 	_text(1094, 811, error if error else hint, 21, ALERT if error else MUTED)
@@ -136,7 +136,12 @@ func _chart() -> void:
 
 
 func _icon(kind: StringName, p: Vector2) -> void:
-	if kind == &"iron":
+	if kind == &"chain":
+		draw_line(p + Vector2(-14, 7), p + Vector2(14, -7), MINT, 4)
+		for end in [p + Vector2(-14, 7), p + Vector2(14, -7)]:
+			draw_circle(end, 9, MINT, true, -1, true)
+			draw_circle(end, 5, INK, true, -1, true)
+	elif kind == &"iron":
 		for d in [Vector2(-11, 8), Vector2(11, 8), Vector2(0, -11)]:
 			draw_circle(p + d, 10, GOLD, true, -1, true)
 			draw_circle(p + d - Vector2(3, 3), 3, WHITE)

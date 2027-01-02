@@ -1,8 +1,8 @@
 # Black Tide | 84 partlık geliştirme planı
 
-**Aktif part [P18 · Zincirli gülle ve yelken hasarı ekle](#p18)**
+**Aktif part [P19 · Yangın güllesi ve söndürme emri ekle](#p19)**
 
-Tamamlanan 17/84 · Sonraki P19 · Üçüncü aşama karşılık veren düşmanlar.
+Tamamlanan 18/84 · Sonraki P20 · Üçüncü aşama karşılık veren düşmanlar.
 
 [Oyun tasarımı](BLACK_TIDE_DESIGN.md) · [Kurulum](KURULUM.md) · [War Ship — Godot 4](https://notebooklm.google.com/notebook/b3c773f3-6b1b-4a0e-b0d4-5e97aa615916)
 
@@ -488,7 +488,15 @@ Kaçan geminin hızını düşürmek için zincirli gülle ekle. Hasar, gövde c
 **Bitiş testi**  
 Aynı rüzgârda hasarlı geminin çekişi düşer. İlk kademe ek itişi hasarı geçersiz kılmaz.
 
-Açık
+2 Ocak 2027 · voyage/Harbor.tscn ve main.tscn · Godot 4.7.2 · Jolt 60 Hz · Vulkan FFT ve ekransız Gerstner
+
+1 tuşu demir, 2 tuşu zincirli gülleyi seçiyor. İki stok ayrı tutuluyor ve aynı 72 güllelik cephaneliği paylaşıyor. Yelken isabeti kondisyonu 5 yüzde puanı düşürüyor. Atış kimliği ikinci hasarı önlüyor. HUD kalan kondisyonu gösteriyor. 42 m’den Brik’e 10/12, F1 Uskuna’ya 8/12 yelken isabetinde kondisyon %50 ve %60 oldu. Gövde canları 160 ve 100 kaldı.
+
+10 m/s rüzgârda F3 Korvet’in 15. saniyedeki hızı sağlam, %40 kondisyonlu ve testte onarılmış durumda sırasıyla FFT’de 6,06 / 3,67 / 6,06 kn, Gerstner’de 6,00 / 3,63 / 6,00 kn oldu. Gövde 240 kaldı. Sabit hızda ana itiş ve kalkış desteği ayrı ayrı %40’a indi. P02 hız kaydı birebir korundu. P03–P17 tekrar geçti.
+
+Kanıtlar validation/p18/README.md, chain_shot.gd, gerstner.txt, fft.txt, regression.txt ve load.jpg, flight.jpg, rig.jpg, report.jpg dosyalarında.
+
+Yapıldı
 
 ### P19
 
@@ -1520,3 +1528,4 @@ Açık
 | 1 Ocak 2027 | [P15](#p15) | [Harbor.tscn](voyage/Harbor.tscn) · Tüccar seyri | [İki yönde iki nokta](validation/p15/README.md) 61,25–61,93 saniyede geçildi. Tuşlar Korvet’te kaldı. P03–P14 geçti. | P16 · Tüccara tehdit algısı ve kaçış ekle. |
 | 1 Ocak 2027 | [P16](#p16) | [Harbor.tscn](voyage/Harbor.tscn) · Tüccarın kaçışı | [Önden ve arkadan takip](validation/p16/README.md), isabet, yan rüzgârla kaçış ve B’ye dönüş geçti. | P17 · Devriyenin yaklaşma ve borda kararını kur. |
 | 1 Ocak 2027 | [P17](#p17) | [Harbor.tscn](voyage/Harbor.tscn) · Devriye ve borda atışı | [İki borda ve devriye](validation/p17/README.md) denemelerinde açı, menzil, dost engeli, dolum, dönüş ve kıyı koruması geçti. | P18 · Zincirli gülle ve yelken hasarı ekle. |
+| 2 Ocak 2027 | [P18](#p18) | [Harbor.tscn](voyage/Harbor.tscn) · Zincirli gülle ve yelken hasarı | [Yelken testi](validation/p18/README.md) · FFT’de 15. saniyede sağlam 6,06 kn, hasarlı 3,67 kn, onarılmış 6,06 kn. P02–P17 tekrar geçti. | P19 · Yangın güllesi ve söndürme emri ekle. |

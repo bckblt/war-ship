@@ -25,7 +25,11 @@ signal salvo_fired(side: Aim.Broadside, shots: Array[Shot])
 signal fired(shot: Shot)
 signal impacted(hit: Shot.Impact)
 
-## Shared iron shot locker. Each gun consumes exactly one round.
+## Shared lockers, independent reloads. Capture the selection before the first signal.
+const Ammo := Shot.Ammo
+const RIG_AIM_M := 15.0
+var selected := Ammo.IRON
+@export_range(0, 9999, 1) var chain_ammunition := 12
 @export_range(0, 9999, 1) var ammunition := 72
 @export_range(0.1, 60.0, 0.1, "suffix:s") var reload_seconds := 8.0
 @export_range(1.0, 200.0, 0.5, "suffix:m/s") var muzzle_speed := 32.0
@@ -63,11 +67,15 @@ func battery(side: Aim.Broadside) -> Battery:
 	return null
 
 
+func available() -> int:
+	return chain_ammunition if selected == Ammo.CHAIN else ammunition
+
+
 func salvo_size(side: Aim.Broadside) -> int:
 	var bank := battery(side)
 	if not is_instance_valid(_player) or not _player.has_meta(&"combat_id") or bank == null or not bank.is_ready():
 		return 0
-	return clampi(ammunition, 0, bank.guns.size())
+	return clampi(available(), 0, bank.guns.size())
 
 
 func fire(ship_id: StringName, side: Aim.Broadside, aim_point: Vector3) -> void:
@@ -76,7 +84,12 @@ func fire(ship_id: StringName, side: Aim.Broadside, aim_point: Vector3) -> void:
 		return
 	# Commit the entire order before the first shot can notify any listeners.
 	var bank := battery(side)
-	ammunition -= count
+	var ammo := selected
+	if ammo == Ammo.CHAIN:
+		chain_ammunition -= count
+		aim_point.y += RIG_AIM_M
+	else:
+		ammunition -= count
 	bank.remaining = reload_seconds
 
 	var muzzles := _muzzles(bank, count)
@@ -90,7 +103,7 @@ func fire(ship_id: StringName, side: Aim.Broadside, aim_point: Vector3) -> void:
 	for muzzle in muzzles:
 		var offset := aim_point - center
 		offset.y = aim_point.y - muzzle.y
-		shots.append(_launch(muzzle, offset))
+		shots.append(_launch(muzzle, offset, ammo))
 	salvo_fired.emit(side, shots)
 
 
@@ -132,10 +145,10 @@ func clear_battery(side: Aim.Broadside, target: PhysicsBody3D, point: Vector3) -
 	return true
 
 
-func _launch(muzzle: Vector3, offset: Vector3) -> Shot:
+func _launch(muzzle: Vector3, offset: Vector3, ammo: Ammo) -> Shot:
 	var shot := BALL.instantiate() as Shot
 	add_child(shot)
-	shot.launch(_player, muzzle, _initial_velocity(offset), gravity, lifetime, _surface_height)
+	shot.launch(_player, muzzle, _initial_velocity(offset), gravity, lifetime, _surface_height, ammo)
 	shot.impacted.connect(impacted.emit, CONNECT_ONE_SHOT)
 	fired.emit(shot)
 	return shot

@@ -54,6 +54,12 @@ func set_condition(sails: float, hull: float) -> bool:
 		changed.emit()
 	return true
 
+func sail_condition() -> float:
+	return _sail_condition
+
+func set_sail_condition(condition: float) -> bool:
+	return set_condition(condition, _hull_health)
+
 func hull_response() -> float:
 	if _hull_health >= _base.hull_critical_threshold:
 		return 1.0

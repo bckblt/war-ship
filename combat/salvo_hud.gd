@@ -23,14 +23,22 @@ func _draw() -> void:
 	_draw_bank(Aim.Broadside.STARBOARD, "SANCAK", mid + 80.0, mid - 98.0)
 	for x in [mid - 62, mid + 62]:
 		draw_line(Vector2(x, 10), Vector2(x, size.y - 10), TRACK, 1.0)
-	var tint := GOLD if _cannon.ammunition > 0 else EMPTY
+	var chain := _cannon.selected == Cannon.Ammo.CHAIN
+	var tint := Color("#92ccff") if chain else GOLD
+	if _cannon.available() <= 0:
+		tint = EMPTY
 	var font := get_theme_default_font()
-	draw_string(font, Vector2(mid - 61, 21), "GÜLLE", HORIZONTAL_ALIGNMENT_CENTER, 122, 13, TEXT)
-	var amount := str(_cannon.ammunition)
+	draw_string(font, Vector2(mid - 61, 21), "2  ZİNCİR" if chain else "1  DEMİR", HORIZONTAL_ALIGNMENT_CENTER, 122, 13, TEXT)
+	var amount := str(_cannon.available())
 	var width := font.get_string_size(amount, HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x
 	var start := mid - (width + 31.0) * 0.5
-	for p in [Vector2(6, 46), Vector2(17, 46), Vector2(11.5, 36)]:
-		draw_circle(p + Vector2(start, 0), 4.7, tint, true, -1.0, true)
+	if chain:
+		draw_line(Vector2(start + 5, 42), Vector2(start + 21, 42), tint, 2.5)
+		for x in [5, 21]:
+			draw_circle(Vector2(start + x, 42), 5.0, tint, true, -1.0, true)
+	else:
+		for p in [Vector2(6, 46), Vector2(17, 46), Vector2(11.5, 36)]:
+			draw_circle(p + Vector2(start, 0), 4.7, tint, true, -1.0, true)
 	draw_string(font, Vector2(start + 31, 50), amount, HORIZONTAL_ALIGNMENT_LEFT, -1, 23, tint)
 
 

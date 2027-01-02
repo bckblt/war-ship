@@ -1,12 +1,14 @@
 extends MeshInstance3D
 ## One analytic ballistic path in world space. Only its first contact is reported.
 
-enum Kind { HULL, WATER, OBSTACLE }
+enum Kind { HULL, WATER, OBSTACLE, RIG }
+enum Ammo { IRON, CHAIN }
 
 class Impact:
 	var shot_id: int
 	var shooter_id: StringName
 	var kind: Kind
+	var ammo := Ammo.IRON
 	var position: Vector3
 	var target_id: StringName
 
@@ -17,6 +19,7 @@ const WATER_STEP_M := 0.25
 const REFINEMENTS := 12
 
 var shooter_id: StringName
+var ammo := Ammo.IRON
 var start: Vector3
 var velocity: Vector3
 var age := 0.0
@@ -27,9 +30,16 @@ var _ray := PhysicsRayQueryParameters3D.new()
 
 
 func launch(shooter: CollisionObject3D, muzzle: Vector3, initial_velocity: Vector3,
-		gravity: float, lifetime: float, surface_height: Callable) -> void:
+		gravity: float, lifetime: float, surface_height: Callable, load_type := Ammo.IRON) -> void:
 	shooter_id = shooter.get_meta(&"combat_id")
-	_ray.exclude = [shooter.get_rid()]
+	ammo = load_type
+	var exclusions: Array[RID] = [shooter.get_rid()]
+	if ammo == Ammo.CHAIN:
+		_ray.collide_with_areas = true
+		var own_rig := shooter.get_node_or_null("RigTarget") as Area3D
+		if own_rig != null:
+			exclusions.append(own_rig.get_rid())
+	_ray.exclude = exclusions
 	_ray.hit_from_inside = true
 	start = muzzle
 	global_position = start
@@ -58,7 +68,8 @@ func _physics_process(delta: float) -> void:
 	elif not solid.is_empty():
 		var body: CollisionObject3D = solid.collider
 		var target_id: StringName = body.get_meta(&"combat_id", &"")
-		_finish(Kind.HULL if not target_id.is_empty() else Kind.OBSTACLE, end, target_id)
+		var kind := Kind.RIG if body is Area3D else Kind.HULL
+		_finish(kind if not target_id.is_empty() else Kind.OBSTACLE, end, target_id)
 	elif age >= _lifetime:
 		queue_free()
 	else:
@@ -95,6 +106,7 @@ func _finish(kind: Kind, point: Vector3, target_id: StringName = &"") -> void:
 	hit.shot_id = get_instance_id()
 	hit.shooter_id = shooter_id
 	hit.kind = kind
+	hit.ammo = ammo
 	hit.position = point
 	hit.target_id = target_id
 	queue_free()

@@ -100,6 +100,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	var code := key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode
 	match code:
+		KEY_1: $Cannon.selected = HullCombat.Shot.Ammo.IRON
+		KEY_2: $Cannon.selected = HullCombat.Shot.Ammo.CHAIN
 		KEY_W: issue_order(PLAYER_ID, Order.OPEN_SAILS)
 		KEY_S: issue_order(PLAYER_ID, Order.CLOSE_SAILS)
 		KEY_X: issue_order(PLAYER_ID, Order.ANCHOR)
@@ -126,7 +128,6 @@ func track_bot(hull: HullCombat.Hull, title: String) -> void:
 	tag.name = "Tag_" + hull.ship_id
 	tag.hull = hull
 	tag.caption = title
-	tag.size.x = 350.0
 	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$CombatHUD.add_child(tag)
 	_tags[hull.ship_id] = tag
@@ -144,6 +145,8 @@ func _process(_delta: float) -> void:
 			camera != null and camera.is_position_in_frustum(body.global_position))
 		if not tag.visible:
 			continue
+		# Reserve space for rig condition before placing the tag, keeping AI intent visible.
+		tag.size.x = (310.0 if tag == _tag else 350.0) + (96.0 if tag.hull.sail_condition() < 1.0 else 0.0)
 		var offset := body.global_position - player.global_position
 		tag.distance = roundi(Vector2(offset.x, offset.z).length())
 		var mast := camera.unproject_position(body.get_node("TagAnchor").global_position)

@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+initial | stock { &"iron": 96, &"chain": 36, &"salt": 8, &"tea": 4 } | draft { &"iron": 36, &"chain": 12, &"salt": 1, &"tea": 0 } | raid 0
+target_brig | rig 10/12 | HP 160 | condition 0.50
+schooner | rig 8/12 | HP 100 | condition 0.60
+F3 healthy | 3 s | condition 1.00 | HP 240 | main 31740.94 N | assist 174516.75 N | total 206257.69 N | 1.133160 kn
+F3 healthy | 10 s | condition 1.00 | HP 240 | main 27419.71 N | assist 93546.19 N | total 120965.90 N | 4.999429 kn
+F3 healthy | 15 s | condition 1.00 | HP 240 | main 14939.71 N | assist 35712.35 N | total 50652.07 N | 5.999802 kn
+healthy | 15 s impulse 1745310.95 N s
+F3 damaged | 3 s | condition 0.40 | HP 240 | main 14319.90 N | assist 74433.40 N | total 88753.30 N | 0.476165 kn
+F3 damaged | 10 s | condition 0.40 | HP 240 | main 14743.46 N | assist 68018.21 N | total 82761.67 N | 2.614212 kn
+F3 damaged | 15 s | condition 0.40 | HP 240 | main 9831.79 N | assist 50566.40 N | total 60398.20 N | 3.631939 kn
+damaged | 15 s impulse 1013491.35 N s
+F3 repaired | 3 s | condition 1.00 | HP 240 | main 31740.94 N | assist 174516.75 N | total 206257.69 N | 1.133160 kn
+F3 repaired | 10 s | condition 1.00 | HP 240 | main 27419.71 N | assist 93546.19 N | total 120965.90 N | 4.999429 kn
+F3 repaired | 15 s | condition 1.00 | HP 240 | main 14939.71 N | assist 35712.35 N | total 50652.07 N | 5.999802 kn
+repaired | 15 s impulse 1745310.95 N s
+fixed | 1.00 | sail 36426.33 N | assist 197916.34 N
+fixed | 0.40 | sail 14570.53 N | assist 79166.54 N
+fixed | 0.00 | sail 0.00 N | assist 0.00 N
+fixed | 1.00 | sail 36426.33 N | assist 197916.34 N
+PASS P18 | distinct stock | rig only | F1 F3 | launch, assist, recovery

@@ -35,17 +35,17 @@ func _draw() -> void:
 	for i in headings.size():
 		_text(278 + 134 * i, 278, headings[i], 18, MUTED, 134)
 	var y := 336
-	for kind in [&"iron", &"salt", &"tea", &"wood", &"cloth", &"rope"]:
+	for kind in [&"iron", &"chain", &"salt", &"tea", &"wood", &"cloth", &"rope"]:
 		var before: int = plan.before.get(kind, 0)
 		var after: int = plan.stock.get(kind, 0)
 		var loaded: int = plan.loaded.get(kind, 0)
 		var net := after - before
-		_text(84, y, "Demir gülle" if kind == &"iron" else NAMES[kind], 23, WHITE)
+		_text(84, y, NAMES.get(kind, "Demir gülle" if kind == &"iron" else "Zincirli gülle"), 23, WHITE)
 		var numbers := [before, loaded, net + loaded, after]
 		for i in numbers.size():
 			_text(278 + 134 * i, y, str(numbers[i]), 23, WHITE if i == 3 else MUTED, 134)
 		_text(814, y, "%+d" % net if net else "—", 24, MINT if net > 0 else ALERT if net < 0 else MUTED, 134)
 		draw_line(Vector2(64, y + 19), Vector2(956, y + 19), EDGE)
-		y += 60
+		y += 53
 	_text(66, 757, "Güvenli depo güncellendi." if plan.ship_owned else "Depoda kalan yük korundu.", 23, WHITE)
 	_text(66, 790, "Net değişim sefer öncesine göre hesaplandı.", 18, MUTED)

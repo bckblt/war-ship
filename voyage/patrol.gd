@@ -42,6 +42,7 @@ func setup(world: Battle) -> void:
 	cannon = Cannon.new()
 	cannon.name = "PatrolCannon"
 	battle.add_child(cannon)
+	cannon.chain_ammunition = 0
 	cannon.setup(ship)
 	cannon.impacted.connect(battle.combat.apply_impact)
 	battle.get_node("CombatHUD/ShotFeedback").watch(cannon)

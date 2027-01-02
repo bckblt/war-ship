@@ -10,12 +10,15 @@ const DISPLAY_S := 1.35
 class Salvo:
 	var contacts: Array[Shot.Impact] = []
 	var remaining := 0.0
+	var rig := 0
 	var hull := 0
 	var water := 0
 	var obstacles := 0
 
 	func caption() -> String:
 		var parts := PackedStringArray()
+		if rig > 0:
+			parts.append("%d YELKEN İSABETİ" % rig)
 		if hull > 0:
 			parts.append("%d İSABET" % hull)
 		if water > 0:
@@ -51,7 +54,12 @@ func _mark(hit: Shot.Impact, group: Salvo) -> void:
 	group.remaining = DISPLAY_S
 	group.contacts.append(hit)
 	match hit.kind:
-		Shot.Kind.HULL: group.hull += 1
+		Shot.Kind.RIG: group.rig += 1
+		Shot.Kind.HULL:
+			if hit.ammo == Shot.Ammo.CHAIN:
+				group.obstacles += 1
+			else:
+				group.hull += 1
 		Shot.Kind.WATER: group.water += 1
 		Shot.Kind.OBSTACLE: group.obstacles += 1
 
@@ -91,6 +99,13 @@ func _draw_shot(camera: Camera3D, shot: Shot) -> void:
 		prev = p
 		if t <= 0.0:
 			break
+	if shot.ammo == Shot.Ammo.CHAIN:
+		var d := Vector2.RIGHT.rotated(shot.age * 9) * 6
+		draw_line(head - d, head + d, SEA, 2.0)
+		for end in [head - d, head + d]:
+			draw_circle(end, 4.5, SEA, true, -1.0, true)
+			draw_circle(end, 3, INK, true, -1.0, true)
+		return
 	draw_circle(head, 5.5, GOLD, true, -1.0, true)
 	draw_circle(head, 4.0, Color("#131a1e"), true, -1.0, true)
 	draw_circle(head + Vector2(-1.0, -1.5), 1.4, Color("#d2d2c2"), true, -1.0, true)

@@ -62,6 +62,7 @@ func _open_sea() -> void:
 			battle.combat.sunk.connect(_on_loss)
 			var controls: RichTextLabel = battle.get_node("CombatHUD/Controls")
 			controls.text = controls.text.replace("Backspace[/color]  Yeniden başlat", "C[/color]  Zinciri kes")
+			controls.text += "       [color=#7dd6c8]1 / 2[/color]  Demir / Zincir"
 			port = PORT.instantiate()
 			battle.add_child(port)
 			port.exit_requested.connect(_request_exit)
